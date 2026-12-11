@@ -268,6 +268,9 @@
     btnStep.addEventListener("click", step);
     btnBack.addEventListener("click", back);
     btnReplay.addEventListener("click", replay);
+
+    /* print / export: render the full transcript instantly */
+    host.__termRenderAll = function () { renderUpTo(script.length); finish(); };
   }
 
   window.TerminalDemo = {
@@ -276,4 +279,12 @@
       for (var i = 0; i < hosts.length; i++) initOne(hosts[i]);
     }
   };
+
+  /* browsers fire this before building the print preview */
+  window.addEventListener("beforeprint", function () {
+    var hosts = document.querySelectorAll(".terminal[data-demo]");
+    for (var i = 0; i < hosts.length; i++) {
+      if (hosts[i].__termRenderAll) hosts[i].__termRenderAll();
+    }
+  });
 })();

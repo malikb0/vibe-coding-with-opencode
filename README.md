@@ -54,15 +54,18 @@ Most beginner tutorials teach syntax first. This one teaches **direction**: how 
 | `index.html` | Home — hero, why-this-exists note, quest map, all 16 level cards |
 | `chapters/01…16-*.html` | The 16 level pages (hook, quests, demo, challenge, quiz) |
 | `cheatsheet.html` | Quick reference for prompts, Git, agents, models, Windows |
+| `print-all.html` | Binder-ready edition: cover, contents, all 16 levels, quizzes, answer keys |
 | `assets/js/content.js` | **Single source of truth**: levels, XP, ranks, page registry |
 | `assets/js/app.js` | Runtime: HUD, quest-map sidebar, XP/ranks, quizzes, checks, right rail |
 | `assets/js/quizzes.js` | 15 quiz banks × 5 questions; Level 13 is project-only |
 | `assets/js/demos.js` + `terminal.js` | 16 scripted terminal demos and the replay player |
 | `assets/css/style.css` | The design system: theme, hook banners, responsive grid, rail |
+| `assets/css/print-all.css` | Screen shell for the complete printable edition |
 | `assets/css/print.css` | Print layout for chapters and the cheatsheet |
 | `assets/img/` | Hero art and two real OpenCode 1.18.35 screenshots |
 | `docs/` | Publishing, curriculum map, roadmap, gaps, Git plan, cost playbook |
 | `scripts/leak-check.sh` | Privacy gate: blocks local paths, keys, and private model config |
+| `scripts/build-print-all.py` | Regenerates `print-all.html` from the rendered chapters |
 | `internal/` | Local-only notes; **gitignored, never published** |
 
 ## Curriculum
@@ -145,10 +148,23 @@ There is no build system. These are the only commands this repo needs:
 |---|---|---|
 | `python3 -m http.server 8000` | Python 3 | Preview the site at <http://localhost:8000> |
 | `bash scripts/leak-check.sh` | Bash | Privacy gate; must exit 0 before publishing |
+| `python3 scripts/build-print-all.py` | Python 3 + Playwright | Regenerate `print-all.html` after chapter/quiz/demo edits |
 | `for f in assets/js/*.js; do node --check "$f"; done` | Node.js | Syntax-check every script |
 | `git init -b main && git add . && git commit -m "Initial site"` | Git | Start the repo (see [`docs/GIT-PLAN.md`](docs/GIT-PLAN.md)) |
 
 **Before publishing:** `bash scripts/leak-check.sh` must pass. It blocks local paths, credentials, and private model/provider details from publishable files.
+
+## Printing
+
+- **🖨️ in the top bar** prints the current page. Quiz answer keys and the full terminal transcript are included.
+- **[Print all 16 levels](print-all.html)** opens a binder-ready edition: cover page, contents, every chapter, quizzes, and answer keys. Each level starts on a new page.
+- **Regenerate after content edits** (requires Playwright):
+
+```bash
+python3 scripts/build-print-all.py
+```
+
+Install the browser once with `pip install playwright && playwright install chromium`. The generated `print-all.html` is committed, so readers never need Python or Playwright.
 
 ## Project structure
 
@@ -156,6 +172,7 @@ There is no build system. These are the only commands this repo needs:
 vibe-coder-academy/
 ├── index.html                     # landing page: hero, note, quest map, 16 cards
 ├── cheatsheet.html                # quick reference (prompts, Git, agents, models, Windows)
+├── print-all.html                 # binder-ready edition: all 16 levels
 ├── 404.html                       # themed not-found page
 ├── LICENSE                        # proprietary educational license
 ├── README.md                      # this file
@@ -187,6 +204,7 @@ vibe-coder-academy/
 ├── assets/
 │   ├── css/
 │   │   ├── style.css              # theme, layout, hook banners, responsive grid
+│   │   ├── print-all.css          # screen shell for the complete printable edition
 │   │   └── print.css              # print rules
 │   ├── img/
 │   │   ├── vca-hero.png           # home-page hero art
@@ -210,7 +228,8 @@ vibe-coder-academy/
 │   └── README.md                  # documentation hub
 │
 ├── scripts/
-│   └── leak-check.sh              # privacy gate: no local paths, keys, or model config
+│   ├── leak-check.sh              # privacy gate: no local paths, keys, or model config
+│   └── build-print-all.py         # regenerate print-all.html from the 16 chapters
 │
 └── internal/                      # local-only notes; gitignored, never published
 ```
@@ -288,7 +307,7 @@ The root serves directly: `index.html`, `chapters/`, `assets/`, and the referenc
 | Host | Setting |
 |---|---|
 | **Netlify / Vercel / Cloudflare Pages** | No build command; publish directory is the repo root |
-| **Any web server / object store** | Upload the repo root (or at least `index.html`, `chapters/`, `assets/`, `cheatsheet.html`, `404.html`, `.nojekyll`) |
+| **Any web server / object store** | Upload the repo root (or at least `index.html`, `chapters/`, `assets/`, `cheatsheet.html`, `print-all.html`, `404.html`, `.nojekyll`) |
 
 `internal/`, `docs/`, `scripts/`, and the planning markdown are not needed at runtime; they are safe to exclude from a hand-built deployment, but `docs/` is useful to keep public.
 

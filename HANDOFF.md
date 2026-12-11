@@ -34,6 +34,9 @@ Runs from `file://` and GitHub Pages; classic scripts only (no modules/fetch).
   the `/agents` picker) and **2 built-in subagents** (General, Explore) that primaries
   summon. L7 and index/content blurbs state this explicitly.
 - **Certificate removed** everywhere (file deleted, no links, no quiz mention).
+- **Print**: 🖨️ prints the current page (answer keys + terminal transcripts now included);
+  `print-all.html` is a generated binder edition of all 16 levels; `scripts/build-print-all.py`
+  regenerates it after chapter/quiz/demo edits.
 - **Live**: <https://malikb0.github.io/vibe-coding-with-opencode/> — GitHub Pages,
   `main` / root, returns 200; index/chapter/asset smoke checks pass.
 - **Foundation**: `LICENSE`, `README.md`, `.nojekyll`, `404.html`, `.gitignore`,
@@ -107,6 +110,8 @@ bash scripts/leak-check.sh
 python3 -m http.server 8000     # http://localhost:8000  (Windows: python -m http.server 8000)
 # live site
 open https://malikb0.github.io/vibe-coding-with-opencode/
+# regenerate the complete printable edition after chapter edits
+python3 scripts/build-print-all.py
 # deploy an update (Pages rebuilds from main / root)
 git add -A && git commit -m "..." && git push
 ```

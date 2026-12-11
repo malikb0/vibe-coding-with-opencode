@@ -33,6 +33,30 @@
     backdrop-filter: none !important;
   }
 
+  /* ---------- ink-friendly chapter header ---------- */
+  .hook {
+    background: #ffffff !important;
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+    color: #000 !important;
+  }
+  .hook::before,
+  .hook::after { display: none !important; }
+  .hook .lv-num { display: none !important; }
+  .hook .lv-sub,
+  .hook .lv-kicker,
+  .hook .lv-meta { color: #000 !important; }
+  .hook .chip {
+    background: #ffffff !important;
+    border: 1px solid #777 !important;
+    color: #111 !important;
+  }
+
+  /* ---------- paper grids ---------- */
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  p { orphans: 3; widows: 3; }
+  li { orphans: 2; widows: 2; }
+
   /* decorative hero art: large alpha image + shadow; never send it to paper */
   .hero-art,
   .hero-img,
@@ -232,12 +256,25 @@
   }
 
   /* ---------- terminal prints as a static transcript ---------- */
+  .terminal {
+    background: #ffffff !important;
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+  }
+  .terminal .term-bar {
+    background: #ffffff !important;
+    color: #000 !important;
+    border-bottom: 1px solid #999 !important;
+  }
+  .terminal .term-title { color: #000 !important; }
+  .terminal .term-bar .dots i { background: #999 !important; }
   .terminal .term-body {
     background: #ffffff !important;
     color: #111 !important;
     max-height: none !important;
     overflow: visible !important;
   }
+  .quiz { padding: 16px !important; margin: 0 0 18px !important; }
 
   .terminal .term-line,
   .terminal .t-user,

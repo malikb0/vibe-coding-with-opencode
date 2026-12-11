@@ -19,7 +19,8 @@
   L8 permissions corrected; cheatsheet expanded; quizzes l14–l16 + demos; certificate
   removed; LICENSE/README/404/.nojekyll/leak-check; docs gap register/audit/roadmap/git/
   publishing/cost playbook.
-- **Recent:** 3-card `.card-grid` responsive fix (3-up desktop / 1-up ≤759px); sidebar Home
+- **Recent:** print-all binder edition (+ sidebar link), current-page print now includes answer
+  keys and terminal transcripts; fast print CSS (no fixed blur/hero art); 3-card `.card-grid` responsive fix (3-up desktop / 1-up ≤759px); sidebar Home
   link; restored optional L4/L5/L9/L10 exercises; `docs/CURRICULUM-MAP.md`; V1 `permission`
   schema + corrected V1 install commands; PNG metadata stripped.
 - **Verified:** 16 chapter files, 0 broken local links, all JS `node --check`, quiz banks

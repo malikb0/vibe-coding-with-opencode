@@ -32,7 +32,11 @@ Before the first commit, make sure the public tree is clean:
 - **No private paths.** No absolute home-folder paths (the kind that reveal your
   username or machine) in committed files.
 
-Run the included leak check before every push:
+Regenerate the complete printable edition after chapter/quiz/demo edits:
+```bash
+python3 scripts/build-print-all.py
+```
+Then run the included leak check before every push:
 ```bash
 bash scripts/leak-check.sh
 ```
@@ -40,8 +44,8 @@ It scans publishable HTML/JS/CSS/MD (excluding `internal/`) for private paths,
 local endpoints, keys, and environment details, and exits non-zero on a hit.
 
 **Publishable set (expected):** `index.html`, `chapters/`, `cheatsheet.html`,
-`assets/`, `404.html`, `.nojekyll`, `LICENSE`, `README.md`, `docs/` (scrubbed),
-`scripts/leak-check.sh`. **Never publish:** `internal/`, `.env`, keys, or any
+`print-all.html`, `assets/`, `404.html`, `.nojekyll`, `LICENSE`, `README.md`,
+`docs/` (scrubbed), `scripts/leak-check.sh`. **Never publish:** `internal/`, `.env`, keys, or any
 local-only notes.
 
 ## 3. Create the repository

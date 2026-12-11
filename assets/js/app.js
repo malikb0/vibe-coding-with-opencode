@@ -192,7 +192,9 @@
       '<a class="' + homeCls + '" href="' + PREFIX + 'index.html"' +
       (homeActive ? ' aria-current="page"' : "") + ">🏠 <span>Home</span></a>" +
       '<div class="side-title">QUEST MAP</div><ul class="side-list">' + items + "</ul>" +
-      '<div class="side-foot">' + extras +
+      '<div class="side-foot">' +
+      '<a class="side-print" href="' + PREFIX + 'print-all.html" target="_blank" rel="noopener" title="Open a printable copy of all 16 levels">🖨️ Print all 16 levels</a>' +
+      extras +
       '<button id="resetProgress" title="Erase XP, stars and quiz progress">🧹 Reset progress</button></div>';
     var main = document.querySelector(".main");
     if (main) document.body.insertBefore(nav, main);
@@ -276,6 +278,10 @@
       if (!bank || !bank.length) { renderManualComplete(root, id); return; }
       root.quizState = { qi: 0, score: 0, wrong: 0, locked: false };
       renderQuestion(root, id);
+      var keyHost = document.createElement("div");
+      keyHost.className = "quiz-key-host";
+      root.parentNode.insertBefore(keyHost, root.nextSibling);
+      renderQuizKey(keyHost, id);
     });
   }
 
@@ -356,7 +362,6 @@
       (pass ? "" : " You need 70% — review the chapter and give it another shot!") + "</p>" +
       (pass ? "" : '<button type="button" class="btn btn-ghost" id="quizRetry">🔁 Try again</button>') +
       "</div>";
-    renderQuizKey(root, id);
     if (pass) {
       var won = awardXp(id);
       if (!won) toast("⭐", "Already completed", "XP banked earlier — great memory!");
@@ -369,14 +374,14 @@
     }
   }
 
-  function renderQuizKey(root, id) {
+  function renderQuizKey(host, id) {
     var bank = window.QUIZZES[id];
     var key = document.createElement("div");
     key.className = "quiz-key";
     key.innerHTML = "<h4>🔑 Answer key (print!)</h4><ol>" + bank.map(function (q) {
       return "<li><strong>" + q.q + "</strong><br>✅ " + q.options[q.answer] + "</li>";
     }).join("") + "</ol>";
-    root.appendChild(key);
+    host.appendChild(key);
   }
 
   function renderManualComplete(root, id) {

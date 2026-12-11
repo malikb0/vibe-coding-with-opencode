@@ -256,6 +256,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   transition:color .15s ease;
 }
 .side-foot a:hover,.side-foot button:hover{color:var(--ink);text-decoration:none}
+.side-print{min-height:40px}
 .backdrop{display:none;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.5)}
 .backdrop.show{display:block}
 

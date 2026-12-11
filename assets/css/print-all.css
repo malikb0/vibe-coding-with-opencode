@@ -1,0 +1,136 @@
+/* ============================================================
+   VIBE CODER ACADEMY — print-all.css
+   Screen shell for the binder-ready "Print all 16 levels"
+   document. print.css does the paper work.
+   ============================================================ */
+
+:root { color-scheme: light; }
+html { background: #f4f6fb; }
+body {
+  background: #ffffff !important;
+  color: #1a1f36 !important;
+  margin: 0;
+}
+body::before,
+body::after { display: none !important; }
+
+.print-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 18px;
+  background: #ffffff;
+  border-bottom: 1px solid #d9deea;
+  box-shadow: 0 2px 10px rgba(16, 24, 40, .06);
+  font-size: .92rem;
+}
+.print-toolbar a { color: #1a1f36; font-weight: 600; }
+.print-toolbar .spacer { flex: 1 1 auto; }
+.print-toolbar button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid #1a1f36;
+  background: #1a1f36;
+  color: #ffffff;
+}
+.print-toolbar button:hover { background: #2a3268; border-color: #2a3268; }
+.print-toolbar .meta { color: #5b647a; }
+
+.print-shell {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 20px 90px;
+}
+
+.print-cover {
+  padding: 34px 0 26px;
+  border-bottom: 2px solid #1a1f36;
+  margin-bottom: 30px;
+}
+.print-cover .kicker {
+  margin: 0 0 8px;
+  font: 700 .78rem/1.4 "JetBrains Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #5b647a;
+}
+.print-cover h1 {
+  margin: 0 0 12px;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  color: #1a1f36;
+}
+.print-cover p { margin: 0 0 10px; max-width: 68ch; }
+.print-cover .note { font-size: 1.02rem; }
+.print-cover .small { font-size: .86rem; color: #5b647a; }
+
+.print-toc { margin: 0 0 42px; }
+.print-toc h2 {
+  margin: 0 0 14px;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.4rem;
+}
+.print-toc ol {
+  margin: 0;
+  padding-left: 1.3rem;
+  columns: 2;
+  column-gap: 28px;
+}
+.print-toc li {
+  break-inside: avoid;
+  margin: 0 0 7px;
+}
+.print-toc a { color: #1a1f36; font-weight: 600; }
+.print-toc .toc-meta { color: #5b647a; font-size: .86rem; }
+
+.print-level {
+  break-before: page;
+  page-break-before: always;
+  padding-top: 4px;
+}
+.print-level:first-of-type {
+  break-before: auto;
+  page-break-before: auto;
+}
+.print-level .wrap.chapter {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.print-level .pagenav { display: none !important; }
+.print-level .quiz-opts,
+.print-level .quiz-next,
+.print-level .term-controls,
+.print-level button { display: none !important; }
+.print-level .hook { margin-top: 0 !important; }
+
+@media (max-width: 700px) {
+  .print-toc ol { columns: 1; }
+  .print-shell { padding: 18px 14px 70px; }
+}
+
+@media print {
+  .print-toolbar { display: none !important; }
+  .print-shell { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .print-cover {
+    break-after: page;
+    page-break-after: always;
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
+  .print-toc {
+    break-after: page;
+    page-break-after: always;
+    margin-bottom: 0;
+  }
+  .print-toc ol { columns: 1; }
+}
