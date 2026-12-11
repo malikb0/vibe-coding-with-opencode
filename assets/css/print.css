@@ -7,6 +7,44 @@
 
 @media print {
 
+  /* ---------- kill expensive ambient layers before layout ---------- */
+  body::before,
+  body::after,
+  .hook::before,
+  .hook::after,
+  .hero-glow,
+  .hero-bot,
+  .pixels,
+  .confetti,
+  .levelup-flash {
+    display: none !important;
+    animation: none !important;
+    filter: none !important;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hud,
+  .sidebar {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* decorative hero art: large alpha image + shadow; never send it to paper */
+  .hero-art,
+  .hero-img,
+  .hero-bot,
+  img[alt=""][aria-hidden="true"] {
+    display: none !important;
+  }
+  .hero-inner {
+    display: block !important;
+    text-align: left !important;
+  }
+
   /* ---------- strip the arcade chrome ---------- */
   .hud,
   .sidebar,
