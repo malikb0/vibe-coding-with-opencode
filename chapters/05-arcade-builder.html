@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Arcade Builder — Vibe Coder Academy: learn by building with the OpenCode AI coding agent.">
+<title>Arcade Builder · Vibe Coder Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l05">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="5">
+  <p class="hook-kicker">Level 05</p>
+  <div class="lv-num" aria-hidden="true">05</div>
+  <div class="lv-main">
+    <h1>🕹️ Arcade Builder</h1>
+    <p class="lv-sub">Build Snake with OpenCode and master the game loop.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 150 XP</span>
+      <span class="chip time">⏱️ 30 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">Every game you've ever loved — Snake, Pong, Space Invaders, Minecraft — runs on one tiny secret loop that repeats faster than you can blink. Today you're not just playing that loop. You're <strong>building</strong> it, with OpenCode as your co-op partner. Buckle up: it's time to become an Arcade Builder.</p>
+
+<figure class="dgm" data-fig="game-loop">
+  <svg viewBox="0 0 800 360" role="img" width="100%" aria-label="A cycle of input, update and draw with a sixty frames per second badge" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+    <title>The game loop</title>
+    <desc>Three stages, input then update then draw, joined by arrows in a cycle, with a badge in the middle showing sixty frames per second.</desc>
+    <defs>
+      <marker id="ah05" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 L10 5 L0 10 Z" fill="var(--cyan)"/>
+      </marker>
+    </defs>
+    <rect x="0.5" y="0.5" width="799" height="359" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="1"/>
+    <path d="M284 110 L508 110" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#ah05)"/>
+    <path d="M600 148 L486 244" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#ah05)"/>
+    <path d="M316 250 L206 148" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#ah05)"/>
+    <rect x="120" y="78" width="160" height="64" rx="14" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+    <text x="200" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">INPUT</text>
+    <text x="200" y="126" text-anchor="middle" font-size="12" fill="var(--muted)">keys / clicks</text>
+    <rect x="520" y="78" width="160" height="64" rx="14" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+    <text x="600" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">UPDATE</text>
+    <text x="600" y="126" text-anchor="middle" font-size="12" fill="var(--muted)">move + collide</text>
+    <rect x="320" y="253" width="160" height="64" rx="14" fill="var(--bg2)" stroke="var(--lime)" stroke-width="2"/>
+    <text x="400" y="279" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">DRAW</text>
+    <text x="400" y="301" text-anchor="middle" font-size="12" fill="var(--muted)">paint the frame</text>
+    <circle cx="400" cy="178" r="60" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 8"/>
+    <circle cx="400" cy="178" r="46" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+    <text x="400" y="174" text-anchor="middle" font-size="26" font-weight="700" fill="var(--cyan)">≈60</text>
+    <text x="400" y="196" text-anchor="middle" font-size="13" fill="var(--muted)">FPS</text>
+  </svg>
+  <figcaption>The game loop: INPUT → UPDATE → DRAW, repeated ~60 times every second. The heartbeat of every game ever made.</figcaption>
+</figure>
+
+<section class="quest" id="quest-loop">
+  <h2>🔁 Quest 1: The game loop — every game's heartbeat</h2>
+  <p>Here's the single biggest secret of game programming, and it's refreshingly simple. A game is just three steps, repeated over and over, about <strong>60 times per second</strong>:</p>
+  <ol>
+    <li><strong>INPUT</strong> — what did the player do? (pressed left, clicked, tapped the screen)</li>
+    <li><strong>UPDATE</strong> — move everything, check for collisions, update the score</li>
+    <li><strong>DRAW</strong> — paint the new picture on the screen</li>
+  </ol>
+  <p>Then… repeat. And repeat. Sixty times a second. That's it. That's a game. It's exactly like a Minecraft tick — the world checks “what did the player do? update the world? redraw?” dozens of times every second, so fast it feels smooth and alive. Slow the loop down and your game turns into a slideshow. Speed it up and everything gets frantic. The loop IS the game's heartbeat.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">game-loop.py</span></div>
+    <pre><code>while game_is_running:        # repeat forever, until the player quits
+    handle_input()             # 1. INPUT — did they press a key?
+    update_game()              # 2. UPDATE — move things, check hits, score
+    draw_everything()          # 3. DRAW — repaint the screen
+    # ...and then this whole thing happens AGAIN, ~60x per second</code></pre>
+  </div>
+  <p>You will NOT memorize this. OpenCode writes it for you. But once you <em>see</em> the loop, every game suddenly makes sense — and you can tell OpenCode exactly where to aim: “make the UPDATE step faster,” “add a DRAW for the score.” You're speaking the language now.</p>
+  <div class="callout joke">
+    <span class="co-ico">💓</span>
+    <div class="co-body">
+      <p class="co-title">Try it IRL</p>
+      <p>Close your eyes and count “input, update, draw” as fast you can for ten seconds. You'll hit maybe 15. The computer does 600 in the same time — without sweating, without complaining, without needing snacks. That's your intern for you. Relentless. Slightly showoffy. Wonderful.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-pick">
+  <h2>🎯 Quest 2: Pick your first game (start SMALL)</h2>
+  <p>Big dream, small first step. The #1 beginner trap is trying to build “the ultimate open-world game with dragons” as project one. That's like trying to drink the ocean — you'll just get water in your nose. Instead, climb the difficulty ladder one rung at a time:</p>
+  <div class="card-grid">
+    <div class="card">
+      <h3>🥉 Rung 1: Guessing game</h3>
+      <p>You guessed numbers in Level 4! Pure text, no graphics, impossible to break. The perfect warm-up.</p>
+    </div>
+    <div class="card">
+      <h3>🥈 Rung 2: Rock-paper-scissors</h3>
+      <p>Still text, but now there's a computer “opponent” picking randomly. Teaches decisions + randomness.</p>
+    </div>
+    <div class="card">
+      <h3>🥇 Rung 3: Paddle game</h3>
+      <p>First REAL arcade game — a ball, a paddle, bounces. Now the game loop gets visual. This is the goal!</p>
+    </div>
+  </div>
+  <p>Notice the pattern: each rung adds exactly ONE new challenge. Rung 1 teaches “input a guess.” Rung 2 adds “the computer decides.” Rung 3 adds “draw moving things.” Climb one rung at a time and every step feels winnable. Skip to the top and you'll be back at level 1, staring at a red error screen, questioning all your choices.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">The “boring is better” rule</p>
+      <p>Your first game should feel almost <em>too easy</em> to describe. If you can't explain the whole game in two sentences, it's too big — slice it smaller. A guessing game you finish in 20 minutes beats a dragon RPG you abandon in 20 seconds. Finish things. Finishing is the skill.</p>
+    </div>
+  </div>
+</section>
+<section class="quest" id="quest-rules">
+  <h2>📜 Quest 3: Describe RULES, not code</h2>
+  <p>Here's where vibe coding gets weirdly philosophical. When you ask OpenCode for a paddle game, there are two ways to describe it:</p>
+  <p><strong>The code way:</strong> “use vector math to compute the collision normal, then reflect the velocity vector across the paddle surface” 🤖<br>
+  <strong>The rules way:</strong> “if the ball hits the paddle, it bounces the other way” 🎮</p>
+  <p>Guess which one OpenCode builds better? The RULES way. Every. Single. Time. You don't need to know HOW the ball bounces — you need to say WHAT bouncing means in your game. The AI knows the math; it just needs to know your rules. Think of it like ordering pizza: “I want dough, sauce, cheese, and Maillard-reaction chemistry on the crust” vs “hey, get me the pepperoni one.” Both arrive at pizza. One of them is a shorter conversation.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">paddle-rules.txt</span></div>
+    <pre><code>make a single-file Python paddle game where:
+- a paddle at the bottom moves with the LEFT and RIGHT arrow keys
+- a ball bounces around the screen
+- IF the ball hits the paddle, it bounces the other way
+- IF the ball falls past the paddle, game over
+- every bounce adds +1 to the score</code></pre>
+  </div>
+  <p>See what happened there? Zero math vocabulary, zero “use this library function” — just plain IF/THEN rules, exactly like the if/else you learned in Level 4. You're describing the game the way you'd explain it to a friend playing it for the first time. That's the superpower: <strong>if you can explain the rules, you can build the game.</strong></p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Vague rules = weird games</p>
+      <p>“Make the ball bounce nicely” means nothing — WHAT is nice? Faster? Higher? Off the RIGHT edge of the paddle? Every word you skip, the AI fills in with a guess. Write your rules like a referee writing the rulebook: if it happens, THEN this. No guessing allowed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-build">
+  <h2>🛠️ Quest 4: Watch a build session</h2>
+  <p>Enough theory — let's watch the real thing. Below is an OpenCode session where someone asks for a paddle game the WEAK way first, then upgrades to the STRONG rules-based way. Hit <strong>▶ Play</strong> and compare the two prompts:</p>
+  <div class="terminal" data-demo="ch05-arcade"></div>
+  <p>Notice what OpenCode did with the weak prompt: it didn't just guess and run — it asked for the RULES. That's your AI sidekick protecting the vibe. And when the strong prompt arrived? Straight to building. WHAT (paddle game) + WHERE (one Python file) + RULES (the four IF/THEN lines) — the Level 3 formula, now applied to real games.</p>
+</section>
+
+<section class="quest" id="quest-test">
+  <h2>🧪 Quest 5: Test like a gamer, then SHIP it</h2>
+  <p>Your paddle game runs! Now the professional part: <strong>testing</strong>. And guess what — you're already a pro at this, because you've done it every time you reported a broken quest in a game you love. The method:</p>
+  <ol>
+    <li><strong>Play 10 rounds.</strong> Not one. Ten. Bugs hide in the weird stuff: what if you hold BOTH arrow keys? What if the ball gets stuck in the corner?</li>
+    <li><strong>Write down what feels wrong.</strong> “Ball bounces too low.” “Score disappears on game over.” One note per bug, in your own words.</li>
+    <li><strong>Feed OpenCode ONE fix per iteration.</strong> Not all five bugs in one giant prompt — one clear fix, test, next. (Level 3 called this iterating. You've internalized it. Look at you.)</li>
+  </ol>
+  <p>And when it plays great? Time for the final boss move: <strong>shipping</strong>. Shipping just means making it real for other humans:</p>
+  <ul>
+    <li>🏷️ <strong>Name it</strong> — give the file a real name: <code>paddle_game.py</code>, not <code>final_final_v3_REAL.py</code></li>
+    <li>▶️ <strong>Run it</strong> — from a clean start, not just after the AI ran it. <code>python paddle_game.py</code> should just work.</li>
+    <li>🗣️ <strong>Show a friend</strong> — the moment someone else plays YOUR game and says “whoa,” that's not a project anymore. That's a shipped game. Welcome to the arcade business.</li>
+  </ul>
+  <p class="small muted">Some computers call Python <code>python3</code> instead of <code>python</code>. If <code>python</code> isn't found, try <code>python3 paddle_game.py</code> — the same idea works for every Python run command in this academy.</p>
+  <p class="small muted">Pro tip: a great bug report says WHAT happens, WHERE it happens, and what SHOULD happen — “when the ball hits the LEFT edge it stops instead of bouncing.” That's a perfect prompt, free of charge.</p>
+</section>
+
+<section class="quest" id="quest-challenge">
+  <h2>🎯 Quest 6: Challenge — build &amp; ship your micro-game</h2>
+  <div class="challenge">
+    <h4>🎯 Challenge: Ship rung 1 or rung 2</h4>
+    <p>Pick your rung from the ladder (guessing game or rock-paper-scissors — we recommend NOT jumping straight to the paddle game unless you're feeling spicy 🌶️). Write your rules FIRST as IF/THEN lines, then hand them to OpenCode. Play it, note ONE thing that feels wrong, fix it with ONE clear prompt. Then ship: real filename, clean run, show a human.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch05-a"> I wrote my game's rules as IF/THEN lines before prompting</label>
+    <label class="check-row"><input type="checkbox" data-check="ch05-b"> I played 5+ rounds and noted what felt wrong</label>
+    <label class="check-row"><input type="checkbox" data-check="ch05-c"> I shipped it: real name, clean run, showed a friend</label>
+  </div>
+</section>
+
+<section class="quest" id="quest-snake">
+  <h2>🐍 Stretch quest: Build Snake, then reskin it</h2>
+  <p><strong>Optional — this is the next rung, not a shortcut past the ladder.</strong> Finish the ladder first (at least rung 3). Then take on the plan's real Level 5 build: <strong>Snake</strong>. It's the classic next step because it uses everything you just learned — a grid, food that appears, a snake that grows, a score, and game over when you hit a wall or yourself.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">How Snake works</p>
+      <p><strong>Grid</strong> = the board. <strong>Food</strong> = a dot that appears somewhere. <strong>Growth</strong> = eat food and the snake gets one block longer. <strong>Score</strong> = +1 per food. <strong>Game over</strong> = hit a wall or your own tail.</p>
+    </div>
+  </div>
+  <p>Start with one strong prompt. Ask for a single file, arrow-key movement, a score, and a game-over screen:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">snake-prompt.txt</span></div>
+    <pre><code>make a single-file Python game called snake.py using pygame:
+- a grid board, a snake made of blocks, and one food dot
+- arrow keys change the snake's direction (no instant reverse)
+- eating food grows the snake by one block and adds +1 to the score
+- hitting a wall or the snake's own body ends the game
+- show the score on screen, and show "Game over" with the final score
+- keep the code short, comment the tricky parts, and run with python snake.py</code></pre>
+  </div>
+  <p class="small muted">If pygame isn't installed yet, ask OpenCode to set it up for you — describing what you want is still the job.</p>
+  <p>Once it plays, <strong>reskin</strong> it — same game, new vibe. Pick one change per prompt and test after each:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">snake-reskins.txt</span></div>
+    <pre><code>1. theme: make it neon on black with a glowing snake and glowing food
+2. difficulty: start slow and speed up as my score climbs
+3. twist: add a power-up that appears for a few seconds and gives +5 points</code></pre>
+  </div>
+  <div class="challenge">
+    <h4>🐍 Challenge: build, then make it yours</h4>
+    <p>Get the base Snake running first, then ship at least one reskin. Play five rounds of your reskinned version and note one thing that feels off — then fix it with one clear prompt.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch05-d"> I built the base Snake with a score and game over</label>
+    <label class="check-row"><input type="checkbox" data-check="ch05-e"> I shipped at least one reskin (theme, difficulty, or twist)</label>
+    <label class="check-row"><input type="checkbox" data-check="ch05-f"> I tested 5 rounds and fixed something I noticed</label>
+  </div>
+  <h3>🗺️ Game Build Path</h3>
+  <p class="small muted">How today's games grow into the rest of the academy:</p>
+  <ol>
+    <li><strong>L4</strong> — Text Mining Adventure (side quest)</li>
+    <li><strong>L5</strong> — Snake, then reskin it (this stretch quest)</li>
+    <li><strong>L9</strong> — turn your game into a command and a skill</li>
+    <li><strong>L11</strong> — power-ups and a level generator</li>
+    <li><strong>L12</strong> — Debug-a-Breakout exercise</li>
+    <li><strong>L13</strong> — Arcade Box: your game collection</li>
+  </ol>
+</section>
+
+<section class="quest" id="quest-boss">
+  <h2>👑 Quest 7: Boss quiz</h2>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 5 quiz</p>
+      <p>Five questions on the game loop and prompting strategy. Pass with 70% or better to earn <strong>⭐ 150 XP</strong>. Explanations after every answer — boss fights teach patterns, even when they bonk you.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l05"></div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p><strong>Recap in one breath:</strong> every game is INPUT → UPDATE → DRAW, repeated ~60 times a second; climb the difficulty ladder and start SMALL; describe RULES (“if the ball hits the paddle it bounces”) instead of code; test like a gamer (10 rounds, one fix per iteration); then SHIP it — name it, run it, show a friend.</p>
+  <p class="small muted">⭐ 150 XP awaits — pass the boss quiz above to claim it.</p>
+  <p><strong>Next up: 💾 Level 6 — Save Points: Git.</strong> Your games are getting good — which means losing them would HURT. Time to learn the save-point superpower that every pro uses: git. Sleep well again.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

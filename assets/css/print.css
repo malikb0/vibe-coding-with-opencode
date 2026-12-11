@@ -1,0 +1,243 @@
+/* ============================================================
+   VIBE CODER ACADEMY — print.css
+   Loaded with media="print" on every page. Turns the arcade
+   into clean paper: no chrome, no buttons, black on white,
+   answer keys visible, sane page breaks.
+   ============================================================ */
+
+@media print {
+
+  /* ---------- strip the arcade chrome ---------- */
+  .hud,
+  .sidebar,
+  .pagenav,
+  .site-foot,
+  .backdrop,
+  .term-controls,
+  .copy-btn,
+  .toast,
+  #burger,
+  .hud-burger,
+  .hud-theme,
+  .hud-xp,
+  .confetti,
+  .levelup-flash,
+  .pixels {
+    display: none !important;
+  }
+
+  button,
+  .btn,
+  .quiz-opt,
+  .quiz-next,
+  #resetProgress,
+  #themeToggle,
+  #printBtn {
+    display: none !important;
+  }
+
+  /* ---------- paper base ---------- */
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body {
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  /* content fills the page */
+  .main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .wrap {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* ---------- text + accents → ink-safe dark ---------- */
+  p,
+  h1, h2, h3, h4, h5, h6,
+  li,
+  figcaption,
+  .lv-sub,
+  .co-title,
+  .muted,
+  .small,
+  .co-body p,
+  .card p,
+  .card h3 {
+    color: #000000 !important;
+  }
+
+  .gradient-text {
+    background: none !important;
+    -webkit-text-fill-color: #000000 !important;
+    color: #000000 !important;
+  }
+
+  .chip {
+    border: 1px solid #444 !important;
+    color: #222 !important;
+  }
+
+  a,
+  a:visited {
+    color: #000000 !important;
+    text-decoration: underline;
+  }
+
+  /* ---------- page breaks ---------- */
+  .card,
+  .callout,
+  .quiz,
+  .terminal,
+  figure.dgm,
+  .challenge,
+  .code-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .quest,
+  section {
+    break-inside: auto;
+  }
+
+  h1, h2, h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h2 {
+    break-before: auto;
+  }
+
+  /* ---------- cards / callouts / code: boxes that print cleanly ---------- */
+  .card,
+  .callout,
+  .challenge,
+  .terminal,
+  .quiz {
+    background: #ffffff !important;
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+  }
+
+  .callout {
+    border-left-width: 4px !important;
+  }
+
+  .callout.boss {
+    border: 2px solid #000 !important;
+    border-left-width: 6px !important;
+  }
+
+  .code-block {
+    background: #f4f4f4 !important;
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+  }
+
+  .code-head {
+    background: #e8e8e8 !important;
+    border-bottom: 1px solid #999 !important;
+  }
+
+  .fname {
+    color: #333 !important;
+  }
+
+  .code-block pre {
+    background: #f4f4f4 !important;
+    color: #111 !important;
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+  }
+
+  .code-block pre code {
+    color: #111 !important;
+  }
+
+  code,
+  kbd {
+    background: #f0f0f0 !important;
+    border: 1px solid #bbb !important;
+    color: #111 !important;
+  }
+
+  /* ---------- quizzes: show the answer key on paper ---------- */
+  .quiz-key {
+    display: block !important;
+    margin-top: 16px !important;
+    padding: 12px 14px !important;
+    border: 1px solid #999 !important;
+    border-radius: 8px !important;
+    background: #f5f5f5 !important;
+    color: #111 !important;
+  }
+
+  .quiz-key h4 {
+    margin: 0 0 6px !important;
+    color: #111 !important;
+  }
+
+  .quiz-explain {
+    color: #111 !important;
+  }
+
+  /* ---------- terminal prints as a static transcript ---------- */
+  .terminal .term-body {
+    background: #ffffff !important;
+    color: #111 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .terminal .term-line,
+  .terminal .t-user,
+  .terminal .t-out,
+  .terminal .t-think,
+  .terminal .t-tool,
+  .terminal .t-ok,
+  .terminal .t-err,
+  .terminal .t-add,
+  .terminal .t-del {
+    color: #111 !important;
+  }
+
+  .term-cursor,
+  .think-dots {
+    display: none !important;
+  }
+
+  /* ---------- links: print plainly ---------- */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #333;
+    word-break: break-all;
+  }
+
+  /* ---------- images / diagrams ---------- */
+  img,
+  svg,
+  figure.dgm svg {
+    max-width: 100% !important;
+    height: auto !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* ---------- page setup ---------- */
+  @page {
+    margin: 18mm;
+  }
+}

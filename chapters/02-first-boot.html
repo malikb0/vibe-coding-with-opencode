@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="First Boot — Vibe Coder Academy: learn by building with the OpenCode AI coding agent.">
+<title>First Boot · Vibe Coder Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l02">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="2">
+  <p class="hook-kicker">Level 02</p>
+  <div class="lv-num" aria-hidden="true">02</div>
+  <div class="lv-main">
+    <h1>🚀 First Boot</h1>
+    <p class="lv-sub">Install OpenCode, take the TUI tour, fire your first prompt.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 100 XP</span>
+      <span class="chip time">⏱️ 15 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">Every legendary adventure starts the same way: a mysterious “press any key” screen… except yours is called <strong>INSTALL</strong>. Today you boot up OpenCode for real, take a tour of its control room, and fire your very first prompt. Ready, player one?</p>
+
+<section class="quest" id="quest-install">
+  <h2>🔧 Quest 1: Install OpenCode</h2>
+  <p>OpenCode is a program, so first you install it — like downloading a game, except the game you're downloading is… building games.</p>
+  <p>The easiest way is the official <strong>install script</strong>. Copy this into your terminal and press Enter:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">terminal</span></div>
+    <pre><code>curl -fsSL https://opencode.ai/install | bash</code></pre>
+  </div>
+  <p>Translation for humans: <strong>curl</strong> = “fetch this file from the internet”, the <strong>|</strong> symbol = “hand it straight to”, and <strong>bash</strong> = “the thing that runs it”. It's a download-and-install combo meal. 🍔</p>
+  <p>Other ways exist too, and the right one depends on your computer:</p>
+  <ul>
+    <li><strong>npm</strong> (any OS with Node.js): <code>npm install -g opencode-ai</code></li>
+    <li><strong>Homebrew</strong> (macOS or Linux): <code>brew install anomalyco/tap/opencode</code></li>
+    <li><strong>Windows:</strong> use <strong>WSL</strong> (recommended) or one of the native options in the box below.</li>
+  </ul>
+  <p>This academy uses <strong>OpenCode 1</strong>, so these are its commands. Install methods change over time — and the newest docs at <a href="https://opencode.ai/docs">opencode.ai/docs</a> are for OpenCode 2, which installs differently. For the 1.x instructions, check the official OpenCode 1 docs at <a href="https://dev.opencode.ai/v1/docs/">dev.opencode.ai/v1/docs</a> before you copy anything.</p>
+  <div class="callout tip">
+    <span class="co-ico">🪟</span>
+    <div class="co-body">
+      <p class="co-title">Windows? Read this first</p>
+      <p>The easiest path is <strong>WSL</strong> (Windows Subsystem for Linux): it gives you a Linux-style terminal, so the install script above works there too. If you want native Windows instead, open <strong>PowerShell</strong> and install with <strong>Chocolatey</strong> (<code>choco install opencode</code>), <strong>Scoop</strong> (<code>scoop install opencode</code>), or <code>npm install -g opencode-ai</code>. You can also download a binary from the official <a href="https://github.com/anomalyco/opencode/releases">Releases page</a>. File paths look different on Windows, so check the OpenCode 1 docs before you copy anything.</p>
+    </div>
+  </div>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Copy commands from the docs, not from a random video</p>
+      <p>Only run install commands you find in the official docs. Mystery “copy-paste this!!” commands from the internet are like mystery meat in a game: sometimes it's fine, sometimes it eats half your inventory.</p>
+    </div>
+  </div>
+  <div class="callout joke">
+    <span class="co-ico">🕵️</span>
+    <div class="co-body">
+      <p class="co-title">Secret agent mode</p>
+      <p>If the installer asks for your computer password, that's normal — your operating system is asking “are you sure you want to install stuff?” Your typing won't appear on screen while you enter it. That's not broken; that's spy mode. Type it anyway and press Enter.</p>
+    </div>
+  </div>
+</section>
+<section class="quest" id="quest-tui">
+  <h2>🎛️ Quest 2: Launch it + the TUI tour</h2>
+  <p>Installed? Type this and press Enter:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">terminal</span></div>
+    <pre><code>opencode</code></pre>
+  </div>
+  <p>Whoosh — the <strong>TUI</strong> appears. TUI stands for <strong>Text User Interface</strong>: don't let the fancy name scare you, it's just the chat-style window OpenCode draws inside your terminal. Think of it as the control room of your build-buddy. Here's the real thing, so nothing on screen is a surprise:</p>
+
+  <figure class="dgm" data-fig="tui-home">
+    <img src="../assets/img/opencode-tui.png" width="2402" height="1520" alt="The OpenCode terminal interface: a logo, a prompt box reading Ask anything, a line under it showing the active agent next to your selected model, two key hints reading tab agents and ctrl+p commands, a tip line, and a status bar showing the working folder, MCP count, status shortcut and version." style="border-radius:14px;border:1px solid var(--line)">
+    <figcaption>The home screen. Type in the prompt box, glance at the agent and model line, and use the hints along the bottom.</figcaption>
+  </figure>
+
+  <h3>Know the screen</h3>
+  <ul>
+    <li><strong>Prompt box</strong> — the big “Ask anything…” line where you type. Press <kbd>Enter</kbd> to send.</li>
+    <li><strong>Agent + model line</strong> — just below the prompt. The active agent is on the left, and <em>your selected model appears here</em> on the right. This is the brain doing the thinking.</li>
+    <li><strong><code>tab agents</code></strong> — the on-screen hint in the prompt footer. Agents are one keypress away: <kbd>Shift</kbd>+<kbd>Tab</kbd> cycles the primary agents.</li>
+    <li><strong><code>ctrl+p commands</code></strong> — opens the command palette, a searchable list of every action available in the current view.</li>
+    <li><strong>Status bar</strong> — the thin strip along the bottom: your working folder on the left, MCP/status info next to it.</li>
+    <li><strong>Version</strong> — the number in the bottom-right corner (handy when you're following a tutorial or reporting a bug).</li>
+  </ul>
+
+  <p>Press the agent hint and you get the picker. In a fresh install it lists the two primary agents — <strong>Build</strong> and <strong>Plan</strong>:</p>
+
+  <figure class="dgm" data-fig="tui-agents">
+    <img src="../assets/img/opencode-agents.png" width="2402" height="1520" alt="The agent picker in the OpenCode terminal: a Select agent panel listing the available primary agents, with the prompt box, key hints and status bar still visible below." style="border-radius:14px;border:1px solid var(--line)">
+    <figcaption>The Select agent picker. You drive a primary agent directly; the subagents are summoned for you later. Level 7 digs into all four.</figcaption>
+  </figure>
+
+  <p>Keys worth knowing on day one (you do NOT need to memorize them — they're always on screen):</p>
+  <ul>
+    <li><kbd>Enter</kbd> — send your message</li>
+    <li><kbd>Shift</kbd>+<kbd>Tab</kbd> — cycle primary agents (the screen hint calls this <code>tab agents</code>); <kbd>Ctrl</kbd>+<kbd>X</kbd> then <kbd>A</kbd> opens the picker</li>
+    <li><kbd>Shift</kbd>+<kbd>Enter</kbd> — add a new line inside your message (handy for multi-line prompts)</li>
+    <li><kbd>/</kbd> — open the slash-commands menu: <code>/new</code> starts a fresh session, <code>/models</code> switches AI brains, <code>/undo</code> rewinds changes</li>
+    <li><code>@filename</code> — attaches a file so OpenCode can actually see it (try <code>@snake.py</code>)</li>
+    <li><code>!command</code> — shell mode: run a terminal command without leaving the TUI</li>
+  </ul>
+  <p>One last piece before the AI can think: it needs a <strong>model</strong> — the actual AI brain that answers you. OpenCode connects to model providers with the <code>/connect</code> command, and you can switch brains later with <code>/models</code>. If picking one feels overwhelming, ask a grown-up or teacher to help — it's a one-time setup, like making a game account.</p>
+  <figure class="dgm" data-fig="tui-keys">
+    <svg viewBox="0 0 800 360" role="img" width="100%" aria-label="A terminal prompt bar above a keyboard cheat sheet with special keys" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+      <title>The TUI keyboard cheat sheet</title>
+      <desc>A prompt bar at the top and a keyboard below showing keys that send, add a new line, open commands, attach files, run shell commands and move the cursor.</desc>
+      <rect x="0.5" y="0.5" width="799" height="359" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="1"/>
+      <text x="40" y="34" font-size="13" fill="var(--muted)" letter-spacing="1">TUI PROMPT</text>
+      <rect x="40" y="46" width="720" height="58" rx="14" fill="var(--bg2)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="64" y="84" font-size="20" fill="var(--cyan)">❯</text>
+      <text x="94" y="82" font-size="16" fill="var(--muted)">ask OpenCode anything…</text>
+      <rect x="316" y="64" width="3" height="22" fill="var(--cyan)"/>
+      <text x="726" y="82" text-anchor="end" font-size="13" fill="var(--muted)">⏎ send</text>
+
+      <text x="40" y="138" font-size="13" fill="var(--muted)" letter-spacing="1">⌨ KEYBOARD</text>
+
+      <g>
+        <rect x="60" y="150" width="64" height="48" rx="10" fill="var(--bg2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="92" y="180" text-anchor="middle" font-size="18" fill="var(--ink)">/</text>
+        <text x="92" y="222" text-anchor="middle" font-size="12" fill="var(--muted)">commands</text>
+      </g>
+      <g>
+        <rect x="140" y="150" width="64" height="48" rx="10" fill="var(--bg2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="172" y="180" text-anchor="middle" font-size="18" fill="var(--ink)">@</text>
+        <text x="172" y="222" text-anchor="middle" font-size="12" fill="var(--muted)">attach file</text>
+      </g>
+      <g>
+        <rect x="220" y="150" width="64" height="48" rx="10" fill="var(--bg2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="252" y="180" text-anchor="middle" font-size="18" fill="var(--ink)">!</text>
+        <text x="252" y="222" text-anchor="middle" font-size="12" fill="var(--muted)">run shell</text>
+      </g>
+      <g>
+        <rect x="300" y="150" width="86" height="48" rx="10" fill="var(--bg2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="343" y="180" text-anchor="middle" font-size="16" fill="var(--ink)">Tab</text>
+        <text x="343" y="222" text-anchor="middle" font-size="12" fill="var(--muted)">complete</text>
+      </g>
+      <g>
+        <rect x="402" y="150" width="86" height="48" rx="10" fill="var(--bg2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="445" y="180" text-anchor="middle" font-size="16" fill="var(--ink)">Esc</text>
+        <text x="445" y="222" text-anchor="middle" font-size="12" fill="var(--muted)">cancel</text>
+      </g>
+
+      <g>
+        <rect x="60" y="246" width="210" height="50" rx="10" fill="var(--bg2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="165" y="277" text-anchor="middle" font-size="16" fill="var(--ink)">Shift + ⏎</text>
+        <text x="165" y="320" text-anchor="middle" font-size="12" fill="var(--muted)">new line</text>
+      </g>
+      <g>
+        <rect x="286" y="246" width="150" height="50" rx="10" fill="var(--bg2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="361" y="277" text-anchor="middle" font-size="16" fill="var(--ink)">⏎ Enter</text>
+        <text x="361" y="320" text-anchor="middle" font-size="12" fill="var(--muted)">send</text>
+      </g>
+
+      <g>
+        <rect x="596" y="238" width="48" height="40" rx="9" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="1.5"/>
+        <text x="620" y="264" text-anchor="middle" font-size="18" fill="var(--cyan)">↑</text>
+        <rect x="548" y="286" width="44" height="40" rx="9" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="1.5"/>
+        <text x="570" y="312" text-anchor="middle" font-size="18" fill="var(--cyan)">←</text>
+        <rect x="596" y="286" width="48" height="40" rx="9" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="1.5"/>
+        <text x="620" y="312" text-anchor="middle" font-size="18" fill="var(--cyan)">↓</text>
+        <rect x="648" y="286" width="44" height="40" rx="9" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="1.5"/>
+        <text x="670" y="312" text-anchor="middle" font-size="18" fill="var(--cyan)">→</text>
+        <text x="620" y="346" text-anchor="middle" font-size="12" fill="var(--muted)">navigate</text>
+      </g>
+    </svg>
+    <figcaption>The TUI cheat sheet: Enter sends, Shift+Enter makes a new line, / opens commands, @ attaches files, ! runs shell commands.</figcaption>
+  </figure>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">The scary empty box is normal</p>
+      <p>First time opening a terminal, it can look… empty and intimidating. Every single hacker you admire started with this exact empty box. Type something. Anything. That's the ritual.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-firstprompt">
+  <h2>🚀 Quest 3: Your first prompt</h2>
+  <p>A <strong>prompt</strong> is the message you type to tell the AI what you want. It's the most important key in this whole academy — Level 3 turns you into a prompt master, but today, one simple prompt is plenty:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">your-first-prompt.txt</span></div>
+    <pre><code>make me a hello.py
+
+that prints: VIBE CODER ONLINE</code></pre>
+  </div>
+  <p>Type that into the real OpenCode and watch what happens. Here's a replay of a first session, so you know what to expect:</p>
+  <div class="terminal" data-demo="ch02-boot"></div>
+  <p>Notice the rhythm: <strong>you ask → it thinks → it uses tools</strong> (listing files, writing <code>hello.py</code>) <strong>→ you get a result</strong>. That think-then-tool-then-done rhythm is what an AI coding agent actually does under the hood. You didn't write a single line of code — but you directed it, and that's the vibe.</p>
+</section>
+
+<section class="quest" id="quest-permissions">
+  <h2>🛡️ Quest 4: Permission prompts — the bouncer at the door</h2>
+  <p>In the demo, OpenCode asks “may I run <code>python hello.py</code>?” before it runs the command. That's a <strong>permission prompt</strong>, and it's one of OpenCode's best safety features — but here's the important part most tutorials skip: <strong>OpenCode's default policy is permissive for most tools.</strong> Two built-in gates still stop and ask first: reading <code>.env</code> / <code>.env.*</code> files (where secrets live), and reaching outside your project folder. So on a fresh install you may NOT see a prompt for every little action — but those two will ask.</p>
+  <p>That's fine for a scratch folder, but the real move is to <strong>tighten it on purpose</strong>. Permissions are just rules, and rules can say <strong>allow</strong> (go ahead), <strong>ask</strong> (check with me first), or <strong>deny</strong> (hard no). Rules are <strong>ordered, and the last matching rule wins</strong>, so you put the broad rule first and the specific exception after it. Level 8 teaches you to write those rules. For now, when a prompt does appear, you get choices like <strong>allow once</strong> (yes, just this time), <strong>always</strong> (yes, and remember this type of action), or <strong>reject</strong> (no). Here's the golden decision rule:</p>
+  <ul>
+    <li><strong>Yes</strong> when you recognize the file and the action makes sense (“it wants to write hello.py that I just asked for” → yes).</li>
+    <li><strong>No</strong> when you're confused (“why is it trying to delete my whole downloads folder??” → absolutely not).</li>
+  </ul>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Never mash “yes” to make it go away</p>
+      <p>Blindly approving everything turns you from director into passenger. Read what it's asking, recognize the file, THEN approve. A confused “no” costs you nothing — a confused “yes” can cost you a file. (Level 8 goes deep on permissions: you'll learn to write your own rules.)</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-hiccups">
+  <h2>🩹 Quest 5: Common first hiccups (everyone hits these)</h2>
+  <p><strong>“command not found”</strong> — you typed <code>opencode</code> and the terminal shrugged. Almost always means the terminal hasn't noticed the fresh install yet. Fix: <strong>close the terminal completely and open it again</strong>, then try once more. Terminals re-read the world when they start, like a game reloading its save.</p>
+  <p><strong>“It's editing the WRONG files!”</strong> — OpenCode works inside whatever folder you started it in (your <strong>current directory</strong> — think: “where am I standing right now?”). If you launched it from the wrong folder, it builds in the wrong folder. Fix: walk to the right folder FIRST with <code>cd</code> (short for “change directory” — it's just how you move between folders in the terminal), then run <code>opencode</code>:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">terminal</span></div>
+    <pre><code>cd my-game-project
+opencode</code></pre>
+  </div>
+  <p><strong>“The AI is doing something weird.”</strong> — Don't argue with it, don't panic. Say <code>/undo</code> (or press <kbd>Ctrl</kbd>+<kbd>X</kbd> then <kbd>U</kbd>) to rewind its last changes, then re-ask with a clearer prompt. Level 3 is all about prompts that prevent this before it happens.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Stuck? Describe the stuck-ness</p>
+      <p>Paste the error message straight into OpenCode and add “what does this mean and how do I fix it?” Error messages are just puzzles in a scary font. OpenCode is your puzzle translator.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-challenge">
+  <h2>🎯 Quest 6: Challenge — boot camp</h2>
+  <div class="challenge">
+    <h4>🎯 Challenge: Boot camp</h4>
+    <p>Time to put hands on keyboard. Install OpenCode (or team up with a grown-up/teacher for the install step), launch it, and fire your first prompt. Then tick the boxes below — they're saved on this device, so progress sticks.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch02-a"> I installed OpenCode (or watched it get installed)</label>
+    <label class="check-row"><input type="checkbox" data-check="ch02-b"> I launched the TUI and saw the input box</label>
+    <label class="check-row"><input type="checkbox" data-check="ch02-c"> I fired my first prompt and watched it think → use tools → finish</label>
+  </div>
+</section>
+
+<section class="quest" id="quest-boss">
+  <h2>👑 Quest 7: Boss quiz</h2>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 2 quiz</p>
+      <p>Five questions on installs, keys, permissions and hiccups. Pass with 70% or better to earn <strong>⭐ 100 XP</strong>. Every answer comes with an explanation — boss fights are learning fights.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l02"></div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p><strong>Recap in one breath:</strong> install OpenCode from the official docs, launch it with <code>opencode</code>, tour the TUI (prompt box, agent/model line, <code>tab agents</code>, <code>ctrl+p commands</code>, status bar and version; Enter sends, Shift+Enter newlines, / commands, @ files, ! shell), fire your first prompt, and remember the permission defaults are permissive for most tools — but reading <code>.env</code> / <code>.env.*</code> files and reaching outside your project folder ask first. Add rules to tighten them, and read every prompt you do get.</p>
+  <p class="small muted">⭐ 100 XP awaits — pass the boss quiz above to claim it.</p>
+  <p><strong>Next up: 🗣️ Level 3 — Prompt Fu.</strong> Your prompts are the controller, and from now on you'll play with buttons you can actually see. We'll compare weak prompts vs strong ones, learn the vibe loop, and you'll unlock the undo superpower.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

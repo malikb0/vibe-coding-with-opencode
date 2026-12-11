@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Make It Yours — Vibe Coder Academy: learn by building with the OpenCode AI coding agent.">
+<title>Make It Yours · Vibe Coder Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l09">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="9">
+  <p class="hook-kicker">Level 09</p>
+  <div class="lv-num" aria-hidden="true">09</div>
+  <div class="lv-main">
+    <h1>🎨 Make It Yours</h1>
+    <p class="lv-sub">AGENTS.md, custom commands and skills — your own power-ups.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 150 XP</span>
+      <span class="chip time">⏱️ 20 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">Ever grabbed a controller that was already shaped for YOUR hands? Buttons where your thumbs expect them, grips that fit, settings saved from last time? That's what this level is about — but for OpenCode. Right now it's a factory-default assistant. By the end you'll have written <strong>rules it always follows</strong>, <strong>commands you fire with one word</strong>, and <strong>skills it loads when the quest calls for them</strong>. Same console. Your profile. Your vibe.</p>
+
+<figure class="dgm" data-fig="custom-stack">
+  <svg viewBox="0 0 800 360" role="img" width="100%" aria-label="A three-layer customization stack of AGENTS dot m d, commands and skills" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+    <title>The customization stack</title>
+    <desc>Three stacked layers: AGENTS dot m d rules as the base, custom commands as one-word macros above, and skills as power-up packs on top.</desc>
+    <rect x="0.5" y="0.5" width="799" height="359" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="1"/>
+    <text x="400" y="44" text-anchor="middle" font-size="13" fill="var(--muted)" letter-spacing="1">CUSTOMIZATION STACK</text>
+    <rect x="200" y="64" width="400" height="60" rx="14" fill="var(--bg2)" stroke="var(--violet)" stroke-width="2"/>
+    <rect x="216" y="76" width="36" height="36" rx="10" fill="var(--panel)" stroke="var(--violet)" stroke-width="1.5"/>
+    <text x="234" y="94" text-anchor="middle" dominant-baseline="middle" font-size="18" fill="var(--violet)">✦</text>
+    <text x="272" y="90" font-size="18" font-weight="700" fill="var(--ink)">SKILLS</text>
+    <text x="272" y="109" font-size="12" fill="var(--muted)">power-up packs</text>
+    <rect x="468" y="81" width="114" height="26" rx="13" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="525" y="98" text-anchor="middle" font-size="12" fill="var(--violet)">on demand</text>
+    <rect x="200" y="150" width="400" height="60" rx="14" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+    <rect x="216" y="162" width="36" height="36" rx="10" fill="var(--panel)" stroke="var(--amber)" stroke-width="1.5"/>
+    <text x="234" y="180" text-anchor="middle" dominant-baseline="middle" font-size="18" fill="var(--amber)">/</text>
+    <text x="272" y="176" font-size="18" font-weight="700" fill="var(--ink)">COMMANDS</text>
+    <text x="272" y="195" font-size="12" fill="var(--muted)">one-word macros</text>
+    <rect x="468" y="167" width="114" height="26" rx="13" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="525" y="184" text-anchor="middle" font-size="12" fill="var(--amber)">type /</text>
+    <rect x="200" y="234" width="400" height="60" rx="14" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+    <rect x="216" y="246" width="36" height="36" rx="10" fill="var(--panel)" stroke="var(--cyan)" stroke-width="1.5"/>
+    <text x="234" y="264" text-anchor="middle" dominant-baseline="middle" font-size="18" fill="var(--cyan)">≡</text>
+    <text x="272" y="260" font-size="18" font-weight="700" fill="var(--ink)">AGENTS.md</text>
+    <text x="272" y="279" font-size="12" fill="var(--muted)">always-on rules</text>
+    <rect x="468" y="251" width="114" height="26" rx="13" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="525" y="268" text-anchor="middle" font-size="12" fill="var(--cyan)">at root</text>
+    <rect x="170" y="312" width="460" height="10" rx="8" fill="var(--line)"/>
+    <text x="400" y="344" text-anchor="middle" font-size="12" fill="var(--muted)">your project</text>
+    <line x1="648" y1="286" x2="648" y2="90" stroke="var(--line)" stroke-width="2"/>
+    <path d="M648 80 L641 92 L655 92 Z" fill="var(--muted)"/>
+    <text x="672" y="187" transform="rotate(-90 672 187)" text-anchor="middle" font-size="12" fill="var(--muted)">more power</text>
+  </svg>
+  <figcaption>The customization stack: AGENTS.md rules as the base layer, custom commands as one-word macros above it, and skills as loaded power-up packs on top.</figcaption>
+</figure>
+
+<section class="quest" id="quest-profile">
+  <h2>📜 Quest 1: Set your console profile — AGENTS.md</h2>
+  <p>The simplest, mightiest customization there is: a plain text file called <strong>AGENTS.md</strong> that lives in your project folder. OpenCode reads it automatically, and everything inside it becomes instructions the agent <em>always</em> follows — no repeating yourself in every prompt, ever again:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">AGENTS.md</span></div>
+    <pre><code># My project rules
+
+- I'm 13 — explain code like I'm 13: short words, no mystery jargon
+- Use Python for everything in this project
+- Never touch the git config
+- After every change, tell me in ONE sentence what changed
+- If a request is unclear, ask me one question instead of guessing</code></pre>
+  </div>
+  <p>That's it. That's the whole magic. From now on, every session in this folder starts with OpenCode already knowing you're 13, already committed to Python, and already promised not to touch the git config. It's your console profile: set it once, and every game respects it.</p>
+  <div class="terminal" data-demo="ch09-custom"></div>
+  <p>Watch the demo: the rules get written FIRST, then a totally normal request — and look at the output. The explanation comes out in kid-words, in Python, with the one-sentence summary. The rules didn't just exist; they <em>worked</em>.</p>
+</section>
+
+<section class="quest" id="quest-rules-where">
+  <h2>🗺️ Quest 2: Where rules live</h2>
+  <p>AGENTS.md isn't stuck in one spot — it's a system with layers, and each layer covers a different territory:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">rule-layers.txt</span></div>
+    <pre><code>PROJECT rules  → AGENTS.md in your project folder (this project only)
+GLOBAL rules   → ~/.config/opencode/AGENTS.md (EVERY project you open)
+NESTED rules   → AGENTS.md in sub-folders — discovered when working there
+EXTRA sources  → an "instructions" list in your config can point OpenCode
+                 at more rule files (even by path, glob or URL)</code></pre>
+  </div>
+  <p>The everyday move is simple: <strong>project-specific stuff goes in the project's AGENTS.md</strong> (“this is my snake game, use Python”). <strong>Stuff true for ALL your projects goes global</strong> (“I'm learning, always explain like I'm 13”). And if you ever meet an older project with a <code>CLAUDE.md</code> file instead, OpenCode understands that too — it's a fallback, like a compatible old save file that any console can read.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Global rules are permanent tattoos</p>
+      <p>Anything you write in the GLOBAL AGENTS.md applies to every single project you ever open with OpenCode. Write there carefully — a weird rule today is a weird rule at your next project too. When in doubt, keep rules project-local where they can't follow you into dungeons you didn't plan to enter.</p>
+    </div>
+  </div>
+</section>
+<section class="quest" id="quest-commands">
+  <h2>⌨️ Quest 3: Custom commands — your own one-word macros</h2>
+  <p>Remember how fighting game pros memorize combo inputs? A <strong>custom command</strong> is that, but for prompts. You write a markdown file, and it becomes a slash command you fire in one go. Commands live in <code>.opencode/commands/</code>, and the file name becomes the command name:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">.opencode/commands/newgame.md</span></div>
+    <pre><code>---
+description: Start a new mini-game with my standard rules
+---
+
+Create a new single-file Python game called $1.
+Standard rules: arrow keys to move, a score counter,
+and a game-over screen. My extra twist: $ARGUMENTS</code></pre>
+  </div>
+  <p>Now typing <code>/newgame snake</code> in the TUI fires the whole prompt with “snake” dropped into the <code>$1</code> slot — and anything else you type after it lands in <code>$ARGUMENTS</code> (that's the “everything else” bag; <code>$2</code>, <code>$3</code>… grab individual words too). One word in, full spec out. That's a macro with opinions.</p>
+  <p>Commands can even do magic tricks: a line like <code>!`git status`</code> inside the file runs that shell command and injects its output into the prompt — so your command arrives with fresh, real information already attached. And like everything else, command files have an ID-card frontmatter (description, which agent runs it, even which model) and can live globally or per-project — with project versions winning over global ones when both exist.</p>
+  <div class="callout joke">
+    <span class="co-ico">🕹️</span>
+    <div class="co-body">
+      <p class="co-title">Macro farming</p>
+      <p>Writing a custom command is the coding equivalent of binding “ultimate move” to one comfy button. Pros don't type combos — they press ONE button and watch the fireworks. <code>/newgame snake</code> → fireworks. You're welcome.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-skills">
+  <h2>🎒 Quest 4: Skills — power-up packs OpenCode grabs when needed</h2>
+  <p>A <strong>skill</strong> is a power-up pack: a folder with a <code>SKILL.md</code> inside that teaches OpenCode a whole procedure — plus optional extra scripts and reference files it can pull in. Skills live in <code>.opencode/skills/</code>, one folder per skill:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">.opencode/skills/game-rules/SKILL.md</span></div>
+    <pre><code>---
+name: game-rules
+description: My game design playbook — scoring, difficulty curves and the juice checklist. Use when designing or balancing a game.
+---
+
+# My game design playbook
+1. Every game needs ONE core verb (jump, shoot, bounce…)
+2. Difficulty ramps: easy for 30 seconds, then spice
+3. Juice checklist: screen shake, sound, particles…</code></pre>
+  </div>
+  <p>Here's the clever bit: OpenCode sees every skill's <strong>description</strong> up front (the advertisement), but only loads the full pack when the quest actually calls for it — via the skill tool, or when you summon it directly with <code>@game-rules</code>. That's why descriptions matter: a good description is the difference between “power-up acquired!” and a power-up sitting in a chest nobody opens. Skills can also live globally, so your best playbook travels between projects.</p>
+</section>
+
+<section class="quest" id="quest-vibe">
+  <h2>🎛️ Quest 5: Stack them — the custom setup</h2>
+  <p>Rules, commands, skills — they're not three separate systems, they're one loadout. Here's how a fully customized you works:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">the-loadout.txt</span></div>
+    <pre><code>AGENTS.md  → the DEFAULTS: who you are, how you like explanations,
+             the hard never-do-this rules. Always on, zero effort.
+/newgame   → the MACROS: repeated prompts you'd otherwise retype,
+             fired with one word + arguments.
+/game-rules skill → the DEEP PACK: full playbooks loaded only
+             when the quest needs them.</code></pre>
+  </div>
+  <p>Start tiny, though. One AGENTS.md with three honest rules beats a 40-rule fortress you'll never maintain. Add a command only when you've typed the same prompt three times. Add a skill only when you have a real playbook in your head. Customization is a garden, not a launch sequence — plant, watch what grows, prune the rest.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">The 3-rule starter pack</p>
+      <p>New project? Write these three lines into its AGENTS.md and you're already customized: <strong>1)</strong> who you are and how you want explanations, <strong>2)</strong> the language/tool this project uses, <strong>3)</strong> one thing it must never touch. Three rules. That's the whole meta. Everything else is DLC.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-challenge">
+  <h2>🎯 Quest 6: Challenge — three rules + two power-ups</h2>
+  <div class="challenge">
+    <h4>🎯 Challenge: Three rules + two power-ups</h4>
+    <p>Pick a dream project (a Minecraft-style mining game? a space shooter? a quiz game about YOUR family?). First you'll write <strong>three rules</strong>, then build the two power-ups from Quests 3 and 4 — a <code>/newgame</code> command and a <code>game-rules</code> skill — and finally test the whole loadout.</p>
+    <p><strong>Step 1 — your three rules.</strong> Write an AGENTS.md-style rules block: one about how OpenCode should explain things, one about the project's tech, one hard “never” rule. Create it as a real AGENTS.md in a project folder and test that OpenCode follows it.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch09-a"> I wrote 3 rules for my dream project</label>
+    <label class="check-row"><input type="checkbox" data-check="ch09-b"> I created it as a real AGENTS.md file</label>
+    <label class="check-row"><input type="checkbox" data-check="ch09-c"> I tested it — OpenCode followed my rules in its answer</label>
+    <p><strong>Step 2 — the /newgame command.</strong> Make <code>.opencode/commands/newgame.md</code> with the template from Quest 3, keeping the <code>$1</code> and <code>$ARGUMENTS</code> slots.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch09-d"> I created .opencode/commands/newgame.md</label>
+    <p><strong>Step 3 — the game-rules skill.</strong> Make <code>.opencode/skills/game-rules/SKILL.md</code> with the playbook template from Quest 4.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch09-e"> I created .opencode/skills/game-rules/SKILL.md</label>
+    <p><strong>Step 4 — test both.</strong> Fire <code>/newgame snake</code> and summon <code>@game-rules</code>, and confirm each one does what you wrote.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch09-f"> I tested both — /newgame fired and @game-rules loaded</label>
+  </div>
+</section>
+
+<section class="quest" id="quest-boss">
+  <h2>👑 Quest 7: Boss quiz</h2>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 9 quiz</p>
+      <p>Five questions on rules files, custom commands and skills. Pass with 70% or better to earn <strong>⭐ 150 XP</strong>. Explanations always shown — because even the final boss of customization teaches its patterns.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l09"></div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p><strong>Recap in one breath:</strong> AGENTS.md is your console profile — rules OpenCode always follows, per-project or globally (careful, global follows you everywhere). Custom commands in <code>.opencode/commands/</code> turn long prompts into one-word macros with <code>$ARGUMENTS</code>. Skills in <code>.opencode/skills/</code> are power-up packs advertised by their description and loaded when the quest calls. Stack them small and honest.</p>
+  <p class="small muted">⭐ 150 XP awaits — pass the boss quiz above to claim it. Your XP is saved on this device, so you can close the tab and come back anytime.</p>
+  <p><strong>Next up: 🔌 Level 10 — MCP Superpowers.</strong> Time to plug external tools into OpenCode like USB controllers — new abilities for your AI brain, straight from the Model Context Protocol.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Python Speedrun — Vibe Coder Academy: learn by building with the OpenCode AI coding agent.">
+<title>Python Speedrun · Vibe Coder Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l04">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="4">
+  <p class="hook-kicker">Level 04</p>
+  <div class="lv-num" aria-hidden="true">04</div>
+  <div class="lv-main">
+    <h1>🐍 Python Speedrun</h1>
+    <p class="lv-sub">Learn Python basics by building a number-guessing game.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 150 XP</span>
+      <span class="chip time">⏱️ 25 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">Here's a secret the textbooks don't tell you: <strong>you don't need to memorize Python.</strong> OpenCode writes the code — remember Level 1, you're the director. But here's the other secret: a director who knows what a “loop” and a “variable” are gives <em>way</em> better directions… and can spot it when the builder fakes the stunt double. This level is a speedrun of the Python basics — just enough to direct your AI builder and check its work. No memorizing. Promise.</p>
+
+<figure class="dgm" data-fig="python-road">
+  <svg viewBox="0 0 800 360" role="img" width="100%" aria-label="A winding learning road with six Python milestone stops" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+    <title>The Python speedrun road</title>
+    <desc>A winding road with six numbered stops: variables, if and else, loops, lists, functions and errors.</desc>
+    <rect x="0.5" y="0.5" width="799" height="359" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="1"/>
+    <path d="M60 300 C 80 300, 85 280, 110 280 C 150 280, 195 200, 240 200 C 285 200, 325 280, 370 280 C 415 280, 455 200, 500 200 C 545 200, 585 280, 630 280 C 672 280, 700 170, 730 170" fill="none" stroke="var(--line)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M60 300 C 80 300, 85 280, 110 280 C 150 280, 195 200, 240 200 C 285 200, 325 280, 370 280 C 415 280, 455 200, 500 200 C 545 200, 585 280, 630 280 C 672 280, 700 170, 730 170" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="14 16" stroke-linecap="round"/>
+    <g>
+      <circle cx="110" cy="280" r="18" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+      <text x="110" y="285" text-anchor="middle" font-size="13" font-weight="700" fill="var(--cyan)">1</text>
+      <text x="110" y="318" text-anchor="middle" font-size="15" fill="var(--ink)">Variables</text>
+    </g>
+    <g>
+      <circle cx="240" cy="200" r="18" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+      <text x="240" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="var(--amber)">2</text>
+      <text x="240" y="160" text-anchor="middle" font-size="15" fill="var(--ink)">If / else</text>
+    </g>
+    <g>
+      <circle cx="370" cy="280" r="18" fill="var(--bg2)" stroke="var(--lime)" stroke-width="2"/>
+      <text x="370" y="285" text-anchor="middle" font-size="13" font-weight="700" fill="var(--lime)">3</text>
+      <text x="370" y="318" text-anchor="middle" font-size="15" fill="var(--ink)">Loops</text>
+    </g>
+    <g>
+      <circle cx="500" cy="200" r="18" fill="var(--bg2)" stroke="var(--violet)" stroke-width="2"/>
+      <text x="500" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="var(--violet)">4</text>
+      <text x="500" y="160" text-anchor="middle" font-size="15" fill="var(--ink)">Lists</text>
+    </g>
+    <g>
+      <circle cx="630" cy="280" r="18" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+      <text x="630" y="285" text-anchor="middle" font-size="13" font-weight="700" fill="var(--amber)">5</text>
+      <text x="630" y="318" text-anchor="middle" font-size="15" fill="var(--ink)">Functions</text>
+    </g>
+    <g>
+      <circle cx="730" cy="170" r="18" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+      <text x="730" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="var(--cyan)">6</text>
+      <text x="730" y="130" text-anchor="middle" font-size="15" fill="var(--ink)">Errors</text>
+    </g>
+  </svg>
+  <figcaption>The Python speedrun road: variables → decisions → loops → functions → inventory → reading errors. Six short stops to director status.</figcaption>
+</figure>
+
+<p><strong>Python</strong> is the programming language this whole academy runs on — and it's the perfect first language because it reads almost like English. Compare these two recipes for the same cake:</p>
+<div class="code-block">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">python-vs-other.txt</span></div>
+  <pre><code>Python:        print("Hello, Vibe Coder!")
+
+Some other     System.out.println("Hello,
+language:      Vibe Coder!");  // ...and 6 more
+             // symbols you didn't ask for</code></pre>
+</div>
+<p>Python skips the clutter. Fewer symbols, fewer mistakes, more game. And because OpenCode is extremely good at Python, learning a little of it makes every prompt you write sharper. You're not trying to become a Python encyclopedia — you're learning enough to <strong>direct and double-check</strong>. That's the whole quest.</p>
+<div class="callout joke">
+  <span class="co-ico">🧠</span>
+  <div class="co-body">
+    <p class="co-title">Memory check</p>
+    <p>You don't need to memorize any of this chapter. Not one line. Real pros look things up constantly — even the person who invented Python checks how Python works sometimes (kidding. Mostly.). Your brain's job is understanding, not storing. Store the vibes, look up the syntax.</p>
+  </div>
+</div>
+
+<section class="quest" id="quest-boxes">
+  <h2>📦 Quest 1: Variables &amp; lists — boxes and inventory</h2>
+  <p>A <strong>variable</strong> is a labeled box that stores a value so your program can remember it. You name the box, put something inside, and use the name later:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">boxes.py</span></div>
+    <pre><code>score = 0              # a box labeled "score", holding 0
+player_name = "Steve"  # a box labeled "player_name", holding text
+gems = 12              # mining day went WELL
+
+score = score + 1      # open the box, add 1, put it back → score is now 1</code></pre>
+  </div>
+  <p>The <code>=</code> sign doesn't mean “equals” like in math — it means “put into the box.” So <code>score = score + 1</code> reads as: “take what's in the score box, add 1, store it back.” Mine one ore, score goes up by one. That's the whole trick.</p>
+  <p>Games store LOTS of stuff, so Python has containers. A <strong>list</strong> is a row of items — literally your inventory bar. A <strong>dictionary</strong> (dict for short) is a shelf of labeled slots — item name → what it is:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">inventory.py</span></div>
+    <pre><code>inventory = ["sword", "torch", "bread"]   # a list: a row of items
+pets = {"dog": "Bark", "cat": "Meow"}     # a dict: labeled slots
+
+inventory[0]        # the FIRST item → "sword" (computers count from 0!)
+pets["dog"]         # look up the dog slot → "Bark"</code></pre>
+  </div>
+  <p>Yes, computers start counting at 0. No, you didn't misread it. <code>inventory[0]</code> is the first slot, <code>inventory[1]</code> the second. Once your brain accepts it, it never bugs you again. (It's like the first floor of a building being called “G” in some countries — weird at first, normal forever after.)</p>
+</section>
+<section class="quest" id="quest-decisions">
+  <h2>🔀 Quest 2: if/else &amp; loops — decisions and repeats</h2>
+  <p>An <strong>if/else</strong> is a decision branch — the exact same thing a game does when you press a key. “IF the player's health is 0, ELSE show game over.” Python reads it like a choose-your-own-adventure book:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">decisions.py</span></div>
+    <pre><code>if health == 0:
+    print("Game over!")      # this runs ONLY when health is 0
+else:
+    print("Keep mining!")    # otherwise, this runs instead</code></pre>
+  </div>
+  <p>Two rules to notice: the <code>:</code> at the end of an if/else line means “here comes the result,” and the indented lines underneath belong to that branch. Indentation = “this line is inside that decision.” In Python those spaces ARE the structure — no curly braces, no drama.</p>
+  <p>A <strong>loop</strong> repeats something — like mining the same ore row over and over until you hit bedrock. Without loops you'd write “mine. mine. mine. mine.” a thousand times. With one loop, you write it once:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">loops.py</span></div>
+    <pre><code>for ore_row in range(10):        # repeat 10 times
+    mine_diamond()               # ...this line runs each time
+    print("Row done! Diamonds: " + str(score))</code></pre>
+  </div>
+  <p>That's a <strong>for loop</strong>: “for each thing in this list of things, do this.” Loops + decisions are 90% of every game ever made — the AI uses them constantly, so recognizing them means you can actually read what OpenCode writes.</p>
+</section>
+
+<section class="quest" id="quest-functions">
+  <h2>🎒 Quest 3: Functions — move commands you name once</h2>
+  <p>A <strong>function</strong> is a bundle of commands you give a name, then reuse anywhere — like naming a move in a fighting game. Instead of retyping “jump, spin, slash” every boss fight, you name the combo <code>special_attack()</code> and fire it whenever:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">moves.py</span></div>
+    <pre><code>def special_attack():            # name the move ONCE
+    print("JUMP!")
+    print("SPIN!")
+    print("SLASH!")              # 3 commands, one name
+
+special_attack()                 # ...fire it anytime: boom, combo
+special_attack()                 # again. and again. infinite combo.</code></pre>
+  </div>
+  <p>The <code>def</code> keyword means “define a new move.” Functions can also take <strong>inputs</strong> (called arguments) — like a spell that needs a target: <code>fireball("zombie")</code> hits the zombie. Name it once, use it forever, and when the AI writes <code>def update_score():</code> you instantly know: “ah, a named move for updating the score.” You're reading the game's move list now.</p>
+</section>
+
+<section class="quest" id="quest-errors">
+  <h2>🗺️ Quest 4: Error messages — the treasure map</h2>
+  <p>Red scary text appears. Your heart rate goes up. STOP. Breathe. Here's the reframe that changes everything: <strong>an error message is not a failure — it's a treasure map.</strong> It tells you exactly where the treasure (the bug) is buried. And like any good map, it has a readable structure:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">oops.txt</span></div>
+    <pre><code>Traceback (most recent call last):
+  File "guess_game.py", line 14, in &lt;module&gt;
+    prnt("You win!")
+NameError: name 'prnt' is not defined</code></pre>
+  </div>
+  <p>Read it like a pro and the whole thing collapses into one sentence: <strong>the BOTTOM line usually says what broke.</strong> <code>NameError: name 'prnt' is not defined</code> → “you used a name the computer doesn't know.” And the line right above it shows WHERE: line 14, <code>prnt("You win!")</code> — a typo! You meant <code>print</code>. That's it. That's the whole bug. Two minutes of “ohhh, THAT's why” and you've slain a dragon.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Don't paste “it's broken”</p>
+      <p>When something breaks, don't tell OpenCode “it's broken” — paste the ACTUAL error text (or the file with <code>@guess_game.py</code> and describe what happened). The error text IS the treasure map; without it OpenCode is hunting blind. Copy the bottom line at minimum.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-project">
+  <h2>🎮 Quest 5: Mini-project — the number-guessing game</h2>
+  <p>Time to put the basics to work. Your first real mission: a <strong>number-guessing game</strong> — the computer picks a secret number, you guess, it says “too high” or “too low” until you win. Classic. Simple. Perfect for practicing the director skills.</p>
+  <p>And here's the trick: you don't ask for the whole game in one giant wish. You break it into <strong>3 small asks</strong> — and after each one, you review the diff (the list of lines the AI added or changed) before saying “next.”</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">three-asks.txt</span></div>
+    <pre><code>ASK 1: make a number guessing game in one python file:
+       the computer picks a secret number 1-100,
+       i type guesses, and it says "too high" or "too low"
+
+ASK 2: add a guess counter — tell me how many guesses
+       i took when i finally win
+
+ASK 3: when i win, print one random victory taunt
+       from a list of 3 different ones</code></pre>
+  </div>
+  <p>Each ask is small, clear, and testable — remember Level 3? This is the vibe loop with training wheels off. Watch a real session (including the moment OpenCode catches its OWN bug — pros do that too):</p>
+  <div class="terminal" data-demo="ch04-python"></div>
+  <p>See the <span style="color:var(--coral)">✗ err line</span>? OpenCode tested its own work, spotted that the “too high” hint was backwards, fixed it, and re-tested — all before handing you the controller. That's what reviewing looks like when the AI reviews itself. Your job: read the diff, run the game, poke it, demand more sharks.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">The golden habit</p>
+      <p>After EVERY snippet OpenCode writes, ask: <strong>“explain this code to me like I'm 13.”</strong> No exception. OpenCode loves explaining — it's a teacher with a keyboard and unlimited patience. Ten explanations in and you'll start predicting what the AI writes next. That's the moment it clicks.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-challenge">
+  <h2>🎯 Quest 6: Challenge — direct the speedrun</h2>
+  <div class="challenge">
+    <h4>🎯 Challenge: Build the guessing game with 3 asks</h4>
+    <p>Fire up OpenCode and build the number-guessing game using the 3 asks above — one at a time. After each ask: read the diff, run the game, and ask “explain this code to me like I'm 13” about whatever changed. When you win a round, screenshot it (or write down your guess count) — that's your trophy.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch04-a"> I built the game with 3 separate asks</label>
+    <label class="check-row"><input type="checkbox" data-check="ch04-b"> I reviewed the diff after each ask</label>
+    <label class="check-row"><input type="checkbox" data-check="ch04-c"> I asked “explain this code to me like I'm 13” at least once</label>
+  </div>
+</section>
+
+<section class="quest" id="quest-mining">
+  <h2>⛏️ Side quest: Text Mining Adventure</h2>
+  <p><strong>Optional victory lap.</strong> Finished the guessing game? Here's the Minecraft-style build from the plan: a text game where you mine ores, stash them in an inventory, and sell or craft your way to a goal. Same Python basics, new adventure — a list/dict is your inventory, a loop is your pickaxe, if/else decides sell or craft, and functions are one-word actions.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Same tools, cave edition</p>
+      <p><strong>Inventory</strong> = a list or dict. <strong>Mining</strong> = a loop. <strong>Sell or craft</strong> = if/else. <strong>Actions</strong> = functions like <code>mine()</code> and <code>sell()</code>. You already know these — now they get a cave and a pickaxe.</p>
+    </div>
+  </div>
+  <p>Copy this strong prompt into OpenCode. It asks for one file, clear rules, and a win goal:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">mining-prompt.txt</span></div>
+    <pre><code>make a single-file Python text game called mining.py:
+- i start in a mine with an empty inventory (a list) and 0 coins
+- each turn i type: mine, inventory, sell, craft, or quit
+- mine adds a random ore (coal, iron, or gold) to my inventory
+- sell turns all my ores into coins (coal=1, iron=3, gold=10)
+- craft spends 20 coins on a better pickaxe that finds rarer ore
+- win when i reach 100 coins, then print a victory message
+- keep it simple, kid-friendly, and runnable with python mining.py</code></pre>
+  </div>
+  <p>Play it once, then grow it the same way you built the guessing game — one small ask at a time:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">mining-iterations.txt</span></div>
+    <pre><code>1. add a rare diamond worth 50 coins that only shows up sometimes
+2. add a shop that lists prices and lets me buy a torch
+3. change the goal: reach 200 coins to escape the mine</code></pre>
+  </div>
+  <div class="challenge">
+    <h4>⛏️ Challenge: mine to victory</h4>
+    <p>Build <code>mining.py</code> from the prompt above, play a few rounds, then add at least one of the iteration ideas. Read the diff after each ask, and ask “explain this code to me like I'm 13” whenever something is new.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch04-d"> I built and ran <code>mining.py</code></label>
+    <label class="check-row"><input type="checkbox" data-check="ch04-e"> I mined, sold, and crafted at least once</label>
+    <label class="check-row"><input type="checkbox" data-check="ch04-f"> I added one new idea (a rare gem, a shop, or a new goal)</label>
+  </div>
+</section>
+
+<section class="quest" id="quest-boss">
+  <h2>👑 Quest 7: Boss quiz</h2>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 4 quiz</p>
+      <p>Five questions on variables, loops, functions and reading error maps. Pass with 70% or better to earn <strong>⭐ 150 XP</strong> — your first 150! Every answer comes with an explanation, because even a boss fight teaches you its patterns.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l04"></div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p><strong>Recap in one breath:</strong> variables are labeled boxes, lists and dicts are inventory, if/else are decision branches, loops repeat like mining ore rows, functions are move commands you name once — and error messages are treasure maps whose BOTTOM line tells you what broke. Plus the golden habit: “explain this code to me like I'm 13,” always.</p>
+  <p class="small muted">⭐ 150 XP awaits — pass the boss quiz above to claim it. Your XP is saved on this device, so you can close the tab and come back anytime.</p>
+  <p><strong>Next up: 🕹️ Level 5 — Arcade Builder.</strong> Time to build a REAL arcade game with OpenCode — the game loop, picking your first game, and describing RULES instead of code. Start small, ship often.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

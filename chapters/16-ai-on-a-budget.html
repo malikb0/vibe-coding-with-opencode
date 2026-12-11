@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Level 16 of Vibe Coder Academy: choose a provider and model, keep API keys secret, understand tokens and context windows, and build habits that keep AI costs low.">
+<title>AI on a Budget · Vibe Coder Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l16">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="16">
+  <p class="hook-kicker">Bonus level</p>
+  <div class="lv-num" aria-hidden="true">16</div>
+  <div class="lv-main">
+    <h1>💸 AI on a Budget</h1>
+    <p class="lv-sub">Pick a model, guard your keys, and keep tokens — and money — from leaking away.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 250 XP</span>
+      <span class="chip time">⏱️ 30 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">Nobody hands you an AI for free forever. Behind every chat is a <strong>provider</strong>, a <strong>model</strong>, and a meter quietly counting <strong>tokens</strong>. The good news: the meter is not a mystery, and you don't need a wallet the size of a planet. This bonus level turns you into a smart shopper — you'll connect a provider, protect your secret keys like a password, choose the right-sized model, keep your context lean, and spot the habits that quietly burn money. Same power. Smaller bill.</p>
+
+<section class="quest" id="quest-choice">
+  <h2>🧭 Quest 1: "The AI" is really a choice</h2>
+  <p>When you talk to an AI coding agent, you are not talking to one magical brain. You are talking to a <strong>provider</strong> (the company or server that runs the model) and a <strong>model</strong> (the brain itself). OpenCode lets you mix and match, then refers to any combination with one tidy reference:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">model-reference.txt</span></div>
+    <pre><code>provider/model</code></pre>
+  </div>
+  <p>The provider is the part before the first <code>/</code>; the model is the rest. Some models also offer named <strong>variants</strong> — different settings for the same model, like a "thinks harder" mode — that you can switch between. Model IDs are case-sensitive, so copy them from the picker instead of typing from memory. The whole point of the reference is that "the AI" is a dial you can turn — cheaper for easy jobs, stronger for hard ones.</p>
+  <div style="overflow-x:auto;margin:18px 0;">
+    <table style="width:100%;border-collapse:collapse;font-size:15px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;">Model tier</th>
+          <th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;">Speed</th>
+          <th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;">Cost</th>
+          <th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;">Best for</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700;color:var(--ink);">🆓 Free / trial models</td>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);">Varies</td>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);">$0 (capped)</td>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);">Learning, tiny edits, trying ideas</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700;color:var(--ink);">💻 Small local model</td>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);">Depends on your computer</td>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);">No per-token bill</td>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);">Quick checks, offline work, small jobs</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700;color:var(--ink);">⚡ Fast cloud model</td>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);">Fast</td>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);">Low</td>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);">Boilerplate, bulk edits, first drafts</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700;color:var(--ink);">💎 Premium model</td>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);">Slower</td>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);">Higher</td>
+          <td style="padding:10px 12px;border-bottom:1px solid var(--line);">Architecture, hard bugs, final review</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">Rule of thumb: don't pay premium prices to rename a variable, and don't trust a tiny model with system design. Match the tier to the job.</p>
+  <div class="callout joke">
+    <span class="co-ico">🚗</span>
+    <div class="co-body">
+      <p class="co-title">Cars, not magic</p>
+      <p>A free scooter and a race car both get you to school. One is cheap and slow; one is fast and expensive. Using a race car to fetch one apple isn't "better" — it's just a bigger bill. Pick the vehicle for the trip.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-connect">
+  <h2>🔌 Quest 2: Connect a provider and sign in</h2>
+  <p>You can't drive a car you haven't unlocked. Connecting a provider means telling OpenCode which service to use and proving you're allowed to use it. There are two common front doors:</p>
+  <ul>
+    <li><strong>In the TUI:</strong> run <code>/connect</code>, pick a provider, and follow the prompts. Then run <code>/models</code> to choose one of that provider's models.</li>
+    <li><strong>From a terminal:</strong> run <code>opencode auth login</code> for the same flow without the full-screen interface.</li>
+  </ul>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">terminal</span></div>
+    <pre><code># inside the OpenCode TUI
+/connect
+/models
+
+# from a terminal — same login, no TUI
+opencode auth login
+opencode auth login --provider &lt;provider&gt; --method key
+opencode auth list
+opencode auth logout</code></pre>
+  </div>
+  <p>Some providers let you <strong>sign in with a subscription</strong> (an OAuth-style login that opens a browser or shows a code). Others hand you an <strong>API key</strong> — a long secret string you paste once. Both are normal. With no <code>--provider</code> flag, <code>opencode auth login</code> opens an interactive picker; pass <code>--provider &lt;provider&gt;</code> to skip the picker, and add <code>--method key</code> when you specifically want to paste a key. Use <code>opencode auth list</code> to see what's connected, and <code>opencode auth logout</code> to remove an account.</p>
+  <div class="terminal" data-demo="ch16-models"></div>
+  <div class="callout tip">
+    <span class="co-ico">🔐</span>
+    <div class="co-body">
+      <p class="co-title">Where the login is stored</p>
+      <p>Logins you add with <code>/connect</code> or <code>opencode auth login</code> are saved locally by OpenCode (in its own data folder), not scribbled into your project files. That's exactly what you want — your credentials stay out of the code you might share or publish.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-keys">
+  <h2>🔑 Quest 3: Keys are passwords (treat them like one)</h2>
+  <p>An API key is not a username. It is a <strong>password that spends money</strong>. Anyone who gets it can run up a bill in your name. So the first rule of keys is simple and absolute: <strong>never paste a key into a chat, a prompt, a screenshot, or a file you commit.</strong> The AI doesn't need to see your key — the provider connection already handles it.</p>
+  <p>When you do keep a key in a project, put it in a <code>.env</code> file and make sure that file is ignored by git. Then reference the <em>name</em> of the variable, not the value, so the secret never lives in your config:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">.gitignore</span></div>
+    <pre><code># never commit secrets
+.env
+.env.local
+*.env</code></pre>
+  </div>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">opencode.jsonc</span></div>
+    <pre><code>{
+  "$schema": "https://opencode.ai/config.json",
+  // the key lives in the environment, not in this file
+  "provider": {
+    "your-provider": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": { "apiKey": "{env:YOUR_PROVIDER_API_KEY}" },
+      "models": {
+        "your-model": { "name": "Your Model" }
+      }
+    }
+  }
+}</code></pre>
+  </div>
+  <p>The <code>{env:NAME}</code> placeholder tells OpenCode to read the value from the environment at runtime. The <code>npm</code> line names the provider's package, and <code>models</code> lists the model IDs you can pick. The config file can be shared safely because it contains a name, not a secret. You can also use <code>{file:path}</code> to read a key from a separate file outside the project.</p>
+  <div class="callout warn">
+    <span class="co-ico">🛑</span>
+    <div class="co-body">
+      <p class="co-title">Before you paste — the 4-second checklist</p>
+      <ul>
+        <li>Is this a <strong>key, token, or password</strong>? Then never paste it into chat or a committed file.</li>
+        <li>Am I about to paste a file that might be <code>.env</code> or another secrets file? Stop and check.</li>
+        <li>Would I be okay if this exact text appeared on the internet forever?</li>
+        <li>If a key already leaked: <strong>revoke it now</strong>, make a new one, and update the connection — assume it's public.</li>
+      </ul>
+    </div>
+  </div>
+  <p>Revoking is not embarrassing; it's the professional move. The worst outcome isn't "I made a mistake," it's "I noticed the mistake and left the key alive." Rotate first, explain later.</p>
+</section>
+
+<section class="quest" id="quest-config">
+  <h2>⚙️ Quest 4: A project config you can read</h2>
+  <p>OpenCode reads a project file called <code>opencode.jsonc</code> (or <code>opencode.json</code>) from your project folder. It's where you set the default model, tighten permissions, and tune behavior. You don't need a giant config — a small, honest one beats a copy-pasted novel. Start with the schema so your editor can check your work:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">opencode.jsonc</span></div>
+    <pre><code>{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "provider/fast-model",
+  "permission": {
+    "bash": {
+      "*": "ask",
+      "git status *": "allow",
+      "git diff *": "allow",
+      "git push *": "deny"
+    }
+  }
+}</code></pre>
+  </div>
+  <p>Replace <code>provider/fast-model</code> with a real reference you picked from <code>/models</code>. The permission rules read top to bottom and the <strong>last match wins</strong>, which is why the specific exceptions come after the broad rule. This example asks before <code>bash</code> commands, allows harmless git inspection, and blocks pushing — a calm, beginner-friendly setup.</p>
+  <p class="small muted">Config can also live in a global folder for every project, and project files override it. Keep the file short and current; a config nobody understands is worse than no config.</p>
+  <div class="callout tip">
+    <span class="co-ico">🧹</span>
+    <div class="co-body">
+      <p class="co-title">Small config, fewer surprises</p>
+      <p>Set only what you actually need: a default model, maybe a permission rule or two, maybe compaction. Every line you add is a line you must understand later. Boring config is a feature.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-tokens">
+  <h2>🪙 Quest 5: Tokens and the context window</h2>
+  <p>Models don't read letters; they read <strong>tokens</strong> — chunks of text roughly the size of a short word or part of one. Every instruction you type, every file the agent reads, and every reply it writes is counted in tokens. The <strong>context window</strong> is the maximum number of tokens the model can hold in mind at once. Fill it and older detail has to be summarized or dropped.</p>
+
+  <figure class="dgm" data-fig="token-budget">
+    <svg viewBox="0 0 800 360" role="img" width="100%" aria-labelledby="tb-title tb-desc" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:var(--mono,'JetBrains Mono',monospace)">
+      <title id="tb-title">The token budget meter</title>
+      <desc id="tb-desc">A horizontal bar shows one model's context window filled by system instructions, your messages, files the agent reads, and tool output, with free headroom left before automatic compaction kicks in.</desc>
+      <defs>
+        <clipPath id="tb-clip">
+          <rect x="60" y="112" width="680" height="78" rx="14"/>
+        </clipPath>
+      </defs>
+
+      <rect x="0.5" y="0.5" width="799" height="359" rx="16" fill="var(--panel,#151b3a)" stroke="var(--line,#2a3358)" stroke-width="1"/>
+
+      <text x="60" y="46" font-size="20" font-weight="700" fill="var(--ink,#f0f3ff)">Token budget meter</text>
+      <text x="60" y="68" font-size="13" fill="var(--muted,#9aa4c7)">what fills one context window before it must compact</text>
+
+      <text x="60" y="102" font-size="11" fill="var(--muted,#9aa4c7)">0 tokens</text>
+      <text x="740" y="102" font-size="11" text-anchor="end" fill="var(--muted,#9aa4c7)">context limit</text>
+
+      <rect x="60" y="112" width="680" height="78" rx="14" fill="var(--bg2,#10142b)"/>
+      <g clip-path="url(#tb-clip)">
+        <rect x="60" y="112" width="150" height="78" fill="var(--cyan,#2ee6ff)"/>
+        <rect x="210" y="112" width="90" height="78" fill="var(--violet,#9d7bff)"/>
+        <rect x="300" y="112" width="165" height="78" fill="var(--amber,#ffc14d)"/>
+        <rect x="465" y="112" width="115" height="78" fill="var(--magenta,#ff5ad1)"/>
+        <rect x="580" y="112" width="160" height="78" fill="var(--bg2,#10142b)"/>
+      </g>
+      <rect x="60" y="112" width="680" height="78" rx="14" fill="none" stroke="var(--line,#2a3358)" stroke-width="1.5"/>
+
+      <line x1="638" y1="104" x2="638" y2="198" stroke="var(--amber,#ffc14d)" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="638" y="214" font-size="11" text-anchor="middle" fill="var(--amber,#ffc14d)">auto-compact</text>
+
+      <rect x="60" y="238" width="16" height="16" rx="3" fill="var(--cyan,#2ee6ff)"/>
+      <text x="84" y="251" font-size="13" fill="var(--ink,#f0f3ff)">system + tools</text>
+      <rect x="250" y="238" width="16" height="16" rx="3" fill="var(--violet,#9d7bff)"/>
+      <text x="274" y="251" font-size="13" fill="var(--ink,#f0f3ff)">your messages</text>
+      <rect x="430" y="238" width="16" height="16" rx="3" fill="var(--amber,#ffc14d)"/>
+      <text x="454" y="251" font-size="13" fill="var(--ink,#f0f3ff)">files you @attach</text>
+      <rect x="610" y="238" width="16" height="16" rx="3" fill="var(--magenta,#ff5ad1)"/>
+      <text x="634" y="251" font-size="13" fill="var(--ink,#f0f3ff)">tool output</text>
+
+      <rect x="60" y="272" width="16" height="16" rx="3" fill="none" stroke="var(--line,#2a3358)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="84" y="285" font-size="13" fill="var(--muted,#9aa4c7)">free headroom</text>
+      <line x1="250" y1="280" x2="288" y2="280" stroke="var(--amber,#ffc14d)" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="300" y="285" font-size="13" fill="var(--muted,#9aa4c7)">compaction threshold (buffer kept free)</text>
+
+      <text x="60" y="324" font-size="12" fill="var(--muted,#9aa4c7)">When the window fills, OpenCode compacts older turns into a summary — recent work is kept, old detail is lost.</text>
+    </svg>
+    <figcaption>A context window is a fixed budget. System instructions, your messages, attached files, and tool output all spend from it. When it gets full, compaction summarizes the past so the session can keep going.</figcaption>
+  </figure>
+
+  <p>Two numbers matter in practice: the <strong>input</strong> you send and the <strong>output</strong> the model writes. Output tokens usually cost more than input tokens, which is one reason a rambling prompt that makes the model talk forever is expensive in two ways. And because long input can get truncated, <strong>put the important instructions first</strong> — they survive when the middle gets squeezed.</p>
+  <div class="callout tip">
+    <span class="co-ico">🧠</span>
+    <div class="co-body">
+      <p class="co-title">Compaction is a summary, not a save point</p>
+      <p>OpenCode automatically compacts near the limit: it replaces older conversation with a summary and keeps a token buffer free so the session can finish safely. You can tune it in your config — turn on <code>compaction.prune</code> to drop older tool output, or adjust <code>compaction.reserved</code> to change the buffer — but remember that compaction is <em>lossy</em>. If something is truly important, write it in your prompt or a notes file — don't assume it survives forever.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-small">
+  <h2>✂️ Quest 6: Keep context small (and cheap)</h2>
+  <p>Every token you add is a token you pay for and a token that pushes older details toward the shredder. So the goal isn't "give the AI everything" — it's "give the AI exactly what it needs." Three habits do most of the work:</p>
+  <ol class="steps">
+    <li><strong>Point, don't paste.</strong> Reference a file with <code>@</code> so the agent reads the real thing, instead of dumping a huge blob into the chat. <code>@snake.py</code> beats a 500-line paste — and it's more accurate.</li>
+    <li><strong>Write focused prompts.</strong> One clear task, the exact output you want, and "don't touch X." A tight prompt produces a tight answer; a vague one invites a novel.</li>
+    <li><strong>Clear or compact when a thread gets long.</strong> Start a fresh session for a new task, or let OpenCode compact. A long, wandering thread is the most expensive kind of clutter.</li>
+  </ol>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">prompt-compare.txt</span></div>
+    <pre><code>BLOATED:
+"here is my whole project, every file, please look at all of it and
+maybe fix the score bug and also improve the colors and add a menu..."
+
+FOCUSED:
+"@snake.py — the score stops updating after a food is eaten.
+Fix only that function. Don't change gameplay or styling."</code></pre>
+  </div>
+  <p>Look at what the focused prompt saves: it points to one file, names one bug, and fences off everything else. The agent reads less, guesses less, and writes a smaller diff. That's cheaper <em>and</em> safer. When you catch yourself re-reading the same file or re-pasting the same code, stop — that's pure waste.</p>
+  <div class="callout warn">
+    <span class="co-ico">🗑️</span>
+    <div class="co-body">
+      <p class="co-title">Don't re-read "just to be safe"</p>
+      <p>Re-opening the whole file because you forgot what was in it is one of the biggest quiet token drains. Read a window around the lines you need, remember what you learned, and move on. If a result contradicts your notes, then re-read the <em>changed</em> region.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-subagents">
+  <h2>🤖 Quest 7: Subagents cost context too</h2>
+  <p>Remember the agent squad? <strong>Build</strong> and <strong>Plan</strong> are primary agents you talk to. <strong>General</strong> and <strong>Explore</strong> are <strong>subagents</strong> launched to do a focused job — searching, exploring, or handling a scoped task — then reporting back. Subagents are great, but they are not free: each one is a whole new conversation with its own instructions, tools, and reading list.</p>
+  <p>That means a subagent can spend a surprising number of tokens before it tells you anything. A few habits keep that cost sane:</p>
+  <ul>
+    <li><strong>Give each subagent an explicit file list</strong> it owns, and say what it must <em>not</em> touch.</li>
+    <li><strong>One responsibility per subagent</strong> — content, or verification, or visuals. Not all three.</li>
+    <li><strong>Don't duplicate work</strong> between the main thread and a subagent; that's paying twice for the same answer.</li>
+    <li><strong>Keep their reports short.</strong> Ask for the changed lines or a short summary, not a transcript.</li>
+  </ul>
+  <div class="callout joke">
+    <span class="co-ico">🧾</span>
+    <div class="co-body">
+      <p class="co-title">Every helper orders their own pizza</p>
+      <p>If you send five friends to "figure out dinner," you get five pizzas and five bills. A subagent is a helper with its own tab. Give it a narrow job, a clear scope, and a short report — then you get one useful answer instead of a buffet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-budget">
+  <h2>💰 Quest 8: Budget plan, challenge, and boss quiz</h2>
+  <p>A budget isn't a spreadsheet you stare at; it's a set of habits you repeat. Here's a simple plan that works for a student, a hobbyist, or a small team:</p>
+  <ol class="steps">
+    <li><strong>Right-size the model.</strong> Fast/cheap for bulk and drafts; premium for architecture, hard debugging, and final review; free or local for tiny checks.</li>
+    <li><strong>Keep the main thread thin.</strong> Use it for decisions and coordination; summarize instead of dumping logs.</li>
+    <li><strong>Read surgically.</strong> Grep first, read a window, reference files with <code>@</code>. Don't paste whole files.</li>
+    <li><strong>Small changes, one task at a time.</strong> Ask for the smallest correct change, not a rewrite.</li>
+    <li><strong>Let deterministic tools do exact work.</strong> Calculators, scripts, linters, formatters, and link checkers don't need model tokens at all.</li>
+    <li><strong>Scope subagents and avoid re-reads.</strong> Name the files they own; don't pay twice for the same context.</li>
+    <li><strong>Watch the meter.</strong> Run <code>opencode stats</code> to see token use and cost, check your provider's dashboard, and set a spend limit where it's offered. Measure before and after, then fix the habit — not just the symptom.</li>
+  </ol>
+
+  <div class="challenge">
+    <h4>🎯 Challenge: trim one expensive habit</h4>
+    <p>Pick one task you've already done in this academy. Re-run it the budget way: name the model tier out loud, point to files with <code>@</code> instead of pasting, and write one focused prompt with a "don't touch" rule. Then compare: shorter prompt, smaller diff, fewer re-reads. Finally, do the key-safety pass — confirm <code>.env</code> is ignored and no secret is sitting in a file you would share.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch16-a"> I chose a model tier that matches the job (not premium for busywork)</label>
+    <label class="check-row"><input type="checkbox" data-check="ch16-b"> I pointed to files with @ instead of pasting, and wrote one focused prompt</label>
+    <label class="check-row"><input type="checkbox" data-check="ch16-c"> I confirmed .env is ignored and no key is in a shareable file</label>
+  </div>
+
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 16 quiz</p>
+      <p>Questions on model references, keys, tokens, context, and subagent cost. Pass with 70% or better to earn <strong>⭐ 250 XP</strong>. Explanations after every answer — a good budget is built on understanding, not luck.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l16"></div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Bonus level complete!</h2>
+  <p><strong>Recap in one breath:</strong> "the AI" is a choice of <code>provider/model</code>; connect with <code>/connect</code> or <code>opencode auth login</code>; keys are passwords — keep them in <code>.env</code>, ignore that file, use <code>{env:NAME}</code>, and revoke if leaked; a small <code>opencode.jsonc</code> sets your default model and permissions; tokens fill a fixed context window that gets compacted; keep context lean with <code>@</code> references, focused prompts, and fresh sessions; subagents spend their own tokens, so scope them; and the cheapest setup is a habit — right-sized model, thin main thread, surgical reads, deterministic tools.</p>
+  <p class="small muted">⭐ 250 XP awaits — pass the boss quiz above to claim it.</p>
+  <p><strong>You made it to the end of the academy.</strong> You can build, mod, plan, debug, and now spend wisely. Take a victory lap through the <a href="../cheatsheet.html">cheatsheet</a>, then go build something that would have looked impossible at Level 1. 💸⚡</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

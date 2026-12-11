@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+*.log
+/tmp
+
+# local-only notes (never commit or publish)
+internal/
+
+# local secrets and keys (never commit or publish)
+.env
+.env.*
+*.env
+*.key
+*.pem

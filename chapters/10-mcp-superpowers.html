@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MCP Superpowers — Vibe Coder Academy: learn by building with the OpenCode AI coding agent.">
+<title>MCP Superpowers · Vibe Coder Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l10">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="10">
+  <p class="hook-kicker">Level 10</p>
+  <div class="lv-num" aria-hidden="true">10</div>
+  <div class="lv-main">
+    <h1>🔌 MCP Superpowers</h1>
+    <p class="lv-sub">Plug new abilities into your AI with MCP servers.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 150 XP</span>
+      <span class="chip time">⏱️ 18 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">Quick honesty before we start: MCP is a <strong>nice-to-have superpower, not required to finish the game.</strong> You could clear every level with what you've got. But remember when a console's USB port accepted a new controller, a racing wheel, or a dance mat — suddenly the machine does things it couldn't do before? That's MCP for your AI brain. Plug in a server, gain a new ability. Let's look at the ports.</p>
+
+<figure class="dgm" data-fig="mcp-usb">
+  <svg viewBox="0 0 800 360" role="img" width="100%" aria-label="A central hub with six MCP modules plugged into its ports" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+    <title>MCP USB ports</title>
+    <desc>OpenCode sits in the middle as a hub, with MCP server modules on the left and right plugged in through cables and ports, each adding new tools.</desc>
+    <rect x="0.5" y="0.5" width="799" height="359" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="1"/>
+    <path d="M300 150 C 260 150, 236 70, 212 70" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M300 180 L212 180" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M300 210 C 260 210, 236 290, 212 290" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M500 150 C 540 150, 564 70, 588 70" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M500 180 L588 180" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M500 210 C 540 210, 564 290, 588 290" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+    <rect x="300" y="120" width="200" height="120" rx="20" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+    <rect x="292" y="142" width="16" height="16" rx="8" fill="var(--panel)" stroke="var(--cyan)" stroke-width="2"/>
+    <rect x="292" y="172" width="16" height="16" rx="8" fill="var(--panel)" stroke="var(--amber)" stroke-width="2"/>
+    <rect x="292" y="202" width="16" height="16" rx="8" fill="var(--panel)" stroke="var(--lime)" stroke-width="2"/>
+    <rect x="492" y="142" width="16" height="16" rx="8" fill="var(--panel)" stroke="var(--violet)" stroke-width="2"/>
+    <rect x="492" y="172" width="16" height="16" rx="8" fill="var(--panel)" stroke="var(--cyan)" stroke-width="2"/>
+    <rect x="492" y="202" width="16" height="16" rx="8" fill="var(--panel)" stroke="var(--amber)" stroke-width="2"/>
+    <rect x="50" y="43" width="160" height="54" rx="12" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+    <rect x="204" y="61" width="12" height="18" rx="8" fill="var(--cyan)"/>
+    <text x="130" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">Web Search</text>
+    <rect x="50" y="153" width="160" height="54" rx="12" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+    <rect x="204" y="171" width="12" height="18" rx="8" fill="var(--amber)"/>
+    <text x="130" y="185" text-anchor="middle" font-size="15" fill="var(--ink)">Database</text>
+    <rect x="50" y="263" width="160" height="54" rx="12" fill="var(--bg2)" stroke="var(--lime)" stroke-width="2"/>
+    <rect x="204" y="281" width="12" height="18" rx="8" fill="var(--lime)"/>
+    <text x="130" y="295" text-anchor="middle" font-size="15" fill="var(--ink)">Calendar</text>
+    <rect x="590" y="43" width="160" height="54" rx="12" fill="var(--bg2)" stroke="var(--violet)" stroke-width="2"/>
+    <rect x="584" y="61" width="12" height="18" rx="8" fill="var(--violet)"/>
+    <text x="670" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">GitHub</text>
+    <rect x="590" y="153" width="160" height="54" rx="12" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+    <rect x="584" y="171" width="12" height="18" rx="8" fill="var(--cyan)"/>
+    <text x="670" y="185" text-anchor="middle" font-size="15" fill="var(--ink)">Browser</text>
+    <rect x="590" y="263" width="160" height="54" rx="12" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+    <rect x="584" y="281" width="12" height="18" rx="8" fill="var(--amber)"/>
+    <text x="670" y="295" text-anchor="middle" font-size="15" fill="var(--ink)">Files</text>
+    <text x="400" y="150" text-anchor="middle" font-size="12" fill="var(--cyan)" letter-spacing="1">◇ MCP HUB</text>
+    <text x="400" y="178" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">OPENCODE</text>
+    <text x="400" y="202" text-anchor="middle" font-size="13" fill="var(--muted)">the agent</text>
+  </svg>
+  <figcaption>USB ports for your AI brain: OpenCode in the middle, MCP servers plugged in on the side — each one adds new tools the agent can use.</figcaption>
+</figure>
+
+<section class="quest" id="quest-usb">
+  <h2>🔌 Quest 1: What is MCP?</h2>
+  <p><strong>MCP</strong> stands for <strong>Model Context Protocol</strong>. Fancy name, simple idea: it's a standard way for <strong>external tools and servers to plug into OpenCode</strong>. Out of the box, OpenCode is great at code stuff — reading files, writing files, running commands. MCP adds abilities it didn't come with: checking a website, querying a database, talking to a service — whatever a plugged-in server offers.</p>
+  <p>The metaphor that makes it click: your console has USB ports. The console alone is fine — but plug in a camera and it takes pictures; plug in a steering wheel and it's a racing game. <strong>MCP servers are the controllers for your AI.</strong> Plug one in, and OpenCode instantly gains that controller's moves. The protocol is just the shape of the port — the same socket any conforming controller fits.</p>
+  <div class="callout joke">
+    <span class="co-ico">🎮</span>
+    <div class="co-body">
+      <p class="co-title">The accessory aisle</p>
+      <p>MCP is the accessory aisle for your AI: steering wheel here, dance mat there, camera that photographs your code. Plug something in, instant new move. Just like real consoles — except these controllers can read your homework. (Only the ones you trust. See Quest 5. 👀)</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-plug">
+  <h2>🎮 Quest 2: Plugging in a server</h2>
+  <p>Adding an MCP server is one command, and it works two ways — remote (a server at a web address) or local (a command that runs on your own machine):</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">plug-in.txt</span></div>
+    <pre><code># remote server — plug in by its web address:
+opencode mcp add myserver --url https://my-mcp-server.example.com
+
+# local server — plug in by the command that starts it:
+opencode mcp add mytools -- some-command ...
+
+# underneath, it's saved in your config:
+mcp.servers.myserver → the server's settings</code></pre>
+  </div>
+  <p>That's the whole installation ritual: name it, point at it, done. OpenCode stores the server under <code>mcp.servers</code> in your config, so it remembers your controllers between sessions — like a console remembering a paired controller the next time you press the power button.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Optional: a first trusted server</p>
+      <p>Want a concrete example? <strong>Context7</strong> is a popular docs-lookup MCP server and a good first “trusted server” to try — the flow is exactly the same <code>opencode mcp add</code> + <code>/mcps</code> (with a grown-up). Totally optional; this level works without it.</p>
+    </div>
+  </div>
+</section>
+<section class="quest" id="quest-check">
+  <h2>🕹️ Quest 3: Check your ports — /mcps</h2>
+  <p>Once servers are plugged in, the TUI command <code>/mcps</code> opens your controller menu: it lists every MCP server you've added, shows its connection status, and handles any sign-in a server needs. (Remote servers use OAuth by default — that's the “sign in with your account” flow, the same one your console uses to link accounts. You'll only see it if a server asks.)</p>
+  <div class="terminal" data-demo="ch10-mcp"></div>
+  <p>That's the full loop: you ask for something OpenCode can't do with its base moves → it tells you an MCP server would cover it → you plug one in → <code>/mcps</code> confirms the connection → new superpower available. No drama, no compile, no restart-the-planet.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Know your loadout</p>
+      <p>Before asking OpenCode to do something exotic, check what's plugged in. <code>/mcps</code> is your controller menu — a 2-second look that tells you which superpowers are available right now. Pros know their loadout before the fight starts.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-tools">
+  <h2>🛠️ Quest 4: New tools, new names</h2>
+  <p>When a server plugs in, its abilities show up as <strong>tools</strong> — and every tool gets a name with a built-in label: <code>&lt;server&gt;_&lt;tool&gt;</code>. So if you plugged in a server called <code>webcheck</code>, its tools appear as <code>webcheck_scan</code>, <code>webcheck_report</code>, and so on. The server name is baked into the tool name, so you always know which controller a move came from.</p>
+  <p>And guess what — Level 8's permission system already knows how to handle them. Permission rules can match MCP tools with the same <code>&lt;server&gt;_&lt;tool&gt;</code> naming, including the wildcard pattern <code>&lt;server&gt;_*</code> (“every tool from this server”). Want to allow one server's tools but block another's entirely? The gates are already built. Safety mode and superpowers, shipped in one box.</p>
+</section>
+
+<section class="quest" id="quest-trust">
+  <h2>🚨 Quest 5: Only plug in trusted servers</h2>
+  <p>Every rule in this academy has a game-modding twin, and this is the biggest one: <strong>never install sketchy mods.</strong> A mod from a random site can do anything to your game — and an MCP server is a tool that gets plugged straight into your AI, with real access to whatever it offers. Same energy, same rule.</p>
+  <p>So the trust checklist is short and serious:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">trust-checklist.txt</span></div>
+    <pre><code>1. Where did this server come from? Official docs / people you trust.
+   (Random forum link? That's a random-forum-link mod. Skip.)
+2. Do you understand what it will access? If not — don't plug it in.
+3. Grown-up co-pilot for new servers, same as new mods.
+4. Permission rules are your fuse box: deny &lt;server&gt;_* if a server
+   ever misbehaves — one line and it's unplugged for good.</code></pre>
+  </div>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">The USB port remembers</p>
+      <p>A plugged-in server stays plugged in — it's saved in your config and reconnected in future sessions. That's convenient, which is exactly why the plug-in decision matters: treat adding an MCP server like installing a mod. Read about it first, trust the source, and keep the <code>&lt;server&gt;_*</code> deny rule in your back pocket.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-challenge">
+  <h2>🎯 Quest 6: Challenge — visit the port menu</h2>
+  <p>MCP is a nice-to-have, so this challenge is light on purpose — but do it, because “what ports do I have?” is a pro question. Grab a grown-up for step 2 if you're adding a real server.</p>
+  <div class="challenge">
+    <h4>🎯 Challenge: Inspect and (maybe) plug in</h4>
+    <p>In OpenCode, type <code>/mcps</code> and look at your controller menu. Then — with a grown-up, and only for a server you actually trust — plug one in with <code>opencode mcp add</code>, check it shows up in <code>/mcps</code>, and note the name its tools get (<code>&lt;server&gt;_&lt;tool&gt;</code>).</p>
+    <label class="check-row"><input type="checkbox" data-check="ch10-a"> I ran /mcps and saw my server list</label>
+    <label class="check-row"><input type="checkbox" data-check="ch10-b"> I can explain the USB metaphor to someone else in one sentence</label>
+    <label class="check-row"><input type="checkbox" data-check="ch10-c"> I added (or plan to add, with a grown-up) one trusted server</label>
+  </div>
+</section>
+
+<section class="quest" id="quest-boss">
+  <h2>👑 Quest 7: Boss quiz</h2>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 10 quiz</p>
+      <p>Five questions on MCP: what it is, how to plug servers in, tool names, and the trust rule. Pass with 70% or better to earn <strong>⭐ 150 XP</strong>. Explanations always shown — port maintenance is safety-critical training.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l10"></div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p><strong>Recap in one breath:</strong> MCP (Model Context Protocol) is the USB port standard for your AI — plug in servers with <code>opencode mcp add</code> (remote via <code>--url</code>, local via a command), check them with <code>/mcps</code>, and their tools appear as <code>&lt;server&gt;_&lt;tool&gt;</code>. Only trusted servers, ever — same rule as sketchy mods — and the <code>&lt;server&gt;_*</code> deny rule is your unplug button. Nice-to-have superpowers: the game is still beatable without them.</p>
+  <p class="small muted">⭐ 150 XP awaits — pass the boss quiz above to claim it. Your XP is saved on this device, so you can close the tab and come back anytime.</p>
+  <p><strong>Next up: 🧪 Level 11 — Mod Lab.</strong> Time to script, mod and generate — power-ups, wild levels and automation for your games. Your code starts bending the game itself.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

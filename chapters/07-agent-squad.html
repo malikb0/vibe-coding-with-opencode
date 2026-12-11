@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Agent Squad — Vibe Coder Academy: learn by building with the OpenCode AI coding agent.">
+<title>Agent Squad · Vibe Coder Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l07">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="7">
+  <p class="hook-kicker">Level 07</p>
+  <div class="lv-num" aria-hidden="true">07</div>
+  <div class="lv-main">
+    <h1>🤖 Agent Squad</h1>
+    <p class="lv-sub">Two agents you drive — Build and Plan — plus two helper subagents. Meet the crew.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 150 XP</span>
+      <span class="chip time">⏱️ 18 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">OpenCode gives you <strong>two primary agents</strong> — <strong>Build</strong> and <strong>Plan</strong> — and that's the whole front line you actually pick from. Underneath, it also ships <strong>two built-in subagents</strong>, <strong>General</strong> and <strong>Explore</strong>, that a primary can summon for bigger jobs. So: <strong>two agents you drive, two helpers underneath</strong> — four visible built-ins in total, but only two primaries. In this level you'll meet the crew, learn when one agent is enough (and when to split the job), and hire a specialist of your own. Party assembled. Let's go.</p>
+
+<figure class="dgm" data-fig="agent-squad">
+  <svg viewBox="0 0 800 360" role="img" width="100%" aria-label="An org chart of two primary agents and two subagents they summon" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+    <title>The agent squad</title>
+    <desc>Build and Plan are the two primary agents at the top. Below them are two built-in subagents, General and Explore, which a primary can summon for bigger quests.</desc>
+    <rect x="0.5" y="0.5" width="799" height="359" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="1"/>
+    <text x="28" y="84" font-size="12" fill="var(--muted)" letter-spacing="1">PRIMARIES</text>
+    <text x="28" y="270" font-size="12" fill="var(--muted)" letter-spacing="1">SUBAGENTS</text>
+    <path d="M280 114 L280 176" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <path d="M520 114 L520 176" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <line x1="280" y1="176" x2="520" y2="176" stroke="var(--line)" stroke-width="2"/>
+    <path d="M280 176 L280 235" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <path d="M520 176 L520 235" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <text x="400" y="166" text-anchor="middle" font-size="12" fill="var(--muted)">↓ summon</text>
+    <rect x="180" y="46" width="200" height="68" rx="14" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+    <text x="280" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">BUILD</text>
+    <text x="280" y="104" text-anchor="middle" font-size="12" fill="var(--muted)">primary · builds &amp; edits</text>
+    <rect x="420" y="46" width="200" height="68" rx="14" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+    <text x="520" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">PLAN</text>
+    <text x="520" y="104" text-anchor="middle" font-size="12" fill="var(--muted)">primary · explores &amp; plans</text>
+    <rect x="180" y="235" width="200" height="62" rx="14" fill="var(--bg2)" stroke="var(--violet)" stroke-width="2"/>
+    <text x="280" y="262" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">GENERAL</text>
+    <text x="280" y="282" text-anchor="middle" font-size="12" fill="var(--muted)">subagent · research</text>
+    <rect x="420" y="235" width="200" height="62" rx="14" fill="var(--bg2)" stroke="var(--lime)" stroke-width="2"/>
+    <text x="520" y="262" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">EXPLORE</text>
+    <text x="520" y="282" text-anchor="middle" font-size="12" fill="var(--muted)">subagent · read/search</text>
+  </svg>
+  <figcaption>The agent squad: two primary agents (Build and Plan) and two built-in subagents (General and Explore). You drive a primary; it summons a subagent when the quest gets big.</figcaption>
+</figure>
+
+<section class="quest" id="quest-crew">
+  <h2>🤖 Quest 1: Meet the crew — two primary agents</h2>
+  <p>An <strong>agent</strong> is just an AI worker with a job description. OpenCode has <strong>two primary agents</strong> — the ones you drive directly. (The docs also list two built-in subagents in the next quest, so <strong>four visible built-ins total</strong> — but only these two can hold the main seat, like the two characters you can actually pick at character select.)</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">the-crew.txt</span></div>
+    <pre><code>build  → the BUILDER. Primary and default. Builds and edits your code.
+plan   → the STRATEGIST. Primary. Explores and plans without editing
+         normal project files (it may write plan files when asked).
+         Perfect for "how SHOULD we build this?" before any code exists.</code></pre>
+  </div>
+  <p><strong>Two primary agents. That's the whole front line.</strong> <strong>build</strong> is who you're talking to right now (it's the default), and <strong>plan</strong> is the seat you switch to when you want a battle plan instead of sword swings. Plan still reads your code and drafts the strategy; it just leaves your normal project files alone. Strategists don't mine; they tell the miners where the diamonds are.</p>
+  <div class="callout joke">
+    <span class="co-ico">🎮</span>
+    <div class="co-body">
+      <p class="co-title">Character select, but for AI</p>
+      <p>Picking a primary agent is exactly like picking your character before a raid: builder for making stuff, strategist for making plans. Subagents (next quest) are the backup you call in — they don't get a character-select slot. No class changes needed — just press a key and swap. OP much?</p>
+    </div>
+  </div>
+  <p class="small muted">Under the hood there are also hidden maintenance agents — <code>compaction</code>, <code>title</code> and <code>summary</code> — that tidy up sessions. You can't pick them, and you never need to.</p>
+</section>
+
+<section class="quest" id="quest-scouts">
+  <h2>🔍 Quest 2: The subagents — General &amp; Explore</h2>
+  <p>Behind the two primaries wait <strong>two built-in subagents</strong> — specialists a primary can summon when a job needs extra hands. A subagent runs in its own fresh child session, works in the background, reports back to the parent, and the main conversation carries on:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">back-line.txt</span></div>
+    <pre><code>explore  → the SCOUT. Searches and reads code or web sources.
+           READ-ONLY: changes no files. Perfect for "where does X live?"
+general  → the RESEARCHER. Handles research and multi-step work with
+           broad tool access — but it cannot launch more subagents.</code></pre>
+  </div>
+  <p>Here's the habit that separates pros from chaos gremlins: <strong>the scout reads before the builder writes.</strong> Before OpenCode changes your 400-line snake game, someone should READ those 400 lines and report where the score lives, what already exists, and what would break. That's the explore subagent's whole job — and because it only reads and searches, you can send it anywhere without holding your breath.</p>
+  <p>Subagents are useful, not free. Each one starts with fresh context in its own child session, so it spends <strong>extra tokens and context</strong> on top of what the parent already used. That's a great trade for “read this whole codebase and report back,” and a waste for “rename this one variable.” Big job: call the crew. Tiny job: just ask build.</p>
+  <p>Subagents are also how OpenCode stays controlled: the parent's <strong><code>subagent</code> permission</strong> decides which agents it may launch. Even the party has a party leader. (That leader is you. Always you.)</p>
+</section>
+<section class="quest" id="quest-switch">
+  <h2>🎛️ Quest 3: Swapping agents in the TUI</h2>
+  <p>Remember Level 2's TUI tour? In the prompt footer you saw the hint <code>tab agents</code>, and the agent-picker screenshot listed exactly two names — <strong>build</strong> and <strong>plan</strong>. That's no coincidence: those are the two primary agents, the only ones that take the main seat. Subagents never appear in that picker, because you don't drive them directly — a primary summons them.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">agent-controls.txt</span></div>
+    <pre><code>tab agents     → the on-screen hint: agents are one keypress away
+Shift+Tab      → cycle through your primary agents
+Ctrl+X then A  → open the Select agent picker (same as /agents)
+/agents        → the agent menu — see everyone available to run</code></pre>
+  </div>
+  <p>Every agent also has a <strong>mode</strong> that decides where it can show up: <code>primary</code> agents sit in the main seat and talk to you directly, <code>subagent</code> agents only work in the background when summoned, and <code>all</code> means “can do both.” Explore and General are subagents — they never hijack your main seat; they get summoned, scout or research, and report. Clean division of labor. When you hire a custom agent later, you'll pick its mode too; leave the mode out and it defaults to <code>primary</code>.</p>
+</section>
+
+<section class="quest" id="quest-squad-work">
+  <h2>⚔️ Quest 4: When one agent is enough — and when to split the job</h2>
+  <p>Real talk: for small stuff, <strong>one agent is plenty.</strong> “Fix this typo” or “add a print line” doesn't need the whole squad — you just talk to build and it handles it. Splitting the job pays off when the quest gets big:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">party-size.txt</span></div>
+    <pre><code>SMALL JOB  → one agent. "rename this variable" — don't summon the crew.
+BIG JOB    → split it:
+  1. explore (scout) reads the codebase and reports what exists
+  2. plan (strategist) drafts how to add the feature safely
+  3. build (builder) writes the code, informed by 1 and 2</code></pre>
+  </div>
+  <p>Watch the squad in action — you ask for a feature, the builder sends the scout in FIRST, and only then does anyone write code:</p>
+  <div class="terminal" data-demo="ch07-squad"></div>
+  <p>See the order of operations? Scout reads → builder writes → test run → done. That sequence is the whole level in one terminal session. It's also exactly how good human teams work, which is why it feels so right. And remember the price tag: each summoned subagent is a fresh context spending extra tokens, so spend them where reading and research actually pay off.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">The scout-first habit</p>
+      <p>Before any big change to a project you didn't write this week, ask OpenCode to <strong>explore first</strong>: “look at my code and tell me where X lives before you change anything.” Reading before writing catches surprises early — and early surprises are cheap fixes. Late surprises are… why do we have undo? (We do. Use it. But early is cheaper.)</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-hire">
+  <h2>📝 Quest 5: Hire your own agent</h2>
+  <p>Ready to expand the party? OpenCode lets you create <strong>custom agents</strong> — your own specialists with their own job description. They live in your project folder, one markdown file per agent:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">.opencode/agents/game-designer.md</span></div>
+    <pre><code>---
+description: Drafts game ideas, rules and balance tweaks
+mode: subagent
+---
+
+You are the party's game designer.
+- Suggest fun game RULES (not code) when asked
+- Check every idea is simple enough to build in Python
+- Never edit code files — that's the builder's job
+- Always end with one "spice suggestion" to make the game weirder</code></pre>
+  </div>
+  <p>The bit between the <code>---</code> lines is the agent's ID card: a <strong>description</strong> (so OpenCode knows when this specialist is useful), the <strong>mode</strong>, and you can also set things like which <strong>model</strong> it uses, its <strong>permissions</strong>, even a <strong>color</strong> for its badge. The mode is one of three values: <code>primary</code> (takes a main seat like build and plan), <code>subagent</code> (only summoned in the background, like this game designer), or <code>all</code> (can do both). Leave it out and a new custom agent defaults to <code>primary</code>. The rest of the file is the job description — its personality, its rules, its one job. That's it. You just wrote an agent.</p>
+  <p>From now on, when a quest needs game design brains, your Game Designer can be summoned like any other subagent. Hire sparingly, though — one sharp specialist beats five vague ones.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">New hire, old rules</p>
+      <p>A custom agent is still an agent — Level 8's safety rules apply to it exactly the same. When you write its ID card, give it the <strong>fewest permissions</strong> its job needs (your game designer above? zero file edits). Never create an agent whose job description is “do anything anywhere.” That's not a hire, that's a betrayal.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-challenge">
+  <h2>🎯 Quest 6: Challenge — assemble your squad</h2>
+  <div class="challenge">
+    <h4>🎯 Challenge: Run the squad drill</h4>
+    <p>Fire up OpenCode in one of your project folders and do the full drill: switch agents with Shift+Tab, ask the scout to explore before any change, then create your own custom agent file (a “Game Designer”, a “Bug Hunter”, a “Story Wizard” — your pick) in <code>.opencode/agents/</code>.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch07-a"> I switched agents with Shift+Tab (or /agents)</label>
+    <label class="check-row"><input type="checkbox" data-check="ch07-b"> I asked OpenCode to explore/read before changing something</label>
+    <label class="check-row"><input type="checkbox" data-check="ch07-c"> I created my own custom agent file</label>
+  </div>
+</section>
+
+<section class="quest" id="quest-boss">
+  <h2>👑 Quest 7: Boss quiz</h2>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 7 quiz</p>
+      <p>Five questions on the crew: two primary agents, two subagents, switching, and hiring. Pass with 70% or better to earn <strong>⭐ 150 XP</strong>. Every answer comes with an explanation — even boss fights teach you their patterns.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l07"></div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p><strong>Recap in one breath:</strong> OpenCode has <strong>two primary agents</strong> (four visible built-ins total, but only two primaries you pick from) — <strong>build</strong> (the default, builds and edits) and <strong>plan</strong> (explores and plans without editing normal project files) — plus <strong>two built-in subagents</strong>: <strong>explore</strong> (read/search only) and <strong>general</strong> (research and multi-step work, but no subagents of its own). You drive a primary; it summons a subagent when the job is big. <code>tab agents</code> / <kbd>Shift</kbd>+<kbd>Tab</kbd> cycles primaries, and <kbd>Ctrl</kbd>+<kbd>X</kbd> then <kbd>A</kbd> opens the picker. Subagents cost extra tokens and context, and custom specialists use <code>mode: primary</code>, <code>subagent</code>, or <code>all</code> in <code>.opencode/agents/</code> files. And the golden habit: <strong>the scout reads before the builder writes.</strong></p>
+  <p class="small muted">⭐ 150 XP awaits — pass the boss quiz above to claim it. Your XP is saved on this device, so you can close the tab and come back anytime.</p>
+  <p><strong>Next up: 🛡️ Level 8 — Safety Mode.</strong> Time to learn the permission system: what OpenCode may do without asking, what always needs your yes — and why “no” is the most powerful button in the game.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

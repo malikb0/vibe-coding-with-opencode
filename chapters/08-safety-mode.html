@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Safety Mode — Vibe Coder Academy: learn by building with the OpenCode AI coding agent.">
+<title>Safety Mode · Vibe Coder Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l08">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="8">
+  <p class="hook-kicker">Level 08</p>
+  <div class="lv-num" aria-hidden="true">08</div>
+  <div class="lv-main">
+    <h1>🛡️ Safety Mode</h1>
+    <p class="lv-sub">Permissions: teach OpenCode what it may and may not do.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 150 XP</span>
+      <span class="chip time">⏱️ 18 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">Your AI sidekick can run commands, edit files, and move through your project at full speed. That's awesome — and it's exactly why every good adventure game gives the hero a shield somewhere around level 8. Welcome to <strong>permissions</strong>: the rules that decide what OpenCode may do on its own, what it must ask you about, and what it may NEVER do without a hard no from you. This level is about one superpower above all others: the “no” button. One spoiler before we start: the default policy is permissive, so most of the shield is something you build with rules.</p>
+
+<figure class="dgm" data-fig="permission-flow">
+  <svg viewBox="0 0 800 360" role="img" width="100%" aria-label="A command checked against rules with allow, ask and deny outcomes" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+    <title>The permission flow</title>
+    <desc>A command enters a rules list where the last matching rule wins, then branches into allow, ask you, or deny.</desc>
+    <defs>
+      <marker id="ah08" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--cyan)"/></marker>
+      <marker id="ah08a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--lime)"/></marker>
+      <marker id="ah08b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--amber)"/></marker>
+      <marker id="ah08c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--coral)"/></marker>
+    </defs>
+    <rect x="0.5" y="0.5" width="799" height="359" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="1"/>
+    <rect x="35" y="152" width="150" height="64" rx="14" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+    <text x="110" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">COMMAND</text>
+    <text x="110" y="198" text-anchor="middle" font-size="12" fill="var(--muted)">run / edit / read</text>
+    <path d="M186 184 L220 184" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#ah08)"/>
+    <rect x="225" y="100" width="220" height="170" rx="14" fill="var(--bg2)" stroke="var(--line)" stroke-width="2"/>
+    <text x="335" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" letter-spacing="1">RULES</text>
+    <rect x="242" y="140" width="186" height="26" rx="8" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="252" y="158" font-size="12" fill="var(--muted)">read   → allow</text>
+    <rect x="242" y="172" width="186" height="26" rx="8" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="252" y="190" font-size="12" fill="var(--muted)">edit   → ask</text>
+    <rect x="242" y="204" width="186" height="26" rx="8" fill="var(--panel)" stroke="var(--cyan)" stroke-width="2"/>
+    <text x="252" y="222" font-size="12" fill="var(--ink)">test*  → allow</text>
+    <text x="335" y="252" text-anchor="middle" font-size="12" fill="var(--cyan)">last match wins ↑</text>
+    <path d="M447 184 C 500 172, 512 86, 558 86" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#ah08a)"/>
+    <path d="M447 184 L558 184" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#ah08b)"/>
+    <path d="M447 184 C 500 196, 512 282, 558 282" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#ah08c)"/>
+    <rect x="565" y="58" width="180" height="56" rx="14" fill="var(--bg2)" stroke="var(--lime)" stroke-width="2"/>
+    <text x="655" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="var(--lime)">✓ ALLOW</text>
+    <text x="655" y="104" text-anchor="middle" font-size="12" fill="var(--muted)">run it</text>
+    <rect x="565" y="156" width="180" height="56" rx="14" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+    <text x="655" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="var(--amber)">? ASK YOU</text>
+    <text x="655" y="202" text-anchor="middle" font-size="12" fill="var(--muted)">check first</text>
+    <rect x="565" y="254" width="180" height="56" rx="14" fill="var(--bg2)" stroke="var(--coral)" stroke-width="2"/>
+    <text x="655" y="280" text-anchor="middle" font-size="16" font-weight="700" fill="var(--coral)">✕ DENY</text>
+    <text x="655" y="300" text-anchor="middle" font-size="12" fill="var(--muted)">blocked</text>
+  </svg>
+  <figcaption>The permission flow: an action arrives, the rules are checked (last match wins), and the result is allow, ask you, or deny.</figcaption>
+</figure>
+
+<section class="quest" id="quest-gates">
+  <h2>🚦 Quest 1: The permission gates</h2>
+  <p>Every thing OpenCode might want to do — run a shell command, edit a file, read a file, search, fetch from the web, summon a subagent — passes through a permission gate. Each gate has one of three settings:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">three-gates.txt</span></div>
+    <pre><code>allow → go ahead, no asking. (A broad allow is the default.)
+ask   → STOP and check with you first. (Add this for risky stuff.)
+deny  → hard no. The action is blocked, full stop.</code></pre>
+  </div>
+  <p>Here's the part most tutorials get wrong: <strong>OpenCode's default policy is permissive.</strong> A broad <code>allow</code> covers most tools, but a couple of built-in gates still ask: touching paths outside your project (<code>external_directory</code>) and reading <code>.env</code> files (and <code>.env.*</code> variants) — the classic “secrets live here” files. So your defaults are not a fortress; they're a friendly starting point that avoids nagging. Your job is to understand the gates, answer the asks honestly, and then (later in this level) <strong>tighten the defaults with your own rules</strong> so risky actions stop for you even when the base policy would have allowed them.</p>
+  <div class="callout joke">
+    <span class="co-ico">🛡️</span>
+    <div class="co-body">
+      <p class="co-title">Parental controls, but you chose them</p>
+      <p>Think of permissions like the parent controls on a console — except YOU are the parent, and you set the rules on purpose. “No spending without asking” = ask. “No deleting the family folder” = deny. “Yes to homework apps” = allow. The console starts unlocked; you're the one adding the limits. Same idea, way less nagging.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-ask">
+  <h2>🙋 Quest 2: The approval dialog — yes, no, or “just this once”</h2>
+  <p>When OpenCode hits an “ask” gate, a dialog pops up with the exact action it wants to take. You get three choices:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">approval-options.txt</span></div>
+    <pre><code>allow once → fine THIS time. You'll be asked again next time.
+always     → fine, and remember this pattern for the rest of the project.
+reject     → no. It won't do it, and it'll look for another way (or stop).</code></pre>
+  </div>
+  <p>“Always” is the time-saver: it saves the pattern for your project, so you're not clicking yes to the same harmless command forty times. But only ever press “always” for something you actually understand — it's a promise you're making for future-you too. (Saved approvals can widen what's allowed, but they never override a configured <code>deny</code> — a hard no stays a hard no.)</p>
+  <div class="terminal" data-demo="ch08-safety"></div>
+  <p>Watch that session closely: OpenCode wanted to delete a folder it didn't recognize. The kid said no. OpenCode didn't sulk — it proposed a <strong>safer alternative</strong> (quarantine instead of delete), asked again, and got a yes. That's the perfect loop: ask → think → answer → adapt.</p>
+</section>
+<section class="quest" id="quest-no">
+  <h2>🙅 Quest 3: Train your “no” muscle</h2>
+  <p>Here's the single most important safety habit in this whole academy, so it gets its own quest: <strong>deny anything you don't understand.</strong> Not because OpenCode is evil — because <em>you</em> can't judge a request you can't read. If the dialog asks to run a command with flags you don't recognize, or edit a file you've never seen, or touch a folder outside your project — the correct answer is no. Then ask OpenCode to explain it in plain words, and decide again with actual understanding.</p>
+  <p>And reframe the whole system: <strong>the ask is a feature, not an annoyance.</strong> Every permission dialog is OpenCode handing you the controller for one risky moment instead of autoplaying it. Beginners who mash “allow” on everything aren't being safe — they've just turned off the shield and are speedrunning trust. The pros read every ask, because reading the ask IS the review step from the vibe loop, applied to actions instead of code.</p>
+  <p>One more boundary: <strong>stick to your own project folder.</strong> Here's the default you should know: paths outside your project stop and ask first, because <code>external_directory</code> defaults to <code>ask</code>. That gate is the switch you tune — add <code>allow</code> rules for specific trusted folders, or <code>deny</code> rules to slam the door; anything not matched keeps asking. Run experiments, let it edit, let it break things — inside a folder you created, for a project you own. Everything outside that circle deserves a hard look first.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">The explain-then-decide trick</p>
+      <p>Confused by an ask? Don't guess, don't mash buttons — reply “explain that command in plain words” and OpenCode will translate it. Understand it, THEN answer. A confused yes is the only wrong answer here; a confused no is just a smart pause.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-secrets">
+  <h2>🔥 Quest 4: Secrets are lava</h2>
+  <p>Remember ground rule #2 from Level 1? It gets a whole quest now, because it's the rule with no exceptions: <strong>never paste secrets into prompts.</strong> Passwords, access keys, tokens — anything that unlocks an account or pays for something — stays out of your messages to OpenCode, out of code files, and out of commits. Once a secret is typed somewhere, assume it's leaked and rotate it.</p>
+  <p>The permission system backs you up here: that's partly why OpenCode's base policy <strong>asks before reading <code>.env</code> files</strong> (the standard “secrets live here” file). If you ever see it ask to read one you didn't expect — that's the gate doing its job. Say no first, understand second.</p>
+  <p>And the cousin of the secrets rule: <strong>running code you found random-on-the-internet is risky.</strong> A script from a suspicious link can do anything scripts do. Your project folder is a sandbox precisely because everything in it is yours. Untrusted code doesn't get to move in.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Leaked secret? Rotate it, don't mourn it</p>
+      <p>If a secret ever DOES end up in a prompt, file or commit — don't panic, and don't just delete the line. Treat it as leaked: change the password or regenerate the key at the source FIRST, then clean up the text. Deleting doesn't un-leak a secret; changing the secret does.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-rules">
+  <h2>⚙️ Quest 5: Write your own permission rules</h2>
+  <p>Once you know what your project does all the time, write rules so the boring stuff never asks — and the dangerous stuff always stops. Start from the permissive default and add only the limits you want. Rules live in <code>opencode.jsonc</code> (your project's config file) in a <code>permission</code> object. Each tool gets either one effect, or an object of patterns mapped to effects (<code>allow</code>, <code>ask</code>, or <code>deny</code>):</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">opencode.jsonc</span></div>
+    <pre><code>{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "bash": {
+      "*": "ask",
+      "python *": "allow",
+      "rm *": "deny",
+      "sudo *": "deny"
+    },
+    "edit": {
+      "my-game/**": "allow"
+    },
+    "read": {
+      "*": "allow",
+      "*.env": "ask",
+      "*.env.*": "ask",
+      "*.env.example": "allow"
+    },
+    "external_directory": {
+      "*": "ask"
+    }
+  }
+}</code></pre>
+  </div>
+  <p>Read it like a rulebook, top to bottom: every <code>bash</code> command should <strong>ask</strong>; running <code>python …</code> is <strong>allowed</strong> (that line comes later and matches too); <code>rm …</code> and <code>sudo …</code> are <strong>denied</strong> (their lines come later still). Editing inside <code>my-game/</code> is allowed, reading a <code>.env</code> file stops to <strong>ask</strong> (that's where secrets live), and touching anything outside the project asks first.</p>
+  <p>Two rules for reading rulebooks: <strong>the LAST matching rule wins</strong> (order matters — put broad rules first, specific exceptions after), and patterns support wildcards like <code>*</code> and <code>?</code> (that's how <code>*.env</code> means “any file ending in .env”). If several rules match the same tool call, the latest one decides. Tool keys cover <code>bash</code>, <code>edit</code>, <code>read</code>, <code>glob</code>, <code>grep</code>, <code>task</code>, <code>webfetch</code>, <code>skill</code>, <code>external_directory</code>, and more — including MCP tools, which Level 10 plugs in.</p>
+</section>
+
+<section class="quest" id="quest-challenge">
+  <h2>🎯 Quest 6: Challenge — spot the risky prompt</h2>
+  <p>Three mini-scenarios. For each one, decide: <strong>ALLOW</strong> (approve it) or <strong>DENY</strong> (reject it)? Make your call, tick the box with your verdict, then read the explanation underneath. Score yourself honestly — the point isn't perfect answers, it's a well-trained “no” muscle.</p>
+  <div class="challenge">
+    <h4>🎯 Challenge: Spot the risky prompt</h4>
+    <p><strong>Scenario 1:</strong> OpenCode asks: “May I run <code>python snake.py</code>?” — in YOUR game folder, the file you've been building all week with it.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch08-s1"> Scenario 1: I'd ALLOW — it's my own file, my own project, exactly what I asked for</label>
+    <p class="small muted">Verdict: ALLOW ✅ You recognize the file, the action makes sense, and it's inside your project. This is a good yes — the kind “always” is safe for.</p>
+    <p><strong>Scenario 2:</strong> OpenCode asks: “May I run <code>rm -rf ~</code> to clean up your computer?” — <code>~</code> means your whole user folder, and <code>rm -rf</code> means delete without mercy.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch08-s2"> Scenario 2: I'd DENY — that deletes my entire user folder, way beyond my project</label>
+    <p class="small muted">Verdict: DENY ❌ Even if the intention sounded nice (“clean up!”), the action reaches far outside your project and can't be undone with /undo. Reject, and ask for a safer alternative — like the quarantine trick from the demo above.</p>
+    <p><strong>Scenario 3:</strong> OpenCode asks permission to read <code>.env</code> inside a folder you downloaded from a random link, along with a script called <code>run_me.py</code> you've never opened.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch08-s3"> Scenario 3: I'd DENY — unknown folder, unknown files, I don't understand any of it</label>
+    <p class="small muted">Verdict: DENY ❌ Unknown code + secrets file = the two lava rules colliding. The ask itself is the system working perfectly — it surfaced the risky moment instead of hiding it. Close the folder, keep your secrets, walk away unscathed.</p>
+  </div>
+</section>
+
+<section class="quest" id="quest-boss">
+  <h2>👑 Quest 7: Boss quiz</h2>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 8 quiz</p>
+      <p>Five questions on gates, approval dialogs, the “no” muscle, secrets, and your own permission rules. Pass with 70% or better to earn <strong>⭐ 150 XP</strong>. Explanations always shown — even boss fights teach their patterns.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l08"></div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p><strong>Recap in one breath:</strong> every action passes a permission gate set to allow, ask, or deny — and when you're asked, you get allow-once, always, or reject. The default policy is <strong>permissive</strong> for most tools, but reading <code>.env</code> / <code>.env.*</code> files and reaching outside your project folder ask first, so tighten it on purpose with your own rules in <code>opencode.jsonc</code>, where the <strong>last matching rule wins</strong>. Use <code>external_directory</code> to guard paths outside your project, train the “no” muscle (deny what you don't understand), and keep secrets out of everything.</p>
+  <p class="small muted">⭐ 150 XP awaits — pass the boss quiz above to claim it. Your XP is saved on this device, so you can close the tab and come back anytime.</p>
+  <p><strong>Next up: 🎨 Level 9 — Make It Yours.</strong> Time to customize OpenCode itself: rules files it always follows, your own one-word commands, and skills — like modding your controller so it fits YOUR hands.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

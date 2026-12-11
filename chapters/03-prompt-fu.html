@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Prompt Fu — Vibe Coder Academy: learn by building with the OpenCode AI coding agent.">
+<title>Prompt Fu · Vibe Coder Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l03">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="3">
+  <p class="hook-kicker">Level 03</p>
+  <div class="lv-num" aria-hidden="true">03</div>
+  <div class="lv-main">
+    <h1>🗣️ Prompt Fu</h1>
+    <p class="lv-sub">The WHAT + WHERE + RULES formula for prompts that actually work.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 100 XP</span>
+      <span class="chip time">⏱️ 12 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">You know those martial-arts movies where the hero trains all the way to the final fight? Welcome to your training montage — except your weapon of choice is… <strong>sentences</strong>. A well-written prompt is a well-aimed punch. A vague prompt is a punch at the air. Let's learn Prompt Fu.</p>
+
+<section class="quest" id="quest-loop">
+  <h2>🔁 Quest 1: The vibe loop</h2>
+  <p>Here's the entire secret of vibe coding, drawn as a circle:</p>
+  <figure class="dgm" data-fig="vibe-loop">
+    <svg viewBox="0 0 800 360" role="img" width="100%" aria-label="A five-step looping cycle that repeats" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+      <title>The vibe loop</title>
+      <desc>Five steps arranged in a ring: dream, ask, review, run and fix, joined by arrows that cycle back to the start.</desc>
+      <rect x="0.5" y="0.5" width="799" height="359" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="1"/>
+      <circle cx="400" cy="185" r="115" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 9"/>
+      <g fill="var(--cyan)">
+        <g transform="translate(468 92) rotate(36)"><path d="M -7 -6 L 9 0 L -7 6 Z"/></g>
+        <g transform="translate(509 220) rotate(108)"><path d="M -7 -6 L 9 0 L -7 6 Z"/></g>
+        <g transform="translate(400 300) rotate(180)"><path d="M -7 -6 L 9 0 L -7 6 Z"/></g>
+        <g transform="translate(291 220) rotate(252)"><path d="M -7 -6 L 9 0 L -7 6 Z"/></g>
+        <g transform="translate(332 92) rotate(324)"><path d="M -7 -6 L 9 0 L -7 6 Z"/></g>
+      </g>
+      <g>
+        <rect x="344" y="48" width="112" height="44" rx="12" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+        <text x="400" y="76" text-anchor="middle" font-size="18" fill="var(--ink)">Dream</text>
+      </g>
+      <g>
+        <rect x="453" y="127" width="112" height="44" rx="12" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+        <text x="509" y="155" text-anchor="middle" font-size="18" fill="var(--ink)">Ask</text>
+      </g>
+      <g>
+        <rect x="412" y="256" width="112" height="44" rx="12" fill="var(--bg2)" stroke="var(--lime)" stroke-width="2"/>
+        <text x="468" y="284" text-anchor="middle" font-size="18" fill="var(--ink)">Review</text>
+      </g>
+      <g>
+        <rect x="276" y="256" width="112" height="44" rx="12" fill="var(--bg2)" stroke="var(--violet)" stroke-width="2"/>
+        <text x="332" y="284" text-anchor="middle" font-size="18" fill="var(--ink)">Run</text>
+      </g>
+      <g>
+        <rect x="235" y="127" width="112" height="44" rx="12" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+        <text x="291" y="155" text-anchor="middle" font-size="18" fill="var(--ink)">Fix</text>
+      </g>
+      <text x="400" y="204" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)">THE VIBE LOOP</text>
+      <text x="400" y="228" text-anchor="middle" font-size="12" fill="var(--muted)">↻ repeat forever</text>
+    </svg>
+    <figcaption>The vibe loop: describe → review → test → repeat. Round and round until it's awesome.</figcaption>
+  </figure>
+  <ol>
+    <li><strong>Describe</strong> — tell OpenCode what you want (that's the prompt).</li>
+    <li><strong>Review</strong> — read what it built. Does it match your picture in your head?</li>
+    <li><strong>Test</strong> — run it! Press the keys, click the buttons, poke it like a nervous new game reviewer.</li>
+    <li><strong>Repeat</strong> — ask for the next tweak. “Make the snake faster.” “Change the colors.” “Add a boss.”</li>
+  </ol>
+  <p>Great software is never built in one magic shot — it's built in loops. Every pro you admire does exactly this, just faster and with more coffee. The loop IS the workflow. Embrace the circle.</p>
+  <div class="callout joke">
+    <span class="co-ico">🎮</span>
+    <div class="co-body">
+      <p class="co-title">You already know this game</p>
+      <p>It's literally the early-access loop: play → find bug → developer patches → play again. You've been doing vibe loops since you were small — with crayons, with LEGOs, with “just one more level” at 11pm. Coding just gives the loop a keyboard.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-weakstrong">
+  <h2>⚔️ Quest 2: Weak prompt vs strong prompt</h2>
+  <p>Time for the sparring match. Same goal — a game — two totally different prompts:</p>
+  <p><strong>Weak prompt:</strong> “make a game” 🥱<br>
+  <strong>Strong prompt:</strong> “make a single-file Python snake game with arrow keys, a score, and a game-over screen” 💪</p>
+  <p>Why is the strong one strong? Because it answers three questions before the AI even has to ask:</p>
+  <ul>
+    <li><strong>WHAT</strong> — what are we building? A <em>snake game</em> (not “a game”, not “that game thing”).</li>
+    <li><strong>WHERE</strong> — where does it live? A <em>single Python file</em> (one file = easy to read, easy to run, easy to fix).</li>
+    <li><strong>RULES</strong> — what must it do? <em>Arrow keys to move, a score counter, a game-over screen.</em></li>
+  </ul>
+  <p>That's the whole formula: <strong>WHAT + WHERE + RULES</strong>. Three boxes, ticked, every time. Watch the difference in a real session:</p>
+  <div class="terminal" data-demo="ch03-promptfu"></div>
+  <p>The first prompt forced OpenCode to guess — and guessing is how you get a 400-line restaurant simulator with weather when you asked for a calculator. The second prompt left nothing to guess. Here's the strong prompt, ready to copy:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">strong-prompt.txt</span></div>
+    <pre><code>make a single-file Python snake game with
+arrow keys to move, a score counter, and
+a game-over screen</code></pre>
+  </div>
+</section>
+<section class="quest" id="quest-iterate">
+  <h2>🔄 Quest 3: Iterate — the sequel update</h2>
+  <p>Your first snake game works? Awesome. Now the real fun: <strong>iterating</strong> — that's the fancy word for “making small, clear follow-up asks instead of one giant vague wish.”</p>
+  <p>Look at how pros tweak a working game, one prompt at a time:</p>
+  <ul>
+    <li>“Make the snake faster.” 🏎️</li>
+    <li>“Add a sound placeholder — just print BEEP when the snake eats.” 🔊</li>
+    <li>“Change the background to dark blue.” 🌌</li>
+    <li>“When the score hits 100, print ‘YOU ARE A VIBE LEGEND’.” 🏆</li>
+  </ul>
+  <p>Each ask is small, clear, and testable. If one goes sideways, you only lose one small change — not your whole project. That's the difference between iterating and re-rolling everything from scratch.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">One change at a time</p>
+      <p>Resist the urge to fire five tweaks in one prompt (“faster AND blue AND sounds AND a boss AND…”). One clear change per prompt = you always know WHICH change did what. Test, then next.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-undo">
+  <h2>⏪ Quest 4: Oops? Undo!</h2>
+  <p>Sometimes the AI goes off the rails. You asked for a snake game and got… a snake game, but the snake is purple, the score counts backwards, and there's unexpectedly a weather system. (We've all been there. Remember Level 1?)</p>
+  <p>Don't panic, don't delete anything. OpenCode has a rewind button:</p>
+  <ul>
+    <li><code>/undo</code> — type it in the TUI, and the AI's last changes get reverted.</li>
+    <li><kbd>Ctrl</kbd>+<kbd>X</kbd> then <kbd>U</kbd> — the keyboard shortcut version of the same thing.</li>
+    <li><code>/redo</code> — changed your mind about undoing? Redo puts it back.</li>
+  </ul>
+  <p>When to reach for undo: the result is nothing like what you asked for, the AI “fixed” something you didn't ask it to fix, or you simply changed your mind. Undo, re-prompt with clearer WHAT + WHERE + RULES, and go again. No damage done — that's the superpower.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Vague prompts = vague results</p>
+      <p>The #1 cause of “the AI did something weird” is a prompt that left too much to guessing. If you catch yourself about to type “fix it”, stop and say WHAT is broken, WHERE it lives, and what SHOULD happen instead. Clear ask in, clear fix out.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-golden">
+  <h2>🌟 Quest 5: The golden rule</h2>
+  <p>Everything in this level compresses into one sentence, carved in pixel stone:</p>
+  <p class="center"><strong>One clear ask beats five vague ones.</strong></p>
+  <p>A single prompt with WHAT + WHERE + RULES gets you working code fast. Five vague prompts get you five half-finished confusion-fests and a terminal that looks like a crime scene. Clear beats long. Clear beats many. And when the first clear ask lands, the vibe loop carries you the rest of the way.</p>
+</section>
+
+<section class="quest" id="quest-challenge">
+  <h2>🎯 Quest 6: Challenge — the rock-paper-scissors contract</h2>
+  <div class="challenge">
+    <h4>🎯 Challenge: Write 3 prompts for a rock-paper-scissors game</h4>
+    <p>Time to train your Prompt Fu for real. Grab paper (or a notes app) and write THREE prompts for a rock-paper-scissors game — one for each stage of the vibe loop:</p>
+    <ol>
+      <li><strong>The build prompt</strong> — use WHAT + WHERE + RULES. (What game? Where does it live? What rules — best of 5? Score? Computer picks randomly?)</li>
+      <li><strong>The rules prompt</strong> — add or change ONE rule. (“Add a best-of-5 scoreboard.” “Make the computer pick randomly, not in a pattern.”)</li>
+      <li><strong>The polish prompt</strong> — one small tweak. (“Print a taunt when the computer wins.” “Add a play-again option.”)</li>
+    </ol>
+    <p>Then check your build prompt against the formula: does it answer WHAT, WHERE and RULES? If any box is empty, rewrite it. These prompts are your blueprint — in Level 5 you'll build real games, and you can reuse them.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch03-a"> I wrote all 3 prompts</label>
+    <label class="check-row"><input type="checkbox" data-check="ch03-b"> I checked my build prompt against WHAT + WHERE + RULES</label>
+  </div>
+</section>
+
+<section class="quest" id="quest-boss">
+  <h2>👑 Quest 7: Boss quiz</h2>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 3 quiz</p>
+      <p>Five questions on the vibe loop, strong prompts, iterating and undo. Pass with 70% or better to earn <strong>⭐ 100 XP</strong>. Explanations after every answer — you keep the knowledge even when the boss hits you.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l03"></div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p><strong>Recap in one breath:</strong> the vibe loop is describe → review → test → repeat; strong prompts answer WHAT + WHERE + RULES; iterate with small clear asks; and <code>/undo</code> is always there when the AI goes feral. Golden rule: one clear ask beats five vague ones.</p>
+  <p class="small muted">⭐ 100 XP awaits — pass the boss quiz above to claim it.</p>
+  <p><strong>Next up: 🐍 Level 4 — Python Speedrun.</strong> Time to learn the actual language your games will speak — variables, loops, functions and lists — all by building your first mini-game, a number-guessing game, with OpenCode as your coach.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

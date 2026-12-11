@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Save Points: Git & GitHub — Vibe Coder Academy: learn by building with the OpenCode AI coding agent.">
+<title>Save Points: Git · Vibe Coder Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l06">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="6">
+  <p class="hook-kicker">Level 06</p>
+  <div class="lv-num" aria-hidden="true">06</div>
+  <div class="lv-main">
+    <h1>💾 Save Points: Git</h1>
+    <p class="lv-sub">Git = save points. GitHub = cloud saves. Never lose work again.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 150 XP</span>
+      <span class="chip time">⏱️ 20 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">You know that soul-crushing moment in a game when it crashes and you lost three hours of building because you forgot to save? Yeah. Coding has that moment too — and it's called “I changed six things and now nothing works and I have no idea which one broke it.” Today you learn the superpower that kills that fear forever: <strong>git</strong>. Think of it as an infinite supply of save points for your code. Then you'll put those save points in the cloud with <strong>GitHub</strong>, so they survive a dead laptop and can be shared with the world.</p>
+
+<figure class="dgm" data-fig="git-timeline">
+  <svg viewBox="0 0 800 380" role="img" width="100%" aria-label="A commit chain on the main branch, a feature branch that forks and merges back, with a legend" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+    <title>The git timeline</title>
+    <desc>A main line of commits, a fork point, a feature branch with two commits above, and a merge commit that joins the branch back in. A legend at the bottom explains main, feature branch and merge.</desc>
+    <rect x="0.5" y="0.5" width="799" height="379" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="1"/>
+    <line x1="90" y1="230" x2="660" y2="230" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M338 220 C 360 150, 420 140, 466 140" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="494" y1="140" x2="586" y2="140" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M600 152 C 612 210, 636 224, 648 228" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="677" y1="230" x2="684" y2="230" stroke="var(--lime)" stroke-width="2"/>
+    <g>
+      <circle cx="90" cy="230" r="13" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+      <text x="90" y="266" text-anchor="middle" font-size="12" fill="var(--muted)">init</text>
+    </g>
+    <g>
+      <circle cx="210" cy="230" r="13" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+      <text x="210" y="266" text-anchor="middle" font-size="12" fill="var(--muted)">style</text>
+    </g>
+    <g>
+      <circle cx="330" cy="230" r="14" fill="var(--violet)" stroke="var(--violet)" stroke-width="2"/>
+      <text x="330" y="266" text-anchor="middle" font-size="12" fill="var(--muted)">fork</text>
+    </g>
+    <g>
+      <circle cx="480" cy="230" r="13" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+      <text x="480" y="266" text-anchor="middle" font-size="12" fill="var(--muted)">main</text>
+    </g>
+    <g>
+      <circle cx="480" cy="140" r="13" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+      <text x="480" y="118" text-anchor="middle" font-size="12" fill="var(--muted)">draft</text>
+    </g>
+    <g>
+      <circle cx="600" cy="140" r="13" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+      <text x="600" y="118" text-anchor="middle" font-size="12" fill="var(--muted)">polish</text>
+    </g>
+    <rect x="452" y="176" width="146" height="28" rx="14" fill="var(--bg2)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="525" y="195" text-anchor="middle" font-size="12" fill="var(--muted)">feature branch</text>
+    <g>
+      <circle cx="660" cy="230" r="17" fill="var(--bg2)" stroke="var(--lime)" stroke-width="2"/>
+      <circle cx="660" cy="230" r="6" fill="var(--lime)"/>
+      <text x="660" y="266" text-anchor="middle" font-size="12" fill="var(--muted)">merge</text>
+    </g>
+    <rect x="684" y="218" width="58" height="24" rx="12" fill="var(--bg2)" stroke="var(--lime)" stroke-width="1.5"/>
+    <text x="713" y="235" text-anchor="middle" font-size="12" fill="var(--lime)">HEAD</text>
+    <g font-size="12" fill="var(--muted)">
+      <circle cx="152" cy="346" r="6" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+      <text x="166" y="350">save points on main</text>
+      <circle cx="402" cy="346" r="6" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+      <text x="416" y="350">feature branch</text>
+      <circle cx="590" cy="346" r="7" fill="var(--bg2)" stroke="var(--lime)" stroke-width="2"/>
+      <text x="604" y="350">merge back in</text>
+    </g>
+  </svg>
+  <figcaption>The git timeline: a chain of save points (commits). Each commit is a snapshot of your whole project plus a short diary note. A branch is a side path you can try things on, and a merge joins it back into the main line.</figcaption>
+</figure>
+
+<section class="quest" id="quest-why">
+  <h2>🧠 Quest 1: Why snapshots matter (and what OpenCode undo can't do)</h2>
+  <p>In Minecraft, you place a bed, you sleep, and suddenly your world is <em>saved</em>. Mess up the next day? No stress — you respawn right where the bed was. <strong>Git is exactly that, for your code.</strong> You tell it “save point!” (that's a <strong>commit</strong>), and it snapshots everything. Later you can load any snapshot you ever made.</p>
+  <p>Here's the mindset shift: without git, every change is scary, because a mistake can destroy hours of work. WITH git, mistakes are cheap. You can break things on purpose, see what happens, and rewind. That's not just safety — that's how pros move FAST. They can sprint because they know there's a save behind them. Git also gives you a <strong>history</strong>: who changed what, when, and why. That history is gold when you're trying to remember “why did I do that?”</p>
+  <div class="callout warn">
+    <span class="co-ico">⏱️</span>
+    <div class="co-body">
+      <p class="co-title">OpenCode's undo is a quick rewind, not a time machine</p>
+      <p>OpenCode has <code>/undo</code> (and <kbd>Ctrl</kbd>+<kbd>X</kbd> then <kbd>U</kbd>) to roll back a recent chat step. Inside a Git project it can also put back the files OpenCode changed during that step. Handy! But it is <strong>not permanent history</strong>: outside a Git repo it can't restore files at all, and it never reverses side effects — a command that posted something online, deleted something outside your project, or touched a database stays done. For real safety, <strong>commit</strong>. (Official details: <a href="https://opencode.ai/docs/snapshots/">opencode.ai/docs/snapshots</a>.)</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-install">
+  <h2>🧰 Quest 2: Install Git and tell it who you are</h2>
+  <p>First, check whether Git is already on your computer. Open a terminal and type:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">check-git.txt</span></div>
+    <pre><code>git --version</code></pre>
+  </div>
+  <p>If you see something like <code>git version 2.34.1</code>, you're ready. If you get “command not found,” install it: on Windows and macOS, download the installer from <strong>git-scm.com/downloads</strong> and click Next until it's done. On Linux, install it from your app store or with <code>sudo apt install git</code>. After installing, <strong>close and reopen the terminal</strong> so it can find the new command.</p>
+  <p>Next, Git needs to know who is making the commits. This is your signature on every save point. Set it once for every project on this computer with <code>--global</code>:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">set-your-identity.txt</span></div>
+    <pre><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --list</code></pre>
+  </div>
+  <p>Replace the name and email with your own. <code>git config --list</code> prints all your settings — look for <code>user.name</code> and <code>user.email</code> in the list to prove it worked. If you'd rather not show a real email on GitHub, GitHub gives you a private “noreply” address you can use instead.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">You don't type git commands yourself (much)</p>
+      <p>Good news: OpenCode knows git better than most humans, and it can run the commands for you. Your job is to tell it WHAT you want in plain words — “save this as a checkpoint” or “undo my last change” — and it handles the actual git spells. You're the director; git is the crew. You're learning the commands so you know what's happening and can fix things yourself.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-init">
+  <h2>📂 Quest 3: Start a save file — <code>git init</code></h2>
+  <p>Git only saves a folder if you tell it to. First move into your project folder, then start tracking it:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">start-a-repo.txt</span></div>
+    <pre><code>cd my-project
+git init</code></pre>
+  </div>
+  <p><code>cd my-project</code> means “change directory” — walk into that folder. Then <code>git init</code> creates a hidden folder named <code>.git/</code>. That folder is the <strong>save vault</strong>: it holds your whole history, every commit, every branch. You never open it, edit inside it, or delete it. If you delete <code>.git/</code>, you delete the history. (The files themselves stay, but the save points are gone.)</p>
+  <p>Run <code>git init</code> only <strong>once per project</strong>. It also works as <code>git init -b main</code>, which names the starting branch <code>main</code> — the name GitHub uses. Now ask Git what it sees:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">git status (example)</span></div>
+    <pre><code>$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+        game.py
+
+nothing added to commit but untracked files present</code></pre>
+  </div>
+  <p><code>git status</code> is your “what changed?” button. <strong>Untracked</strong> means “Git sees this new file but isn't watching it yet.” <strong>No commits yet</strong> means you haven't made your first save point. That's exactly where every project starts.</p>
+</section>
+
+<section class="quest" id="quest-commit">
+  <h2>📸 Quest 4: Stage and commit — seal a save point</h2>
+  <p>Making a commit is a two-step move: <strong>add</strong> (choose what goes in the box), then <strong>commit</strong> (seal the box and write a label).</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">save-a-snapshot.txt</span></div>
+    <pre><code>git add game.py        # stage ONE file
+git add .              # or stage everything in this folder
+git status             # the staged files show up green
+git commit -m "add paddle bounce and score counter"</code></pre>
+  </div>
+  <p>Staging is like putting LEGO bricks in a box before you tape it shut. <code>git add game.py</code> puts one file in the box. <code>git add .</code> puts in everything under the current folder. Then <code>git commit -m "..."</code> seals that exact box as one save point. The <code>-m</code> part is your message — the diary note on the save.</p>
+  <p>Why stage at all? So one commit can be one clear idea. If you fixed the ball <em>and</em> added a score counter, you can commit them separately and the history stays readable.</p>
+  <p>A good message says <strong>what changed and why</strong>, in plain words. Write it like you're telling a friend:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">good-commit-messages.txt</span></div>
+    <pre><code>"fixed the ball bouncing wrong off the paddle"
+"added a score counter to the paddle game"
+"started the snake game — snake moves with arrow keys"
+"removed the buggy power-up (it ate the player)"</code></pre>
+  </div>
+  <p>A message like <code>"stuff"</code> or <code>"fix"</code> tells future-you nothing. A good message is a time capsule: six months from now you'll read the list and instantly know the story of your project.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Before your first <code>git add .</code></p>
+      <p>Two things never go into a commit: <strong>secrets</strong> (passwords, API keys — a commit is permanent-ish) and <strong>huge junk</strong> (giant videos, <code>node_modules</code>, zipped game worlds). Add a <code>.gitignore</code> file first so Git skips them — Quest 8 shows exactly how. If a file would make your diary 500 pages long, it doesn't belong in the diary.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-lookback">
+  <h2>🔎 Quest 5: Look back — <code>log</code>, <code>diff</code>, <code>show</code></h2>
+  <p>Once you have commits, you get a time machine. Three commands let you look around:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">look-back.txt</span></div>
+    <pre><code>git log --oneline   # the list of save points, newest first
+git diff            # lines changed but not yet staged
+git show            # details of the latest commit</code></pre>
+  </div>
+  <p><code>git log --oneline</code> gives you a tidy list. The short letters-and-numbers at the start are the commit's <strong>ID</strong> (its nickname), followed by your message:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">git log --oneline (example)</span></div>
+    <pre><code>a1b2c3d add paddle bounce and score counter
+9f8e7d6 start the paddle game</code></pre>
+  </div>
+  <p><code>git diff</code> shows the exact lines that changed since your last commit: lines starting with <code>-</code> were removed, and lines starting with <code>+</code> were added. It's the “what did I just do?” X-ray. <code>git show</code> zooms in on one commit — its message plus the changes it made (add a commit ID like <code>git show a1b2c3d</code> to pick a specific one).</p>
+  <div class="callout tip">
+    <span class="co-ico">🔦</span>
+    <div class="co-body">
+      <p class="co-title">The rescue recipe</p>
+      <p>When something breaks, run <code>git status</code> (what changed?), then <code>git diff</code> (which lines?). Now you know what happened. No panic, no deleting everything, no re-typing three hours of code.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-branch">
+  <h2>🌿 Quest 6: Branches — parallel save files</h2>
+  <p>A <strong>branch</strong> is a side path where you can try something risky without touching your main line. In a game, it's like a side quest: if it goes well you bring the loot back; if not, the main story is untouched. The main line is usually called <code>main</code>.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">branches.txt</span></div>
+    <pre><code>git branch                # list branches (* marks the one you're on)
+git switch -c add-sound   # create a new branch AND jump onto it
+git switch main           # jump back to the main line
+git merge add-sound       # bring the side path into the branch you're on</code></pre>
+  </div>
+  <p>The flow looks like this: start on <code>main</code>, run <code>git switch -c add-sound</code>, make a change, and commit it. That commit lives on <code>add-sound</code>, not on <code>main</code>. When you're happy, switch back to <code>main</code> and run <code>git merge add-sound</code>. Git folds your side work into the main line. If nothing else changed on <code>main</code>, the merge is instant. Either way, the branch's commits and the merge join the timeline you saw in the diagram above.</p>
+  <p><code>git switch</code> is the modern command for moving between branches. You may see older tutorials use <code>git checkout</code> for the same job — same idea, older name.</p>
+  <h3>🤝 Mini-section: when branches disagree (merge conflicts)</h3>
+  <p>Sometimes you changed a line on <code>main</code> and a different change on the same line landed on your branch. Git can't read minds, so it stops and asks you to choose. That's a <strong>merge conflict</strong>, and it's not a disaster — it's Git asking a question. Open the file and you'll see special markers:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">a conflict in game.py</span></div>
+    <pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+score = score + 1
+=======
+score = score + 10
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; add-sound</code></pre>
+  </div>
+  <p>Read it like this: between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> and <code>=======</code> is what's on <strong>your current branch</strong>. Between <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; add-sound</code> is what's coming in from the other branch. Decide the final version (keep one, keep both, or write something new), then <strong>delete all three marker lines</strong>. Save the file, stage it, and finish the merge:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">finish-the-merge.txt</span></div>
+    <pre><code>git add game.py       # say "this file is fixed"
+git commit            # completes the merge (Git writes the message)
+# or: git merge --continue</code></pre>
+  </div>
+  <p>The marker lines themselves must never be committed. If you get lost, run <code>git status</code> — it lists which files still need fixing.</p>
+</section>
+
+<section class="quest" id="quest-undo">
+  <h2>⏪ Quest 7: Undo safely — <code>restore</code> vs <code>revert</code></h2>
+  <p>“I broke it” has two flavors, and each has its own fix. Matching the fix to the flavor is the whole skill.</p>
+  <p><strong>Flavor 1: I haven't committed the bad change yet.</strong> Your work is messy but your last commit is clean. Throw away the uncommitted changes and snap the file back to the last save:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">throw-away-uncommitted-work.txt</span></div>
+    <pre><code>git restore game.py          # discard changes to one file
+git restore --staged game.py # unstage a file but keep its changes</code></pre>
+  </div>
+  <p><strong>Flavor 2: I already committed (or pushed) the bad change.</strong> Don't erase history — add a <em>new</em> commit that undoes the old one. This is safe even after you've shared your work:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">safe-undo-of-a-commit.txt</span></div>
+    <pre><code>git revert a1b2c3d           # new commit that reverses an old commit
+git revert --no-edit a1b2c3d # same, but accept the default message</code></pre>
+  </div>
+  <p>Here's a real “I broke it” rescue, using the commands above:</p>
+  <div class="terminal" data-demo="ch06-git"></div>
+  <div class="callout warn">
+    <span class="co-ico">🚫</span>
+    <div class="co-body">
+      <p class="co-title">Don't use <code>git reset --hard</code> to “undo” shared work</p>
+      <p><code>git reset --hard</code> rewrites your history and can wipe out uncommitted work in one keystroke. It's not an undo button — it's “delete the timeline.” Use <code>git restore</code> for uncommitted changes and <code>git revert</code> for committed or pushed changes. If you're ever unsure, ask OpenCode to undo it and say whether you've committed yet — it'll pick the safe one.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-github">
+  <h2>☁️ Quest 8: GitHub — backup, share, and publish</h2>
+  <p>Git saves on <em>your</em> computer. If that computer dies, your history dies with it. <strong>GitHub</strong> is a website that stores a copy of your Git repository in the cloud — like console cloud saves, but for code. It also lets you share your work, work with other people, and publish a website for free.</p>
+  <h3>🏗️ Step 1: Make an empty repo on GitHub</h3>
+  <p>Create a free account at <strong>github.com</strong>, click <strong>New repository</strong>, give it a name, and choose <strong>empty</strong> (don't add a README or <code>.gitignore</code> yet — you already have files locally, and an empty repo avoids an extra merge on day one). GitHub shows you the URL of your new repo.</p>
+  <h3>🔗 Step 2: Connect your local repo and push</h3>
+  <p>Tell your local Git where the cloud copy lives, then send your commits up. Replace <code>yourname</code> and <code>your-repo</code> with yours:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">connect-and-push.txt</span></div>
+    <pre><code>git remote add origin https://github.com/yourname/your-repo.git
+git remote -v                 # check that "origin" points at your repo
+git branch -M main            # make sure your branch is named main
+git push -u origin main       # first push: sends commits AND remembers the link
+git push                      # after that, a plain push is enough</code></pre>
+  </div>
+  <p><code>origin</code> is just a nickname for “the cloud copy.” The <code>-u</code> in <code>git push -u origin main</code> sets the default so future <code>git push</code> and <code>git pull</code> know where to go. Now before you push again, <strong>pull first</strong> to grab any changes made online:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">pull-before-push.txt</span></div>
+    <pre><code>git pull    # get new cloud changes first, then push yours
+git push</code></pre>
+  </div>
+  <p>Joining an existing project instead? Copy it down with <code>git clone https://github.com/someone/their-repo.git</code>. That downloads the whole history and sets up <code>origin</code> for you.</p>
+  <h3>🚫 Step 3: Ignore junk and secrets with <code>.gitignore</code></h3>
+  <p>Create a file named <code>.gitignore</code> in the top folder of your project (next to <code>game.py</code>). Write one pattern per line. Git will pretend those files don't exist:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">.gitignore</span></div>
+    <pre><code># folders Git should skip
+node_modules/
+__pycache__/
+
+# secrets — NEVER commit these
+.env
+.env.*
+*.key
+
+# junk files
+*.log
+.DS_Store</code></pre>
+  </div>
+  <p>A trailing slash (like <code>node_modules/</code>) means “a folder.” Lines starting with <code>#</code> are notes. Commit the <code>.gitignore</code> itself — it's a rulebook your teammates need too. And the golden rule: <strong>a secret that gets pushed is leaked forever</strong>. Even if you delete the file in a later commit, it stays in the history. If you accidentally push a key or password, change (rotate) it immediately — that's the only real fix. This is why <code>.gitignore</code> goes in <em>before</em> your first <code>git add .</code>.</p>
+  <h3>🔀 Step 4: A preview of pull requests</h3>
+  <p>A <strong>pull request</strong> (PR) is how you propose changes on GitHub. Instead of editing <code>main</code> directly, you push a branch. GitHub then shows a <strong>Compare &amp; pull request</strong> button. Click it, write what you changed and why, and ask someone to review. They can comment line by line, and when everyone's happy, click <strong>Merge</strong> to fold your branch into <code>main</code>. In kid words: a PR is “here's my save file — can a human check it before we make it official?”</p>
+  <h3>🌐 Step 5: A preview of GitHub Pages</h3>
+  <p>GitHub can also host your project as a real website, free. In your repo, open <strong>Settings → Pages</strong>, set <strong>Source</strong> to <strong>Deploy from a branch</strong>, pick the <code>main</code> branch and the <code>/ (root)</code> folder, and click <strong>Save</strong>. After a minute, GitHub gives you a link like <code>https://yourname.github.io/your-repo/</code> — that's your site, live on the internet. Our project's publishing notes (the <code>docs/PUBLISHING.md</code> file in the repo) walk through the full checklist: a <code>.nojekyll</code> file, a 404 page, relative links, and a privacy pass.</p>
+  <div class="challenge">
+    <h4>🎯 Challenge: from empty folder to cloud save</h4>
+    <p>Pick a project you've built (or a tiny new one). Do the whole journey for real:</p>
+    <ol>
+      <li>Install Git if needed, set your <code>user.name</code> and <code>user.email</code>, and confirm with <code>git config --list</code>.</li>
+      <li>Run <code>git init</code>, then <code>git add .</code> and <code>git commit -m "start my project"</code>. Check it with <code>git log --oneline</code>.</li>
+      <li>Create a branch with <code>git switch -c try-a-thing</code>, make one small change, commit it, switch back to <code>main</code>, and <code>git merge try-a-thing</code>.</li>
+      <li>Add a <code>.gitignore</code>, create an empty GitHub repo, run <code>git remote add origin ...</code> and <code>git push -u origin main</code>, and look at your commits on GitHub.</li>
+    </ol>
+    <label class="check-row"><input type="checkbox" data-check="ch06-a"> I set up Git and made my first commit</label>
+    <label class="check-row"><input type="checkbox" data-check="ch06-b"> I made a branch, committed on it, and merged it back</label>
+    <label class="check-row"><input type="checkbox" data-check="ch06-c"> I pushed my history to GitHub and added a .gitignore</label>
+  </div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p>One last boss, then you're officially a save-point wizard. Pass the quiz to claim <strong>⭐ 150 XP</strong>.</p>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 6 quiz</p>
+      <p>Five questions on commits, safe undo, and keeping secrets out of your history. Pass with 70% or better. Explanations included — because even lost boss fights teach you the pattern.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l06"></div>
+
+  <h3>⚡ Git in 60 seconds</h3>
+  <p>Here's the whole level on one card. Stick it on your wall:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">git-cheatsheet.txt</span></div>
+    <pre><code>git --version                 # is Git here?
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --list             # check your settings
+
+git init                      # start a repo (once per project)
+git status                    # what changed?
+git add .                     # stage everything
+git commit -m "message"       # save a snapshot
+git log --oneline             # list snapshots (newest first)
+git diff                      # show unstaged line changes
+git show                      # show the latest commit
+
+git branch                    # list branches
+git switch -c my-branch       # make + jump to a side path
+git switch main               # back to the main line
+git merge my-branch           # fold the side path into main
+
+git restore game.py           # throw away uncommitted changes
+git revert a1b2c3d            # safe undo of a committed change
+
+git remote add origin https://github.com/yourname/your-repo.git
+git push -u origin main       # first push (then just git push)
+git pull                      # get cloud changes before you push</code></pre>
+  </div>
+
+  <p><strong>Recap in one breath:</strong> Git is a history of snapshots, called commits; a commit is a snapshot plus a message; set your name and email once, <code>git init</code> once per project, then stage with <code>git add</code> and seal with <code>git commit -m</code>; look back with <code>log</code>, <code>diff</code> and <code>show</code>; try risky ideas on a branch and <code>merge</code> them back; undo uncommitted mess with <code>restore</code> and committed mistakes with <code>revert</code> (never <code>reset --hard</code> on shared history); and push your history to GitHub for backup, pull requests and free Pages hosting. Keep junk and secrets in <code>.gitignore</code> — and save early, save often.</p>
+  <p class="small muted">⭐ 150 XP awaits — pass the boss quiz above to claim it. You just learned the tool that every professional developer uses every single day. Not bad for one level.</p>
+  <p><strong>Next up: 🤖 Level 7 — Agent Squad.</strong> OpenCode has a whole CREW — builders, planners and explorers you can summon. Time to meet the squad and hire your very own custom agent.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Workflow · Vibe Coder Academy</title>
+<meta name="description" content="Level 12 of Vibe Coder Academy: the professional plan → build → test → commit → iterate loop, debugging with AI, and the habits that ship real projects.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l12">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="12">
+  <p class="hook-kicker">Level 12</p>
+  <div class="lv-num" aria-hidden="true">12</div>
+  <div class="lv-main">
+    <h1>🏆 Pro Workflow</h1>
+    <p class="lv-sub">Plan, build, test, commit. Work like a professional.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 200 XP</span>
+      <span class="chip time">⏱️ 22 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">Real talk: by now you can build games, mod them, and bend code to your will. So what separates a <em>vibe coder</em> from a <em>professional</em>? Not talent. Not typing speed. It's the <strong>loop</strong>. Pros don't just mash code and pray — they run the same five-step cycle over and over until a feature is done and safe. 🏆 Today you steal that loop.</p>
+
+<figure class="dgm" data-fig="workflow-pipeline">
+  <svg role="img" aria-labelledby="wf-title wf-desc" viewBox="0 0 800 360" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:var(--body,system-ui)">
+    <title id="wf-title">The professional workflow pipeline</title>
+    <desc id="wf-desc">Five steps in a cycle — plan, build, test, commit, iterate — each feeding the next, with iterate looping back to plan to start the next improvement.</desc>
+    <defs>
+      <marker id="wf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--cyan,#2ee6ff)"/>
+      </marker>
+      <marker id="wf-arrow-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--amber,#ffc14d)"/>
+      </marker>
+    </defs>
+
+    <!-- connectors -->
+    <path d="M180,128 H224" fill="none" stroke="var(--cyan,#2ee6ff)" stroke-width="3" marker-end="url(#wf-arrow)"/>
+    <path d="M380,128 H424" fill="none" stroke="var(--cyan,#2ee6ff)" stroke-width="3" marker-end="url(#wf-arrow)"/>
+    <path d="M580,128 H624" fill="none" stroke="var(--cyan,#2ee6ff)" stroke-width="3" marker-end="url(#wf-arrow)"/>
+    <path d="M700,176 V206 H100 V184" fill="none" stroke="var(--amber,#ffc14d)" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#wf-arrow-loop)"/>
+    <text x="400" y="226" text-anchor="middle" fill="var(--amber,#ffc14d)" font-size="14" font-weight="700">next feature → back to plan</text>
+
+    <!-- plan -->
+    <rect x="20" y="88" width="160" height="88" rx="14" fill="var(--panel,#151b3a)" stroke="var(--cyan,#2ee6ff)" stroke-width="2"/>
+    <text x="100" y="124" text-anchor="middle" fill="var(--cyan,#2ee6ff)" font-size="20" font-weight="700">📋</text>
+    <text x="100" y="152" text-anchor="middle" fill="var(--ink,#f0f3ff)" font-size="15" font-weight="700">Plan</text>
+
+    <!-- build -->
+    <rect x="224" y="88" width="160" height="88" rx="14" fill="var(--panel,#151b3a)" stroke="var(--violet,#9d7bff)" stroke-width="2"/>
+    <text x="304" y="124" text-anchor="middle" fill="var(--violet,#9d7bff)" font-size="20" font-weight="700">🔨</text>
+    <text x="304" y="152" text-anchor="middle" fill="var(--ink,#f0f3ff)" font-size="15" font-weight="700">Build</text>
+
+    <!-- test -->
+    <rect x="424" y="88" width="160" height="88" rx="14" fill="var(--panel,#151b3a)" stroke="var(--lime,#a8ff5e)" stroke-width="2"/>
+    <text x="504" y="124" text-anchor="middle" fill="var(--lime,#a8ff5e)" font-size="20" font-weight="700">🧪</text>
+    <text x="504" y="152" text-anchor="middle" fill="var(--ink,#f0f3ff)" font-size="15" font-weight="700">Test</text>
+
+    <!-- commit -->
+    <rect x="624" y="88" width="156" height="88" rx="14" fill="var(--panel,#151b3a)" stroke="var(--amber,#ffc14d)" stroke-width="2"/>
+    <text x="702" y="124" text-anchor="middle" fill="var(--amber,#ffc14d)" font-size="20" font-weight="700">💾</text>
+    <text x="702" y="152" text-anchor="middle" fill="var(--ink,#f0f3ff)" font-size="15" font-weight="700">Commit</text>
+
+    <!-- iterate -->
+    <rect x="20" y="252" width="180" height="72" rx="14" fill="var(--panel,#151b3a)" stroke="var(--magenta,#ff5ad1)" stroke-width="2"/>
+    <text x="110" y="282" text-anchor="middle" fill="var(--magenta,#ff5ad1)" font-size="19" font-weight="700">🔁</text>
+    <text x="110" y="307" text-anchor="middle" fill="var(--ink,#f0f3ff)" font-size="15" font-weight="700">Iterate — repeat</text>
+  </svg>
+  <figcaption>The pro loop: plan what you'll change → build it small → test it → commit the good version → iterate on the next feature. Over and over, until it's done.</figcaption>
+</figure>
+
+<section class="quest" id="quest-why">
+  <h2>🧠 Quest 1: Why the loop beats panic</h2>
+  <p>Most beginners work like this: ask for a giant feature → get a giant pile of code → run it → it explodes → panic → ask for more giant changes → it explodes worse. You've felt this. It's not fun, and it's not how pros work.</p>
+  <p>Pros work in <strong>small, finished loops.</strong> Plan a small change. Build it. Test it. Commit it. Then plan the next small change. Each loop ends with something <em>working and saved</em>, so even if the next one goes badly, you never lose ground. It's like climbing a staircase one step at a time instead of trying to leap to the roof and hoping.</p>
+  <div class="callout joke">
+    <span class="co-ico">🪜</span>
+    <div class="co-body">
+      <p class="co-title">Stairs, not rocket boots</p>
+      <p>Rocket boots are cooler for exactly four seconds. Then you're upside down in a hedge. The staircase is boring and gets you to the roof every time. Professionals take the stairs. (They still wear the boots on weekends.)</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-plan">
+  <h2>📋 Quest 2: Plan first — five minutes saves an hour</h2>
+  <p>The first step is the one everyone skips, and it's the one that pays best: <strong>plan before you build.</strong> You don't need a giant document. You need to know <em>what</em> you'll change and <em>where</em> in the code it lives.</p>
+  <p>This is where the <strong>plan agent</strong> shines again. Ask it to investigate — “where does the score live? which files would a high-score table touch?” — and it maps the ground before anyone edits a single line. Recall from the agent squad: <code>plan</code> is built to not make edits outside plan files, so it's a safe scout. You can also point it at exact files with <code>@</code> in the TUI.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">plan-prompt.txt</span></div>
+    <pre><code>plan only, don't edit anything yet:
+i want to add a top-5 high score table to my paddle game.
+- which file holds the score?
+- where is game-over handled?
+- what's the smallest safe change to save scores to a file?
+tell me the plan before we build.</code></pre>
+  </div>
+  <p>See how that prompt <em>explicitly</em> says “plan only, don't edit yet”? That tiny rule keeps the agent in scout mode until you're ready. A plan you can read is a plan you can approve. A plan you approve is a build that works.</p>
+  <p>Here's the whole thing in action — watch the agent plan, build, test, and commit, all in one clean loop:</p>
+  <div class="terminal" data-demo="ch12-workflow"></div>
+  <p>Notice the order: it scouted <em>before</em> building, tested <em>before</em> committing, and saved the work with a clear message. That's the loop, playing out in front of you. Now you're going to run it yourself.</p>
+</section>
+
+<section class="quest" id="quest-build">
+  <h2>🔨 Quest 3: Build in small, testable steps</h2>
+  <p>With a plan in hand, build — but build <strong>small.</strong> Not “the entire game in one prompt.” One feature. One change. One thing you can test in under a minute. Big asks create big bugs with murky causes; small asks create small bugs you can spot instantly.</p>
+  <p>If a feature is too big for one step, split it. “Save high scores” might become two steps: (1) write scores to a file, (2) read them back and show a top-5 list. Step 1 is easy to test (“did the file appear?”). Step 2 is easy to test (“is the list sorted?”). Two boring steps beat one heroic mess.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">The “can I test it in 60 seconds?” rule</p>
+      <p>Before you start building, ask: can I check this works in under a minute? If yes — build it. If no — it's too big. Slice it until the answer is yes. A feature you can't test is a feature you can't trust.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-test">
+  <h2>🧪 Quest 4: Test before you commit — no exceptions</h2>
+  <p>Here's a rule that will save you more pain than any other in this level: <strong>test before you commit.</strong> A commit is a save point (Level 6). If you save a broken version, you've saved the breakage — and future-you has to untangle it. If you save a working version, future-you can always get back to something good.</p>
+  <p>So the order is always: build → <strong>run it and use it</strong> → only then commit. Tested and working? Commit. Buggy? Fix it first. Never save a game you haven't played. That's the whole rule, and it's the difference between a save point and a landmine.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">test-then-save.txt</span></div>
+    <pre><code># the pro order — memorize it:
+1. build ONE small change
+2. run it and actually use it   ← the test
+3. looks right? run git diff to see exactly what changed
+4. commit it:  git commit -m "add top-5 high score table"
+5. now it's a safe save point — next feature!</code></pre>
+  </div>
+  <p>And when you're done testing and ready to save, OpenCode can run the git commands for you — <code>git add</code>, <code>git commit</code>, <code>git diff</code> — from right inside the session. You stay in flow; the agent handles the typing.</p>
+</section>
+
+<section class="quest" id="quest-commit">
+  <h2>💾 Quest 5: Commit like a pro — one message future-you will understand</h2>
+  <p>A commit is a labeled save point. The label is the message, and its only job is to tell <strong>future-you</strong> what happened. Six months from now you won't remember why you changed line 40 — but a good message will. Write it short, specific, and in plain words.</p>
+  <ul>
+    <li>✅ <code>add top-5 high score table</code></li>
+    <li>✅ <code>fix ball bouncing off the left wall</code></li>
+    <li>❌ <code>stuff</code></li>
+    <li>❌ <code>asdfgh</code></li>
+    <li>❌ <code>made some changes, hope it works lol</code></li>
+  </ul>
+  <p>One feature, one commit. Don't bundle ten unrelated changes into one giant save point named “misc” — if something breaks, you want to find the exact change that did it, not a mystery pile. Small commits are like frequent save points in a game: you never lose much progress.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Commit early, commit often</p>
+      <p>You don't commit once at the end of the day — you commit after each working feature. Each commit is a checkpoint, and checkpoints are proof you made progress. The commit history becomes a diary of your project: “built this, fixed that, added the other.” Kind of fun to read back, honestly.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-debug">
+  <h2>🐛 Quest 6: Debug with AI — describe the crime scene</h2>
+  <p>Your game breaks. Now what? The beginner move is “it's broken, fix it.” The pro move is to describe the <strong>crime scene</strong>: what SHOULD happen, what ACTUALLY happens, and WHERE it goes wrong. That triple gives the AI everything it needs to trace the cause.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">debug-prompt.txt</span></div>
+    <pre><code>bug report, here's exactly what happens:
+- SHOULD: when the ball hits the left wall, it bounces back right
+- ACTUAL: it sticks to the wall and the game freezes
+- WHERE: only the left wall — top, right and bottom work fine
+- it started after i added the high score table
+here's the file: @paddle.py</code></pre>
+  </div>
+  <p>That's a perfect bug report — no vague feelings, just evidence. Attaching the file with <code>@paddle.py</code> means the agent reads the <em>real</em> code instead of guessing. The agent can trace the cause, propose a fix, and then you test it. Notice “it started after I added…” — that timeline clue is gold: it narrows the search to the change you just made.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">“Not working” is not a bug report</p>
+      <p>“It's not working” makes the AI guess, and guesses cost you loops. The more precise your crime scene — what, when, where, after what — the faster the fix. A good bug report is a clear prompt, and Level 3 already taught you clear prompts. This is just that skill in detective mode.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-context">
+  <h2>🧭 Quest 7: Take care of your context (the AI's memory)</h2>
+  <p>Here's a professional habit nobody tells beginners: <strong>manage the context.</strong> Your session's conversation is the AI's short-term memory — everything you've said and everything it has read. The longer and messier it gets, the easier it is for the agent to get confused, repeat itself, or forget the plan.</p>
+  <p>The fix is simple: when you start a brand-new task, start fresh. The <code>/new</code> command opens a clean session, and <code>/sessions</code> lets you find old ones if you ever need them. One task, one clean context, one focused agent. It's like wiping the whiteboard before the next lesson — less clutter, fewer mistakes.</p>
+  <div class="callout joke">
+    <span class="co-ico">🧠</span>
+    <div class="co-body">
+      <p class="co-title">Short-term memory, not a hard drive</p>
+      <p>The session's context is a whiteboard, not a filing cabinet. Fill it with three different projects at once and the agent starts answering questions you asked an hour ago. New task? New whiteboard. <code>/new</code> is your eraser.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-ship">
+  <h2>🚀 Quest 8: Challenge + boss quiz</h2>
+  <p>Time to drive the loop yourself. You watched a high-score table get built the professional way in Quest 2 — now break something on purpose and fix it like a pro.</p>
+  <div class="challenge">
+    <h4>🎯 Challenge: Debug-a-Breakout</h4>
+    <p>Take any game you've built (or make a tiny Breakout-style paddle game with OpenCode). Then deliberately break ONE thing — flip a comparison, change a number, delete a line. Now run the pro loop: describe the crime scene (should / actual / where), attach the file with <code>@</code>, let the agent trace it, fix it, TEST it, then commit with a clear message. Bonus: start the fix in a fresh <code>/new</code> session.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch12-a"> I wrote a crime-scene bug report (should / actual / where)</label>
+    <label class="check-row"><input type="checkbox" data-check="ch12-b"> I fixed it, then TESTED before committing</label>
+    <label class="check-row"><input type="checkbox" data-check="ch12-c"> I committed with a clear, specific message</label>
+  </div>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 12 quiz</p>
+      <p>Five questions on the pro loop, testing, commit messages, debugging and context care. Pass with 70% or better to earn <strong>⭐ 200 XP</strong> — the biggest haul yet. Explanations after every answer, like a good code review.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l12"></div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p><strong>Recap in one breath:</strong> the pro loop is plan → build → test → commit → iterate; plan small with the plan agent (and <code>@file</code>); build one testable change at a time; always test before you commit; write commit messages future-you can understand; debug by describing the crime scene (should / actual / where); and wipe the whiteboard with <code>/new</code> when a new task begins.</p>
+  <p class="small muted">⭐ 200 XP awaits — pass the boss quiz above to claim it.</p>
+  <p><strong>Next up: 👑 Level 13 — the FINAL BOSS: Arcade Box.</strong> Everything you've learned, combined into one polished capstone that wraps up the core 13 levels. After that, keep going with the three bonus levels: 14 — Code Confidence, 15 — Mission Control, and 16 — AI on a Budget. Bring snacks — this one's the big one.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

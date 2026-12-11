@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mod Lab · Vibe Coder Academy</title>
+<meta name="description" content="Level 11 of Vibe Coder Academy: script, mod and generate — add power-ups, build a level generator, and automate your games with code.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l11">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="11">
+  <p class="hook-kicker">Level 11</p>
+  <div class="lv-num" aria-hidden="true">11</div>
+  <div class="lv-main">
+    <h1>🧪 Mod Lab</h1>
+    <p class="lv-sub">Script, mod and generate — bend your own games with code.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 150 XP</span>
+      <span class="chip time">⏱️ 25 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">Welcome to the lab, mad scientist. 🧪 Until now you've been <em>building</em> games. Today you learn to <strong>bend</strong> them. Every game you love is really just a pile of rules — and rules are code. Change the code, and you can add a speed power-up, invent a level generator that spits out fresh mazes, or write a script that does the boring stuff for you. You're not just playing the game anymore. You're rewriting it.</p>
+
+<figure class="dgm" data-fig="mod-pipeline">
+  <svg role="img" aria-labelledby="modpipe-title modpipe-desc" viewBox="0 0 800 360" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:var(--body,system-ui)">
+    <title id="modpipe-title">The mod pipeline</title>
+    <desc id="modpipe-desc">Your game feeds its code to the mod file you write. You run the mod with OpenCode, test it in a game world, and if it is not fun yet you iterate — looping back to the mod until it feels right.</desc>
+    <defs>
+      <marker id="modpipe-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--cyan,#2ee6ff)"/>
+      </marker>
+      <marker id="modpipe-arrow-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--amber,#ffc14d)"/>
+      </marker>
+    </defs>
+
+    <!-- connectors -->
+    <path d="M160,132 H210" fill="none" stroke="var(--cyan,#2ee6ff)" stroke-width="3" marker-end="url(#modpipe-arrow)"/>
+    <path d="M476,132 H560" fill="none" stroke="var(--cyan,#2ee6ff)" stroke-width="3" marker-end="url(#modpipe-arrow)"/>
+    <path d="M680,176 V206 H110 V184" fill="none" stroke="var(--amber,#ffc14d)" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#modpipe-arrow-loop)"/>
+    <text x="395" y="226" text-anchor="middle" fill="var(--amber,#ffc14d)" font-size="14" font-weight="700">not fun yet? iterate →</text>
+
+    <!-- box 1: your game -->
+    <rect x="20" y="92" width="140" height="80" rx="14" fill="var(--panel,#151b3a)" stroke="var(--cyan,#2ee6ff)" stroke-width="2"/>
+    <text x="90" y="124" text-anchor="middle" fill="var(--cyan,#2ee6ff)" font-size="18" font-weight="700">🎮</text>
+    <text x="90" y="150" text-anchor="middle" fill="var(--ink,#f0f3ff)" font-size="15" font-weight="700">Your game</text>
+
+    <!-- box 2: mod file -->
+    <rect x="220" y="92" width="256" height="80" rx="14" fill="var(--panel,#151b3a)" stroke="var(--violet,#9d7bff)" stroke-width="2"/>
+    <text x="348" y="124" text-anchor="middle" fill="var(--violet,#9d7bff)" font-size="18" font-weight="700">✍️</text>
+    <text x="348" y="150" text-anchor="middle" fill="var(--ink,#f0f3ff)" font-size="15" font-weight="700">Write a mod — new rules in code</text>
+
+    <!-- box 3: run with OpenCode -->
+    <rect x="570" y="92" width="210" height="80" rx="14" fill="var(--panel,#151b3a)" stroke="var(--magenta,#ff5ad1)" stroke-width="2"/>
+    <text x="675" y="124" text-anchor="middle" fill="var(--magenta,#ff5ad1)" font-size="18" font-weight="700">🤖</text>
+    <text x="675" y="150" text-anchor="middle" fill="var(--ink,#f0f3ff)" font-size="15" font-weight="700">OpenCode runs the mod</text>
+
+    <!-- box 4: test in a game world -->
+    <rect x="20" y="236" width="180" height="76" rx="14" fill="var(--panel,#151b3a)" stroke="var(--lime,#a8ff5e)" stroke-width="2"/>
+    <text x="110" y="266" text-anchor="middle" fill="var(--lime,#a8ff5e)" font-size="18" font-weight="700">🧪</text>
+    <text x="110" y="291" text-anchor="middle" fill="var(--ink,#f0f3ff)" font-size="15" font-weight="700">Test in a game world</text>
+  </svg>
+  <figcaption>The mod pipeline: your game has rules → you write a mod that changes them → OpenCode runs it → you test it in a game world → tweak and repeat until it's fun.</figcaption>
+</figure>
+
+<section class="quest" id="quest-mod">
+  <h2>🔧 Quest 1: What “modding” really means</h2>
+  <p>Quick honesty: in this academy, <strong>modding is just coding your own game.</strong> When you change the rules of a game you built — adding an item, a new enemy, a different win condition — you're a modder. A game is a pile of rules, and each rule is a line (or a few) of code.</p>
+  <p>Remember the game loop from Level 5 — INPUT → UPDATE → DRAW, sixty times a second? A mod doesn't replace that loop. It reaches <em>inside</em> the UPDATE step and changes what happens. “When the player touches the ⚡, double their speed for 5 seconds.” That's a rule. That's code. That's a mod.</p>
+  <div class="callout joke">
+    <span class="co-ico">🍝</span>
+    <div class="co-body">
+      <p class="co-title">The recipe, not the kitchen</p>
+      <p>Think of your game as a recipe. The loop is the oven — it just keeps baking. A mod is you scribbling “add extra cheese” in the margin. You didn't buy a new oven. You just changed what comes out of it. Delicious. Dangerous. Same energy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-powerups">
+  <h2>⚡ Quest 2: Power-ups — items that change the rules</h2>
+  <p>A power-up is the perfect first mod because it's a tiny, self-contained rule. Look at a speed boost in plain words:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">powerup-rules.txt</span></div>
+    <pre><code>add a speed power-up to my game where:
+- a ⚡ item spawns somewhere on the board
+- IF the player eats it, speed doubles for 5 seconds
+- AFTER 5 seconds, speed goes back to normal
+- the item disappears once eaten (no infinite ⚡)</code></pre>
+  </div>
+  <p>Four IF/THEN rules — exactly the pattern you've been using since Level 4. A new item type is just: a thing that exists, a rule for what happens when you touch it, and a rule for how long the effect lasts. Notice how each line is a <em>rule</em>, not code. You describe the behavior; OpenCode writes the mechanics.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Every power-up is a timer or a toggle</p>
+      <p>Almost every simple power-up is one of two things: a <strong>toggle</strong> (“while the shield is on, nothing hurts you”) or a <strong>timer</strong> (“double speed for 5 seconds”). Once you spot the pattern, you can invent ten power-ups in five minutes — speed, shield, magnet, slow-motion, double-jump. Go wild.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-procgen">
+  <h2>🎲 Quest 3: Level generators — rules + randomness</h2>
+  <p>Procedural generation sounds like wizardry. It's actually rules + randomness. You don't draw a level by hand; you write the <em>recipe</em> for a level, then let the dice roll. Every run gives a fresh world — which is exactly why Minecraft's worlds feel endless.</p>
+  <p>A simple level generator for a maze game might follow rules like: “always start with a wall around the edge,” “always place one exit somewhere on the border,” “randomly add walls inside, but always leave one path from start to exit.” You write the rules; the computer rolls the dice thousands of times a second.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">level-gen-rules.txt</span></div>
+    <pre><code>write a level generator for my maze game:
+- ALWAYS put walls around the whole edge (never open the border)
+- ALWAYS place exactly one exit on the border
+- RANDOMLY add walls inside, but NEVER block the path from start to exit
+- every time i restart, build a brand-new level from these rules</code></pre>
+  </div>
+  <p>The magic words are <strong>ALWAYS</strong> and <strong>RANDOMLY</strong>. “Always” are the rules the generator must never break. “Randomly” is where the surprises live. Change one “always” and every level changes. That's a lot of game design power from four lines of rules.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Random can trap the player</p>
+      <p>Pure randomness can generate a level where the exit is sealed off — an impossible level. That's why the rules say “NEVER block the path from start to exit.” Good generators are randomness <em>with guard rails</em>. If your generated level is unbeatable, your rules are missing a “never.”</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-automation">
+  <h2>🤖 Quest 4: Automation scripts — the boring-stuff remover</h2>
+  <p>Not every mod is a game feature. Some of the best code you'll write just <strong>saves you time</strong>. “Rename all these files.” “Count the words in my notes.” “Make a new project folder with the right files in it.” That's automation: you write a script once, and it does the boring thing forever, without complaining.</p>
+  <p>OpenCode can help you write and run these scripts — and inside the TUI, typing <code>!</code> switches to shell mode so you can run a command directly, right in the session. That's a fast way to try an automation command and see what happens.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">automation-ask.txt</span></div>
+    <pre><code>write a small Python script that:
+- looks in my screenshots folder
+- renames every file to shot-01, shot-02, shot-03...
+- prints how many files it renamed
+- asks me to confirm before changing anything</code></pre>
+  </div>
+  <p>See the last rule? “Asks me to confirm before changing anything.” Automation is powerful <em>because</em> it touches a lot of files at once — so a good automation script pauses before doing something big. Same safety instinct from Level 8, now baked into your own tools.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Boring is a feature</p>
+      <p>Every time you catch yourself doing the same thing three times, that's a script waiting to be written. Lazy in the smart way: do it once, automate it forever. Pros automate the dull stuff so they can spend their energy on the fun stuff.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-scout">
+  <h2>🔭 Quest 5: Scout before you mod</h2>
+  <p>Here's the pro move that saves you from disaster: <strong>look before you leap.</strong> Before you change a game you built a week ago, you've probably forgotten where the score lives, which variable controls speed, or what that mystery function on line 40 does. Editing blind is how you break things.</p>
+  <p>That's exactly what the <strong>plan agent</strong> is for. Remember the agent squad from Level 7? <code>plan</code> is the primary agent that investigates and explains — and it's built to <em>not make edits</em> outside plan files. So you can ask it to map out where the power-up code should go, safely, without it touching anything. You can also attach the exact file with <code>@</code> in the TUI (like <code>@snake.py</code>) so the agent reads the real code, not a guess.</p>
+  <div class="terminal" data-demo="ch11-mod"></div>
+  <p>Watch the order in that session: first the agent <em>scouts</em> where items and speed live, then it switches to building and makes one small, tracked change. Scout first, build second. That one habit prevents about 80% of “wait, why is my game on fire?” moments.</p>
+</section>
+
+<section class="quest" id="quest-iterate">
+  <h2>🔁 Quest 6: Test the mod, then tweak it</h2>
+  <p>A mod isn't done when the code runs — it's done when it <em>feels good to play</em>. And the only way to know that is to play it. So after every mod, do the gamer test:</p>
+  <ol class="steps">
+    <li><strong>Play it.</strong> Grab the power-up. Beat a generated level. Run the script on a test folder first, not your real one.</li>
+    <li><strong>Notice one thing that's off.</strong> “The power-up lasts too long.” “These levels all look the same.” “The rename skipped a file.” One note, one bug.</li>
+    <li><strong>Change ONE rule.</strong> Adjust the timer, add an “always,” fix the skip. Small tweak, re-test, repeat.</li>
+  </ol>
+  <p>This is the iterate step you met in Level 5, now leveled up. Each tiny loop makes the mod a little more fun. You're not trying to nail it in one shot — you're tuning it like a game designer tuning difficulty.</p>
+  <div class="callout joke">
+    <span class="co-ico">🎚️</span>
+    <div class="co-body">
+      <p class="co-title">The salt shaker method</p>
+      <p>You don't dump the whole salt shaker in the soup. You add a pinch, taste, add a pinch. Game tuning is the same: change a number, play, change a number, play. Future-you will thank present-you for not making the speed power-up 1000x.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-safe">
+  <h2>🛟 Quest 7: Experiment safely — branches &amp; undo</h2>
+  <p>Modding means experimenting, and experiments go wrong. That's fine — as long as you can always get back to a working game. Two safety nets make wild experiments safe:</p>
+  <ul>
+    <li>💾 <strong>A git branch (or commit) first.</strong> From Level 6: commit your working game, then make a branch to try the crazy idea. If it flops, hop back to the working version like nothing happened. Cloud saves for experiments.</li>
+    <li>↩️ <strong>Undo in the TUI.</strong> OpenCode has <code>/undo</code> and <code>/redo</code> slash commands, plus the <code>Ctrl+X</code> leader key (<kbd>Ctrl</kbd>+<kbd>X</kbd> then <kbd>U</kbd> to undo, <kbd>R</kbd> to redo). Small slips vanish in one keystroke.</li>
+  </ul>
+  <p>With those nets in place, you can be bold. Try the weird power-up. Generate a hundred levels. If it breaks, you lose nothing but a few seconds. Safe to experiment = free to be creative.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Commit BEFORE you go wild</p>
+      <p>The safety net only works if you set it up first. Commit the good version, <em>then</em> experiment. If your “backup” is the same messy folder you're about to rewrite, that's not a backup — that's a gamble.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-boss">
+  <h2>🎯 Quest 8: Challenge + boss quiz</h2>
+  <div class="challenge">
+    <h4>🎯 Challenge: Build a power-up or a level generator</h4>
+    <p>Pick ONE to mod into a game you've already built. Write the rules FIRST as IF/THEN + ALWAYS/NEVER lines, scout the code with the plan agent, then build it with OpenCode. Test it by playing (or on a throwaway folder for a script). Then tweak one rule and re-test.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch11-a"> I wrote my mod's rules as IF/THEN lines before prompting</label>
+    <label class="check-row"><input type="checkbox" data-check="ch11-b"> I scouted the code (plan agent or @file) before editing</label>
+    <label class="check-row"><input type="checkbox" data-check="ch11-c"> I tested the mod, tweaked one rule, and re-tested</label>
+  </div>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 11 quiz</p>
+      <p>Five questions on modding, power-ups, procedural generation, and the scout-first habit. Pass with 70% or better to earn <strong>⭐ 150 XP</strong>. Explanations every time — even mad scientists need their safety briefing.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l11"></div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p><strong>Recap in one breath:</strong> modding = changing a game's rules with code; power-ups are toggles or timers; level generators are rules + randomness (always use “never” guard rails); automation scripts delete the boring stuff; scout with the plan agent before you edit; test-and-tweak like a game designer; and always commit (or undo) so experiments are safe.</p>
+  <p class="small muted">⭐ 150 XP awaits — pass the boss quiz above to claim it.</p>
+  <p><strong>Next up: 🏆 Level 12 — Pro Workflow.</strong> You can build and mod. Now learn the loop real developers use every single day: plan → build → test → commit → iterate. Time to work like a pro.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

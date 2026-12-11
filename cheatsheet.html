@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheatsheet · Vibe Coder Academy</title>
+<meta name="description" content="The Vibe Coder Academy cheatsheet: OpenCode commands and prompts, the WHAT + WHERE + RULES formula, git basics, safety rules, and a kid-friendly dictionary. Printable.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body>
+<main class="main"><div class="wrap tool">
+
+<header class="level-head hook" data-tone="cheat">
+  <p class="hook-kicker">Reference</p>
+  <div class="lv-num" aria-hidden="true">CS</div>
+  <div class="lv-main">
+    <h1>🃏 Cheatsheet</h1>
+    <p class="lv-sub">Everything you need, on one page. Print it and tape it by your screen.</p>
+    <div class="lv-meta">
+      <span class="chip xp">🖨️ Printable</span>
+      <span class="chip time">⚡ Quick reference</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">Your pocket spellbook. All the commands, the prompt formula, the git basics, the safety rules, and a plain-words dictionary — so you never have to say “wait, what was that again?” at 11pm. Hit the 🖨️ Print button up top to stick it on your wall.</p>
+
+<section class="quest" id="cs-prompts">
+  <h2>🗣️ The prompt formula: WHAT + WHERE + RULES</h2>
+  <p>Every great prompt has three parts. Say <strong>WHAT</strong> you want, <strong>WHERE</strong> it should live, and the <strong>RULES</strong> it must follow. That's it. Vague prompts get vague results.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">the-formula.txt</span></div>
+    <pre><code>What:  a single-file Python Snake game
+Where: snake.py, in this folder
+Rules: arrow keys move · eat food to grow · +10 per snack ·
+       hitting the wall or yourself = game over · show the score
+
+Full prompt:
+"make a single-file Python snake game in snake.py — arrow keys move,
+eat food to grow, +10 per snack, hitting a wall or yourself is game over,
+and show the score on screen"</code></pre>
+  </div>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Stuck? Add the three words</p>
+      <p>When a prompt flops, ask yourself: did I say WHAT? did I say WHERE? did I list the RULES? Nine times out of ten, one of them is missing. Fill in the blank and try again.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="cs-tui">
+  <h2>⌨️ OpenCode TUI — the moves</h2>
+  <p>These are the keyboard and typing moves inside the OpenCode terminal (the TUI). Type <code>/</code> for commands, <code>@</code> to point at files, <code>!</code> to run a shell command.</p>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    <div class="card"><h3>💬 Sending a message</h3><p><kbd>Enter</kbd> sends. Need a new line inside your message? <kbd>Shift</kbd>+<kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, <kbd>Alt</kbd>+<kbd>Enter</kbd>, or <kbd>Ctrl</kbd>+<kbd>J</kbd>.</p></div>
+    <div class="card"><h3>📎 Attach a file</h3><p>Type <code>@filename</code> to attach it (e.g. <code>@snake.py</code>). Add a line range like <code>#10-30</code> to point at just those lines.</p></div>
+    <div class="card"><h3>⚡ Run a shell command</h3><p>Type <code>!</code> to switch to shell mode and run a command right in the session.</p></div>
+    <div class="card"><h3>🔄 While it's working</h3><p><kbd>Enter</kbd> steers it mid-task. <kbd>Ctrl</kbd>+<kbd>X</kbd> then <kbd>Enter</kbd> queues a follow-up message.</p></div>
+    <div class="card"><h3>🗂️ Tabs &amp; models</h3><p><kbd>Ctrl</kbd>+<kbd>Tab</kbd> switches tabs. <kbd>F2</kbd> cycles models. <kbd>Tab</kbd> cycles agents (<kbd>Shift</kbd>+<kbd>Tab</kbd> goes back).</p></div>
+    <div class="card"><h3>🚀 The leader key</h3><p><kbd>Ctrl</kbd>+<kbd>X</kbd> is the leader. Then <kbd>N</kbd> new session, <kbd>L</kbd> sessions, <kbd>U</kbd> undo, <kbd>R</kbd> redo, <kbd>M</kbd> model, <kbd>A</kbd> agent, <kbd>E</kbd> editor, <kbd>W</kbd> close tab.</p></div>
+    <div class="card"><h3>👀 Quick finds</h3><p><kbd>Ctrl</kbd>+<kbd>O</kbd> opens recent. <kbd>Ctrl</kbd>+<kbd>P</kbd> opens the command palette.</p></div>
+  </div>
+</section>
+
+<section class="quest" id="cs-slash">
+  <h2>⚡ Slash commands — the cheat codes</h2>
+  <p>Type <code>/</code> in the TUI to see the list. The ones you'll use most:</p>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    <div class="card"><h3><code>/new</code> · <code>/sessions</code></h3><p>Start a clean session, or jump back to an old one. New task? New whiteboard.</p></div>
+    <div class="card"><h3><code>/models</code> · <code>/agents</code></h3><p>Switch the AI model, or switch the agent (Build, Plan, or a subagent) you're talking to.</p></div>
+    <div class="card"><h3><code>/undo</code> · <code>/redo</code></h3><p>Oops insurance. Undo the last change, or redo it if you change your mind.</p></div>
+    <div class="card"><h3><code>/editor</code></h3><p>Open your message in a full editor — great for long prompts or big code.</p></div>
+    <div class="card"><h3><code>/connect</code></h3><p>Connect an AI provider (a model service) to OpenCode.</p></div>
+    <div class="card"><h3><code>/mcps</code></h3><p>See your plugged-in MCP servers (the “USB controller menu”) and handle sign-in.</p></div>
+    <div class="card"><h3><code>/btw</code> · <code>/highlights</code></h3><p>Drop a quick side-note mid-task, or look back at the session's highlights.</p></div>
+  </div>
+</section>
+
+<section class="quest" id="cs-agents">
+  <h2>🤖 Agents: 2 primary + 2 subagents</h2>
+  <p>OpenCode ships four built-ins, but they are not equal. Two are <strong>primary</strong> agents you talk to; two are <strong>subagents</strong> a primary can launch for a focused job.</p>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    <div class="card"><h3>🛠️ Build · primary</h3><p>The default coding agent. Writes code and runs tools (asking before sensitive steps). Start here for most work.</p></div>
+    <div class="card"><h3>🗺️ Plan · primary</h3><p>Explores and plans without editing your normal project files. Great for “how should we do this?” before touching code.</p></div>
+    <div class="card"><h3>🧠 General · subagent</h3><p>Research and multi-step work with broad tool access. Runs in its own session and cannot launch more subagents.</p></div>
+    <div class="card"><h3>🔎 Explore · subagent</h3><p>Searches and reads code or web sources without editing files. Perfect for “find where X lives”.</p></div>
+  </div>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    <div class="card"><h3>⌨️ Switch agents</h3><p>Press <kbd>Tab</kbd> to cycle agents (<kbd>Shift</kbd>+<kbd>Tab</kbd> goes back), or <kbd>Ctrl</kbd>+<kbd>X</kbd> then <kbd>A</kbd> to open the agent picker. You can also type <code>/agents</code>.</p></div>
+    <div class="card"><h3>🧩 Custom agents</h3><p>Drop a Markdown file in <code>.opencode/agents/</code> (project) or <code>~/.config/opencode/agents/</code> (global). Set <code>mode: primary</code>, <code>subagent</code>, or <code>all</code>.</p></div>
+    <div class="card"><h3>⚙️ Default agent</h3><p>Set <code>"default_agent": "build"</code> (or another primary) in <code>opencode.json</code> to choose what new sessions start with.</p></div>
+    <div class="card"><h3>🪙 Subagents cost tokens</h3><p>Each subagent runs in a fresh child session with its own context. Handy, but every launch spends extra tokens — use one when the job is worth it.</p></div>
+  </div>
+</section>
+
+<section class="quest" id="cs-models">
+  <h2>🔌 Providers, models &amp; cost</h2>
+  <p>A <strong>provider</strong> is the service that runs the model (and bills you). A <strong>model</strong> is the brain you pick. Connect one provider, then choose a model — everything below is generic, so use whatever providers you like.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">connect-and-list.txt</span></div>
+    <pre><code># In the TUI
+/connect                    # add a provider (API key, sign-in, or device code)
+/models                     # pick a model for this session
+
+# From the CLI
+opencode auth login         # same login flow, without the TUI
+opencode auth list          # who is connected?
+opencode auth logout        # remove a saved account
+opencode models             # list every available provider/model
+opencode models --refresh   # re-fetch the cached catalog</code></pre>
+  </div>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    <div class="card"><h3>🔐 API keys stay secret</h3><p>Never paste a key into a prompt or commit it to git. Keep it in <code>.env</code> or an environment variable and reference it as <code>{env:MY_KEY}</code>. Leaked? Revoke it and make a new one.</p></div>
+    <div class="card"><h3>⚡ Fast &amp; cheap vs premium</h3><p>Small edits and quick questions: a fast, low-cost model. Hard reasoning and big refactors: a stronger, pricier model. Switch per task — no need to pay premium for everything.</p></div>
+    <div class="card"><h3>💻 Local models</h3><p>A model running on your own computer is private and has no per-token bill, but it is usually slower and less capable. Good for learning and offline work.</p></div>
+    <div class="card"><h3>📄 Tokens &amp; context</h3><p>Models read a limited window of <strong>tokens</strong> (chunks of text). Long chats cost more and can hit that limit, so OpenCode compacts old context automatically.</p></div>
+  </div>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">opencode.json</span></div>
+    <pre><code>{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "your-provider/your-model"
+}</code></pre>
+  </div>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Keep context small</p>
+      <p>Start a fresh session for a new task (<code>/new</code>), attach only the files you need with <code>@</code>, and don't dump a whole codebase into one prompt. Smaller context = faster, cheaper, and less confusing. Remember: each subagent adds its own token spend too.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="cs-git">
+  <h2>💾 Git in 60 seconds</h2>
+  <p>Git = save points for your project. A <strong>commit</strong> is a labeled save. Set your name once, then save early and often with clear messages.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">git-cheatsheet.txt</span></div>
+    <pre><code># one-time setup
+git init                                   # start tracking this folder
+git config --global user.name  "Your Name"
+git config --global user.email "you@example.com"
+
+# everyday save points
+git status                                 # what changed?
+git add .                                  # stage everything
+git commit -m "add high score table"       # save a checkpoint
+git log --oneline                          # list saves (newest first)
+
+# branches: try ideas safely
+git branch feature-x                       # make a side path
+git switch feature-x                       # jump onto it  (old: checkout)
+git switch main                            # back to the main line
+git merge feature-x                        # fold the side path in
+
+# remotes: back up + share
+git remote add origin &lt;repo-url&gt;           # link a remote once
+git push -u origin main                    # upload your saves
+git pull                                   # download others' saves</code></pre>
+  </div>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    <div class="card"><h3>🙈 .gitignore</h3><p>A file listing what git should ignore — secrets, build junk, big folders. Start with <code>.env</code>, <code>node_modules/</code>, <code>dist/</code>.</p></div>
+    <div class="card"><h3>↩️ Undo</h3><p><code>git restore file.py</code> throws away edits. <code>git restore --staged file.py</code> unstages. <code>git revert &lt;commit&gt;</code> undoes a past save safely with a new commit.</p></div>
+    <div class="card"><h3>⚔️ Conflicts</h3><p>When two edits fight, git marks the spot with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>=======</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Keep the right lines, delete the markers, then <code>git add</code> and <code>git commit</code>.</p></div>
+    <div class="card"><h3>✍️ Good messages</h3><p>✅ <code>fix score reset bug</code> · ❌ <code>stuff</code>. One feature, one commit. Future-you will thank you.</p></div>
+  </div>
+</section>
+
+<section class="quest" id="cs-windows">
+  <h2>🪟 Windows note</h2>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    <div class="card"><h3>PowerShell or WSL</h3><p>OpenCode runs in <strong>PowerShell</strong> or <strong>WSL</strong> (Windows Subsystem for Linux). WSL gives you a Linux shell that matches most tutorials; PowerShell works too — quote paths that contain spaces.</p></div>
+  </div>
+</section>
+
+<section class="quest" id="cs-safety">
+  <h2>🛡️ Safety rules — never skip these</h2>
+  <div class="callout warn">
+    <span class="co-ico">🚨</span>
+    <div class="co-body">
+      <p class="co-title">The four rules that keep you safe</p>
+      <p><strong>1.</strong> Never paste secrets (passwords, API keys) into a prompt. <strong>2.</strong> Always review what the AI writes before you trust it. <strong>3.</strong> Only install mods and MCP servers you actually trust. <strong>4.</strong> When OpenCode asks permission, read it first — allow once / always / reject are real choices.</p>
+    </div>
+  </div>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    <div class="card"><h3>🔐 Secrets stay out</h3><p>API keys and passwords live in secret settings, never in a chat or a code file. If something asks you to paste a secret in public, close the tab.</p></div>
+    <div class="card"><h3>👀 Review, don't just copy-paste</h3><p>Read the code. Ask “why?” when something looks weird. You're the director — directors check the take.</p></div>
+    <div class="card"><h3>🧩 Trusted sources only</h3><p>A random mod or MCP server is a random stranger's code running near your stuff. Same as real life: don't accept candy from internet strangers.</p></div>
+    <div class="card"><h3>🚦 Permissions are the fuse box</h3><p>Rules in the config can allow, ask, or deny. Last matching rule wins. Denying <code>&lt;server&gt;_*</code> is your “unplug it” button.</p></div>
+  </div>
+</section>
+
+<section class="quest" id="cs-dictionary">
+  <h2>📖 Kid dictionary — plain words for big terms</h2>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    <div class="card"><h3>💻 Terminal</h3><p>The text-only window where you type commands instead of clicking icons. Looks like a hacker movie. Is, basically, a hacker movie.</p></div>
+    <div class="card"><h3>🐚 Shell</h3><p>The program running inside the terminal that actually understands your commands.</p></div>
+    <div class="card"><h3>⌨️ CLI</h3><p>“Command-Line Interface” — a program you use by typing, not clicking. The terminal is where you meet them.</p></div>
+    <div class="card"><h3>🖥️ TUI</h3><p>“Text User Interface” — like a CLI but with a nicer layout inside the terminal. OpenCode lives in a TUI.</p></div>
+    <div class="card"><h3>🗣️ Prompt</h3><p>The message you type to tell the AI what you want. Better prompts = better results.</p></div>
+    <div class="card"><h3>🤖 Agent</h3><p>An AI that can take actions — read files, write code, run commands (with permission). OpenCode is a coding agent.</p></div>
+    <div class="card"><h3>📦 Repo (repository)</h3><p>Your project folder as tracked by git — a history of every save point.</p></div>
+    <div class="card"><h3>💾 Commit</h3><p>A save point: a labeled snapshot of your project at one moment in time.</p></div>
+    <div class="card"><h3>🌿 Branch</h3><p>A side path of your project for experiments. Try wild ideas; hop back anytime.</p></div>
+    <div class="card"><h3>🔌 MCP</h3><p>“Model Context Protocol” — the USB port standard that lets outside tools plug into your AI.</p></div>
+    <div class="card"><h3>⚙️ Config</h3><p>Settings files that tell OpenCode how to behave — permissions, models, MCP servers, and more.</p></div>
+    <div class="card"><h3>📜 AGENTS.md</h3><p>A rules file at your project's root. OpenCode reads it and follows your house rules every session.</p></div>
+    <div class="card"><h3>🧩 Skill</h3><p>A reusable “how to do X” pack the agent can load when the task calls for it.</p></div>
+    <div class="card"><h3>🐛 Bug</h3><p>Something in the code that does the wrong thing. Not a real insect. Usually.</p></div>
+    <div class="card"><h3>🔁 Debug</h3><p>Finding and fixing a bug. Pro move: describe what should happen, what actually happens, and where.</p></div>
+    <div class="card"><h3>🚀 Ship</h3><p>Make it real for other people: clean run, real name, show a human. The best feeling in code.</p></div>
+  </div>
+</section>
+
+<section class="quest" id="cs-notes">
+  <h2>📝 Scratch pad</h2>
+  <p class="muted">Print this page and scribble your own notes here. Future-you says thanks.</p>
+  <div class="callout">
+    <span class="co-ico">✏️</span>
+    <div class="co-body">
+      <p class="co-title">My project ideas</p>
+      <p>&nbsp;</p>
+      <p>&nbsp;</p>
+      <p>&nbsp;</p>
+    </div>
+  </div>
+</section>
+
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/quizzes.js"></script>
+<script src="assets/js/demos.js"></script>
+<script src="assets/js/terminal.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

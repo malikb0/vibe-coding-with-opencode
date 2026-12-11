@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mission Control — Level 15 of Vibe Coder Academy: define done, plan milestones, track tasks and resources, and ship your project.">
+<title>Mission Control · Vibe Coder Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l15">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="15">
+  <p class="hook-kicker">Bonus level</p>
+  <div class="lv-num" aria-hidden="true">15</div>
+  <div class="lv-main">
+    <h1>🗂️ Mission Control</h1>
+    <p class="lv-sub">Plan the mission, track the work, handle your resources, and ship.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 200 XP</span>
+      <span class="chip time">⏱️ 25 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">Plot twist: the hardest part of making something isn't the code. It's keeping track of <em>everything</em> — what to build, what's finished, what's on fire, and how much time you have left. Grown-ups call this “project management” and make it sound boring. You can call it <strong>Mission Control</strong>, because that's way cooler and it's the same thing: a control room where you can see the whole mission at a glance. 🗂️ Today you get the board, the checklists, the budget for your brain, and the launch button. Buckle in, flight director.</p>
+
+<figure class="dgm" data-fig="project-board">
+  <svg viewBox="0 0 800 360" role="img" aria-labelledby="pb-title pb-desc" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:var(--body,system-ui)">
+    <title id="pb-title">A project task board with milestones</title>
+    <desc id="pb-desc">Three columns — backlog, doing and done — hold task cards that move left to right. A milestone track above marks three checkpoints: first playable, tested, and shipped.</desc>
+    <defs>
+      <marker id="pb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--cyan,#2ee6ff)"/>
+      </marker>
+    </defs>
+    <rect x="0.5" y="0.5" width="799" height="359" rx="16" fill="var(--panel,#151b3a)" stroke="var(--line,#2a3358)" stroke-width="1"/>
+
+    <text x="400" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink,#f0f3ff)" letter-spacing="1">MISSION BOARD</text>
+
+    <line x1="90" y1="56" x2="710" y2="56" stroke="var(--line,#2a3358)" stroke-width="2" stroke-dasharray="5 7"/>
+    <path d="M145 46 l9 10 -9 10 -9 -10 z" fill="var(--bg2,#0f1430)" stroke="var(--cyan,#2ee6ff)" stroke-width="2"/>
+    <text x="145" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="var(--cyan,#2ee6ff)">M1</text>
+    <path d="M400 46 l9 10 -9 10 -9 -10 z" fill="var(--bg2,#0f1430)" stroke="var(--amber,#ffc14d)" stroke-width="2"/>
+    <text x="400" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="var(--amber,#ffc14d)">M2</text>
+    <path d="M655 46 l9 10 -9 10 -9 -10 z" fill="var(--bg2,#0f1430)" stroke="var(--lime,#a8ff5e)" stroke-width="2"/>
+    <text x="655" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="var(--lime,#a8ff5e)">M3</text>
+
+    <path d="M262 205 H283" fill="none" stroke="var(--cyan,#2ee6ff)" stroke-width="3" marker-end="url(#pb-arrow)"/>
+    <path d="M517 205 H538" fill="none" stroke="var(--cyan,#2ee6ff)" stroke-width="3" marker-end="url(#pb-arrow)"/>
+
+    <rect x="30" y="88" width="230" height="246" rx="14" fill="var(--bg2,#0f1430)" stroke="var(--line,#2a3358)" stroke-width="1.5"/>
+    <text x="145" y="114" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="1" fill="var(--violet,#9d7bff)">BACKLOG</text>
+    <line x1="46" y1="124" x2="244" y2="124" stroke="var(--line,#2a3358)" stroke-width="1"/>
+    <rect x="46" y="140" width="198" height="46" rx="10" fill="var(--panel,#151b3a)" stroke="var(--line,#2a3358)" stroke-width="1"/>
+    <text x="62" y="169" font-size="13" fill="var(--ink,#f0f3ff)">🎮 Space quiz game</text>
+    <rect x="46" y="198" width="198" height="46" rx="10" fill="var(--panel,#151b3a)" stroke="var(--line,#2a3358)" stroke-width="1"/>
+    <text x="62" y="227" font-size="13" fill="var(--ink,#f0f3ff)">🔊 Add sound</text>
+    <rect x="46" y="256" width="198" height="46" rx="10" fill="var(--panel,#151b3a)" stroke="var(--line,#2a3358)" stroke-width="1"/>
+    <text x="62" y="285" font-size="13" fill="var(--ink,#f0f3ff)">🎨 Pick colors</text>
+
+    <rect x="285" y="88" width="230" height="246" rx="14" fill="var(--bg2,#0f1430)" stroke="var(--line,#2a3358)" stroke-width="1.5"/>
+    <text x="400" y="114" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="1" fill="var(--amber,#ffc14d)">DOING</text>
+    <line x1="301" y1="124" x2="499" y2="124" stroke="var(--line,#2a3358)" stroke-width="1"/>
+    <rect x="301" y="140" width="198" height="46" rx="10" fill="var(--panel,#151b3a)" stroke="var(--amber,#ffc14d)" stroke-width="1.5"/>
+    <text x="317" y="169" font-size="13" fill="var(--ink,#f0f3ff)">🧩 Write 3 questions</text>
+    <rect x="301" y="198" width="198" height="46" rx="10" fill="var(--panel,#151b3a)" stroke="var(--line,#2a3358)" stroke-width="1"/>
+    <text x="317" y="227" font-size="13" fill="var(--ink,#f0f3ff)">🧪 Test on clean run</text>
+    <rect x="301" y="256" width="198" height="46" rx="10" fill="var(--panel,#151b3a)" stroke="var(--line,#2a3358)" stroke-width="1"/>
+    <text x="317" y="285" font-size="13" fill="var(--ink,#f0f3ff)">🏆 Add a score</text>
+
+    <rect x="540" y="88" width="230" height="246" rx="14" fill="var(--bg2,#0f1430)" stroke="var(--line,#2a3358)" stroke-width="1.5"/>
+    <text x="655" y="114" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="1" fill="var(--lime,#a8ff5e)">DONE</text>
+    <line x1="556" y1="124" x2="754" y2="124" stroke="var(--line,#2a3358)" stroke-width="1"/>
+    <rect x="556" y="140" width="198" height="46" rx="10" fill="var(--panel,#151b3a)" stroke="var(--line,#2a3358)" stroke-width="1"/>
+    <text x="572" y="169" font-size="13" fill="var(--ink,#f0f3ff)">✅ Title screen</text>
+    <rect x="556" y="198" width="198" height="46" rx="10" fill="var(--panel,#151b3a)" stroke="var(--line,#2a3358)" stroke-width="1"/>
+    <text x="572" y="227" font-size="13" fill="var(--ink,#f0f3ff)">🚀 First playable</text>
+    <rect x="556" y="256" width="198" height="46" rx="10" fill="var(--panel,#151b3a)" stroke="var(--line,#2a3358)" stroke-width="1"/>
+    <text x="572" y="285" font-size="13" fill="var(--ink,#f0f3ff)">📣 Shared with a friend</text>
+  </svg>
+  <figcaption>A simple board makes the mission visible: tasks start in Backlog, move to Doing one or two at a time, and land in Done. The diamonds on top are milestones — checkpoints that map to commits.</figcaption>
+</figure>
+
+<section class="quest" id="quest-done">
+  <h2>🎯 Quest 1: Define “done” (and build the smallest version)</h2>
+  <p>Here's the trap that eats more projects than any bug: <strong>“done” is a feeling.</strong> You tweak forever, add one more thing, rename a variable, and suddenly it's midnight and nothing is actually finished. Pros replace the feeling with a list.</p>
+  <p><strong>Done</strong> means somebody else can check it. Not “it looks cool” — actual yes-or-no questions. These are called <strong>acceptance criteria</strong>, and they turn a fuzzy dream into a finish line you can see:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">done.txt</span></div>
+    <pre><code>my space quiz is DONE when:
+- i can start the game from a fresh run
+- it asks 3 questions, one at a time
+- it shows my score at the end
+- i can press play again and get a new round
+- it works in a brand-new terminal, not just the one i built it in</code></pre>
+  </div>
+  <p>Every line is a yes/no. At the end you don't argue with a feeling — you just check the boxes. If a box is empty, the mission isn't done. Simple. Calm. No midnight drama.</p>
+  <p>Next, shrink the dream. A <strong>minimum viable product</strong> (MVP for short) is the smallest version that actually works and is genuinely fun or useful. Not the version with fireworks. The version that proves the idea. Then write a <strong>cut list</strong> — the cool stuff you're deliberately saving for later:</p>
+  <div class="card-grid">
+    <div class="card">
+      <h3>✅ Keep (MVP)</h3>
+      <p>Three questions, a score, and a play-again button. That's the beating heart of the game.</p>
+    </div>
+    <div class="card">
+      <h3>🕒 Later</h3>
+      <p>Sound effects, fancy space art, a timer, a leaderboard. Great ideas — after it works.</p>
+    </div>
+    <div class="card">
+      <h3>✂️ Cut (for now)</h3>
+      <p>Multiplayer. Online accounts. A cinematic opening. You are ten years old, not a studio.</p>
+    </div>
+  </div>
+  <div class="callout joke">
+    <span class="co-ico">🫠</span>
+    <div class="co-body">
+      <p class="co-title">“Done” is not a vibe</p>
+      <p>“It feels pretty done” is how projects end up living in your folder for six months, blinking at you. A checklist is the difference between “I think it's finished” and “I can prove it's finished.” Prove it. Your future self is watching.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-milestones">
+  <h2>🗺️ Quest 2: Milestones and the task board</h2>
+  <p>A <strong>milestone</strong> is a checkpoint big enough to stand on. It's not “finish the game” — it's “the game is playable.” Milestones are wonderful because each one maps to a <strong>commit</strong>, the save points you met in Level 6. Reach a milestone, save it, and you can never lose that progress. Little islands of safety across the project ocean.</p>
+  <ol class="steps">
+    <li><strong>M1 — First playable:</strong> the game runs and you can actually play one round, even if it's ugly.</li>
+    <li><strong>M2 — Tested and tidy:</strong> it survives a clean run, the obvious bugs are gone, and the names make sense.</li>
+    <li><strong>M3 — Shipped:</strong> README written, backup saved, a friend has played it. It's real now.</li>
+  </ol>
+  <p>Between milestones, use a <strong>task board</strong>: three columns — <strong>Backlog</strong> (all the jobs), <strong>Doing</strong> (the one or two you're on right now), and <strong>Done</strong> (the trophies). It doesn't need an app. A page in a notebook, a notes file, or the diagram up top is plenty:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">board.txt</span></div>
+    <pre><code>BACKLOG              DOING                DONE
+- add sound          - write 3 questions  - title screen
+- pick colors        - test clean run     - first playable
+- leaderboard        - add a score</code></pre>
+  </div>
+  <p>The magic rule: <strong>keep Doing short.</strong> Move a card there when you start it, and move it to Done only when it passes its own little done-check. The board shows the truth — and the truth is way more useful than the fog in your head.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Five cards in Doing = zero cards in Doing</p>
+      <p>If your Doing column has five things, you're not doing five things. You're doing none of them, very fast, while feeling busy. Pick one card. Finish it. Then pick the next. Focus is a superpower disguised as boredom.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-resources">
+  <h2>🔋 Quest 3: Resources — the stuff you can run out of</h2>
+  <p>Every mission runs on limited supplies. Running out is normal; pretending you won't is how projects crash into a wall at full speed. Know your four big resources before you launch:</p>
+  <div class="card-grid">
+    <div class="card">
+      <h3>⏱️ Time</h3>
+      <p>Pick a real slice — “two afternoons,” not “someday.” Protect it. When it's gone, stop at a clean save point instead of starting something huge.</p>
+    </div>
+    <div class="card">
+      <h3>📁 Files &amp; assets</h3>
+      <p>One project folder. Clear names. Know where the pictures and code live. Scattered files are how you lose an hour hunting for “the real version.”</p>
+    </div>
+    <div class="card">
+      <h3>💸 Money &amp; tokens</h3>
+      <p>Some AI tools charge per use, in tiny chunks called tokens. Busy prompts and giant pasted files cost more. Ask a grown-up before a big burn, and keep asks focused.</p>
+    </div>
+    <div class="card">
+      <h3>🧠 Attention</h3>
+      <p>Your brain is fuel too. One task at a time, snacks, breaks, and sleep. A tired brain writes bugs and then hides them from you. Rude.</p>
+    </div>
+  </div>
+  <p>There's also a resource people forget: <strong>a helper.</strong> A parent, teacher, or friend who can test your game or read your README is worth their weight in gold. Ask early — not at 11 p.m. the night before.</p>
+  <p>And the most underrated skill: <strong>knowing when to stop.</strong> Stop when a milestone is saved, not mid-break. Stop when you're grumpy or fried. Stop when the next card is bigger than the time you have left. Stopping cleanly is not quitting — it's landing the plane instead of running out of fuel mid-air.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Budget the boring stuff too</p>
+      <p>Testing, naming files, and writing a README feel like “extra.” They're not — they're part of the mission. If you spend all your time building and zero time finishing, you get a very impressive pile of almost. Leave room for the landing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-parallel">
+  <h2>🌿 Quest 4: Branches and issues — parallel work without crashing</h2>
+  <p>Two jobs at once is how projects go fast — and how they turn into a food fight. Two simple tools keep parallel work from ruining everyone's day: <strong>issues</strong> and <strong>branches</strong>.</p>
+  <p>An <strong>issue</strong> is one sticky note for one job. A good issue says <em>what</em> to do, <em>why</em> it matters, and <em>when it's done</em>. It's the same “define done” idea, shrunk down to a single card:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">issue-add-sound.txt</span></div>
+    <pre><code>ISSUE: add a beep when an answer is correct
+WHY: silent games feel broken
+DONE WHEN: a short beep plays on a right answer, and nothing plays on a wrong one</code></pre>
+  </div>
+  <p>A <strong>branch</strong> is a separate save lane — the Git trick from Level 6. You try the new menu on its own lane while the working game stays safe on the main one. If the experiment is great, you merge it in. If it's a disaster, you close the lane and nothing exploded. Branches are how you get to be brave without betting the whole project.</p>
+  <p>For parallel work, split by <strong>card</strong> and by <strong>file</strong>: one owner per file, so two people aren't typing over each other's lines. If you and a teammate both need the same file, take turns or split it first. A little planning now beats a lot of “wait, who deleted that?” later.</p>
+  <div class="callout joke">
+    <span class="co-ico">🎨</span>
+    <div class="co-body">
+      <p class="co-title">Two painters, one canvas</p>
+      <p>Parallel work without rules is two artists painting the same canvas at the same time. It sounds collaborative. It looks like mud. Branches and issues are the “you take the left half, I'll take the right” agreement that keeps the painting recognizable.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-ship">
+  <h2>🚀 Quest 5: The shipping checklist</h2>
+  <p><strong>Shipping</strong> doesn't mean perfect. It means making your thing real for other humans. A shipped project has a clean way in, a way to understand it, and a backup so it can't vanish. Run this checklist before you call it done:</p>
+  <label class="check-row"><input type="checkbox"> 🧪 <strong>Test on a clean run</strong> — fresh terminal, right folder, start from zero. If it only works in the magic session where you built it, it's not shipped.</label>
+  <label class="check-row"><input type="checkbox"> 📖 <strong>README</strong> — what it is, how to run it, who made it. Three lines beat a mystery.</label>
+  <label class="check-row"><input type="checkbox"> 📜 <strong>License</strong> — one line saying who can use it. Even “class project — ask before sharing” counts.</label>
+  <label class="check-row"><input type="checkbox"> 💾 <strong>Backup</strong> — commit and push, or copy it somewhere safe. Two copies or it's a rumor.</label>
+  <label class="check-row"><input type="checkbox"> 🏷️ <strong>Real names</strong> — <code>space_quiz.py</code>, not <code>final_final_v3_REAL.py</code>. Future-you deserves better.</label>
+  <p>The clean-run test is the big one. Your computer remembers things your friend's computer won't: installed packages, old files, the magic folder. A clean run proves the project can stand up on its own. That's the moment it stops being a science experiment and becomes a thing you made.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">It worked once is not a test</p>
+      <p>“It ran that one time” is a weather report, not a guarantee. Run it again from scratch. Then run it like a confused stranger would: wrong folder, fresh terminal, no helpful AI session open. That's the run that tells the truth.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-team">
+  <h2>🤝 Quest 6: Teammates and reviewers</h2>
+  <p>Working with a teammate is a cheat code — two brains, two sets of eyes, twice the bug-catching. It only works if you agree on the rules first:</p>
+  <ul>
+    <li><strong>Agree on “done” together.</strong> If your finish lines are different, you'll both think the other one is slacking.</li>
+    <li><strong>Claim cards.</strong> One owner per card, one owner per file. No surprise edits.</li>
+    <li><strong>Talk in issues.</strong> A note on the card is easier to find than a message buried in chat.</li>
+    <li><strong>Merge small.</strong> Tiny changes are easy to check. Giant changes are a group project in a paper bag.</li>
+  </ul>
+  <p>A <strong>reviewer</strong> is someone who didn't build it. That's the superpower: they don't share your assumptions. Don't just say “look at it.” Give them a mission: what to try, what “done” means, and which bits feel risky. Then ask them to <em>break it</em> on purpose. They will, and you'll be grateful.</p>
+  <p>You can also ask the AI to review — point it at the file and your checklist and ask what's missing. That's a great first pass. But a human friend catches the stuff you're blind to, because they don't already know how it's “supposed” to work.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Review the work, not the person</p>
+      <p>“This button doesn't do anything” is helpful. “You're bad at buttons” is not. Good reviews are specific, kind, and about the project. Everyone's on the same mission — the enemy is the bug, not the teammate.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-retro">
+  <h2>🔍 Quest 7: The retrospective (mission debrief)</h2>
+  <p>You shipped. The confetti is still on the floor. Before you sprint to the next project, spend ten minutes on a <strong>retrospective</strong> — a short, honest debrief. Not to judge yourself. To steal the lessons so the next mission is smoother.</p>
+  <ol class="steps">
+    <li><strong>What went well?</strong> The thing that clicked, the shortcut that saved you, the test that caught a bug. Name it so you can do it again.</li>
+    <li><strong>What was hard?</strong> The bug that ate an hour, the feature you underestimated, the moment you got stuck. No shame — just data.</li>
+    <li><strong>What will I change next time?</strong> Pick <em>one</em> small change. One. Not a life overhaul. One move you'll actually remember.</li>
+  </ol>
+  <p>Write it down — a note in the README, a page in your notebook, a sticky on the monitor. Three lines is enough. The point isn't a fancy report; it's closing the loop so experience turns into skill instead of fading into “huh, that was a week.”</p>
+  <div class="callout joke">
+    <span class="co-ico">🏁</span>
+    <div class="co-body">
+      <p class="co-title">It's a pit stop, not a trial</p>
+      <p>The retro is not a courtroom and nobody's going to jail. It's a pit stop: check the tires, refuel, and get back on the track. Ten minutes of honesty now saves you a whole afternoon of repeating the same mistake next time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-first-plan">
+  <h2>📋 Quest 8: Your first project plan — walkthrough, challenge &amp; boss quiz</h2>
+  <p>Let's plan a real tiny project from zero, so you can copy the moves. Meet the mission: <strong>a three-question space quiz game</strong>. Small enough to finish, real enough to be proud of.</p>
+  <ol class="steps">
+    <li><strong>Pick something small.</strong> “Space quiz with three questions and a score.” If you can't say it in one sentence, it's too big.</li>
+    <li><strong>Define done.</strong> Write the yes/no checks: start from a fresh run, three questions, show a score, play again.</li>
+    <li><strong>Cut to the MVP.</strong> Keep three features. Cut sounds, art, timer and leaderboard for later. You can always add them after it works.</li>
+    <li><strong>Set milestones.</strong> M1 = first playable. M2 = tested and tidy. M3 = shipped with a README and a backup.</li>
+    <li><strong>Budget resources.</strong> Two afternoons, one project folder, a grown-up for review, and focused AI asks so you don't burn tokens on giant rambling prompts.</li>
+    <li><strong>Board it and ship it.</strong> Put the cards in Backlog, move one to Doing, finish it, move it to Done. Then run the shipping checklist.</li>
+  </ol>
+  <p>Here's the whole plan on one card — a checklist you can copy for any project:</p>
+  <label class="check-row"><input type="checkbox"> <strong>Done:</strong> starts clean, 3 questions, score shown, play again works</label>
+  <label class="check-row"><input type="checkbox"> <strong>Keep:</strong> 3 questions + score + play again</label>
+  <label class="check-row"><input type="checkbox"> <strong>Cut for now:</strong> sound, fancy art, timer, leaderboard</label>
+  <label class="check-row"><input type="checkbox"> <strong>M1:</strong> first playable &nbsp;·&nbsp; <strong>M2:</strong> tested on a clean run &nbsp;·&nbsp; <strong>M3:</strong> shipped</label>
+  <label class="check-row"><input type="checkbox"> <strong>Resources:</strong> 2 afternoons, 1 folder, 1 reviewer, focused prompts</label>
+  <label class="check-row"><input type="checkbox"> <strong>Ship:</strong> clean run + README + license + backup</label>
+  <p>Now watch a planning session in Mission Control — defining done, cutting scope, and setting milestones before any code gets written:</p>
+  <div class="terminal" data-demo="ch15-plan"></div>
+  <p>Notice the order: plan first, build second. Five minutes of planning here saves an hour of wandering later. That's the whole level in one habit.</p>
+
+  <div class="challenge">
+    <h4>🎯 Challenge: Plan your next project in 15 minutes</h4>
+    <p>Pick something small — a game, a tool, a silly website for your cat. Don't build it today. Just plan it: write three or more yes/no “done” checks, a keep list and a cut list, three milestones, and a resource budget (time, folder, helper, AI asks). Then put the cards on a board and move ONE card to Done by doing it. A planned mission beats a panicked one every time.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch15-a"> I wrote 3+ yes/no “done” checks for my project</label>
+    <label class="check-row"><input type="checkbox" data-check="ch15-b"> I made a keep list, a cut list, and three milestones</label>
+    <label class="check-row"><input type="checkbox" data-check="ch15-c"> I wrote a resource budget and a shipping checklist</label>
+  </div>
+
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 15 quiz</p>
+      <p>Five questions on defining done, scoping an MVP, milestones, resources, and shipping. Pass with 70% or better to earn <strong>⭐ 200 XP</strong>. Explanations after every answer — even mission control learns from the replay.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l15"></div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p><strong>Recap in one breath:</strong> “done” is a checklist, not a feeling; shrink the dream to an MVP and write a cut list; milestones map to commits; a board keeps Backlog → Doing → Done honest; budget time, files, money/tokens and attention; use issues and branches for parallel work; ship with a clean run, README, license and backup; ask a reviewer to break it; and run a short retrospective so the next mission is smoother.</p>
+  <p class="small muted">⭐ 200 XP awaits — pass the boss quiz above to claim it.</p>
+  <p><strong>Next up: 💸 Level 16 — AI on a Budget.</strong> You've planned the mission. Now find out what the AI actually costs: tokens, context, model choices, and how to keep your prompts (and your wallet) happy. Mission Control, signing off. 🗂️</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

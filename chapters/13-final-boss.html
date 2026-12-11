@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINAL BOSS: Arcade Box · Vibe Coder Academy</title>
+<meta name="description" content="Level 13 — the FINAL BOSS of Vibe Coder Academy. Combine everything into one polished capstone: the Arcade Box game collection. Then claim your 300 XP.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l13">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="13">
+  <p class="hook-kicker">Final boss · core finale</p>
+  <div class="lv-num" aria-hidden="true">13</div>
+  <div class="lv-main">
+    <h1>👑 FINAL BOSS: Arcade Box</h1>
+    <p class="lv-sub">Combine everything you've learned into one polished capstone.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 300 XP</span>
+      <span class="chip time">⏱️ 60 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">This is it. The final door. 🌟 Behind it stands the <strong>Arcade Box</strong> — your own small collection of games, bundled into one polished project, built and shipped the professional way. You've spent twelve levels collecting every skill: prompting, Python, the game loop, git, agents, safety, customization, MCP, modding, and the pro workflow. Now you combine them all into one thing that's <em>yours</em>. Bosses don't get bigger than this. Neither do the bragging rights.</p>
+
+<section class="quest" id="quest-boss-intro">
+  <h2>🎮 Quest 1: Meet the final boss — the Arcade Box</h2>
+  <p>The <strong>Arcade Box</strong> is one folder, one project, and a little menu that lets a player pick from a few small games you built — like a tiny arcade cabinet with a game-select screen. It doesn't need fancy graphics or 100 levels. It needs to be <strong>complete, working, and yours.</strong></p>
+  <p>Here's what makes it a real capstone: it ties together <em>every</em> skill. You'll plan it (Level 12), build games with the game loop (Level 5), maybe mod in a power-up or a generator (Level 11), keep it safe with permissions (Level 8), customize it to match your style (Level 9), and save every good version with git (Level 6). One project, all your powers.</p>
+  <div class="callout joke">
+    <span class="co-ico">🕹️</span>
+    <div class="co-body">
+      <p class="co-title">It's a boss made of YOUR homework</p>
+      <p>The final boss isn't some scary new monster — it's a Greatest Hits album of everything you already learned, glued together. You've already beaten each mini-boss. Now you fight them all at once, with a menu screen. You've got this.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-menu">
+  <h2>📋 Quest 2: Plan the build — pick your roster</h2>
+  <p>Before you build anything, <strong>plan</strong> — the Level 12 habit, now on your biggest project yet. Start with a roster: which games go in your Arcade Box? Keep it small and finishable. Three games is a great target; two is fine. A finished two-game box beats a broken ten-game dream every time.</p>
+  <p>A simple, strong roster could be: a <strong>reflex game</strong> (Snake or Paddle), a <strong>brain game</strong> (number guessing or a quiz), and a <strong>showstopper</strong> (one game with your favorite mod — a power-up, a random level generator, a high-score table). Each one should work on its own before it goes in the box.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Write the roster down first</p>
+      <p>Put your three games in a simple plan — even a text file is fine. “Arcade Box: 1) Snake, 2) Guess the Number, 3) Paddle with a speed power-up.” A written roster is a contract with yourself. It stops the scope creep that turns a fun project into an abandoned one.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-loop">
+  <h2>🔁 Quest 3: The Arcade Box loop — the Level 12 loop, turbocharged</h2>
+  <p>You build the Arcade Box exactly the way you built everything else — by running the <strong>pro loop</strong>, one small step at a time. Plan a piece, build it, test it, commit it, then grab the next piece. The loop doesn't change for the final boss. It just has more pieces.</p>
+  <ol class="steps">
+    <li><strong>Plan</strong> the menu: how does a player pick a game? Keep it simple — a numbered list and “type a number” is a perfectly good arcade cabinet.</li>
+    <li><strong>Build</strong> the menu shell that runs each game you pick, one at a time.</li>
+    <li><strong>Test</strong> the whole box: does every game launch and quit cleanly back to the menu?</li>
+    <li><strong>Commit</strong> each working game and the menu as its own save point.</li>
+    <li><strong>Iterate</strong>: pick the next game, drop it in, repeat until the roster is complete.</li>
+  </ol>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">plan-the-box.txt</span></div>
+    <pre><code>plan my "Arcade Box" capstone, don't build yet:
+- a simple text menu: 1) Snake  2) Guess the Number  3) Paddle   Q) Quit
+- picking a number runs that game, and when it ends we come BACK to the menu
+- keep it in one folder, one file per game, plus a main.py that shows the menu
+- smallest safe version first — I'll add polish later
+what files do I need, and what's the first step?</code></pre>
+  </div>
+  <p>Notice the “smallest safe version first” line — that's the pro mindset in one phrase. Get the bones working (menu → game → back to menu), then add polish. A skeleton that runs beats a masterpiece that doesn't.</p>
+</section>
+
+<section class="quest" id="quest-build">
+  <h2>🔨 Quest 4: Build it — games, menu, and one personal touch</h2>
+  <p>Now build. Bring in the games you already made (or rebuild the favorites), wire up the menu, and add <strong>one personal touch</strong> that screams “this is mine.” A name, a boot-up message, an ASCII-free text logo, a “welcome to [your name]'s Arcade Box!” screen — whatever makes it feel like your cabinet.</p>
+  <p>This is also where you show off your Level 11 modding: drop a power-up, a high-score table, or a level generator into one of the games. It's the difference between “a bunch of games” and “MY arcade collection.” And if a game only exists as a script someone else wrote for you, re-read it and make at least one change yourself — that's how you actually own it (and how you'll be able to fix it later).</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">One file per game — keep it tidy</p>
+      <p>Don't cram everything into a single 800-line file. One file per game (snake.py, guess.py, paddle.py) plus a main.py menu is easier to read, easier to test, and easier to commit. Tidy boxes open without a struggle.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-test-ship">
+  <h2>🚀 Quest 5: Test everything, then ship it</h2>
+  <p>Time for the final-boss test. <strong>Play your whole Arcade Box from start to finish.</strong> Boot it up, pick game 1, play a round, quit back to the menu, pick game 2, and so on. Every game should appear, run, and return you safely to the menu. If one crashes, the box isn't done yet — fix it, re-test, commit.</p>
+  <ul>
+    <li>✅ Every roster game launches from the menu.</li>
+    <li>✅ Every game returns to the menu when it ends (no dead ends).</li>
+    <li>✅ At least one game has your personal touch / mod.</li>
+    <li>✅ It runs from a clean start: <code>python main.py</code> just works.</li>
+    <li>✅ Everything is committed — your whole box is saved.</li>
+  </ul>
+  <p>And then… <strong>show someone.</strong> A friend, a parent, a sibling, the family dog (they won't get it, but they'll be supportive). The moment a real human picks up your controller and plays YOUR Arcade Box, you've done the thing this whole academy was for. You shipped a project. 🎉</p>
+</section>
+
+<section class="quest" id="quest-recap">
+  <h2>📜 Quest 6: Recap of the core 13 levels — your full skill tree</h2>
+  <p>Look how far you've come. Here's every power you collected in the core campaign, in one place:</p>
+  <div class="card-grid">
+    <div class="card"><h3>1 · 🌴 Welcome</h3><p>The vibe-coder mindset: you direct, the AI builds, you review.</p></div>
+    <div class="card"><h3>2 · 🚀 First Boot</h3><p>Install OpenCode and tour the TUI — keys, <code>@</code>, <code>!</code>, <code>/</code>, undo.</p></div>
+    <div class="card"><h3>3 · 🗣️ Prompt Fu</h3><p>The WHAT + WHERE + RULES formula for prompts that work.</p></div>
+    <div class="card"><h3>4 · 🐍 Python Speedrun</h3><p>Variables, conditionals, loops, functions, lists — via a guessing game.</p></div>
+    <div class="card"><h3>5 · 🕹️ Arcade Builder</h3><p>The game loop: INPUT → UPDATE → DRAW, building Snake.</p></div>
+    <div class="card"><h3>6 · 💾 Save Points: Git</h3><p>Commits as save points, GitHub as cloud saves, branches for experiments.</p></div>
+    <div class="card"><h3>7 · 🤖 Agent Squad</h3><p>build, plan, general, explore — and your own custom agent.</p></div>
+    <div class="card"><h3>8 · 🛡️ Safety Mode</h3><p>Permissions (allow / ask / deny), approvals, and protecting secrets.</p></div>
+    <div class="card"><h3>9 · 🎨 Make It Yours</h3><p>AGENTS.md rules, custom commands, and skills as power-ups.</p></div>
+    <div class="card"><h3>10 · 🔌 MCP Superpowers</h3><p>Plug in MCP servers, check <code>/mcps</code>, tools named <code>&lt;server&gt;_&lt;tool&gt;</code>.</p></div>
+    <div class="card"><h3>11 · 🧪 Mod Lab</h3><p>Power-ups, procedural level generators, automation scripts.</p></div>
+    <div class="card"><h3>12 · 🏆 Pro Workflow</h3><p>The loop: plan → build → test → commit → iterate. Debug like a pro.</p></div>
+    <div class="card"><h3>13 · 👑 FINAL BOSS</h3><p>Everything combined into your Arcade Box. You're here.</p></div>
+  </div>
+  <div class="callout joke">
+    <span class="co-ico">🧙</span>
+    <div class="co-body">
+      <p class="co-title">Achievement unlocked: know your whole moveset</p>
+      <p>You just read your own skill tree and understood every line. A few weeks ago a “terminal” was a scary black box. Now you speak its language, direct AI agents, and ship games. That's not a small thing. That's a transformation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-checklist">
+  <h2>🎯 Quest 7: The final checklist</h2>
+  <div class="challenge">
+    <h4>👑 Challenge: Ship your Arcade Box</h4>
+    <p>This is the only boss with no quiz — the boss is the project. Build your Arcade Box, test it top to bottom, commit it, and show a human. Check off each milestone as you go.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch13-a"> I planned a roster of 2–3 games and wrote it down</label>
+    <label class="check-row"><input type="checkbox" data-check="ch13-b"> I built a menu that launches each game and returns to the menu</label>
+    <label class="check-row"><input type="checkbox" data-check="ch13-c"> At least one game has my personal touch or a mod</label>
+    <label class="check-row"><input type="checkbox" data-check="ch13-d"> I played the whole box start-to-finish and it all works</label>
+    <label class="check-row"><input type="checkbox" data-check="ch13-e"> Everything is committed, and I showed a human</label>
+  </div>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">THE FINAL BOSS</p>
+      <p>No quiz here — the Arcade Box <em>is</em> the boss. Built it? Ran it? Committed it? Then hit the button below and claim your <strong>⭐ 300 XP</strong>. That's the biggest single XP drop in the academy. Make it count. 🌟</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l13"></div>
+</section>
+
+<section class="quest" id="quest-bonus">
+  <h2>🚀 Bonus levels 14–16: keep leveling up</h2>
+  <p>Beating the Arcade Box finishes the <strong>core 13-level campaign</strong> — but the academy keeps going. Three bonus levels turn you from a vibe coder into a confident builder:</p>
+  <div class="card-grid">
+    <a class="card" href="14-code-confidence.html">
+      <span class="emoji">🧠</span> <span class="pixel small muted">BONUS · LEVEL 14</span>
+      <h3>Code Confidence</h3>
+      <p class="muted">Read code, debug it, test it and refactor it — the real coding skills.</p>
+      <div class="lv-meta"><span class="chip xp">⭐ 200 XP</span><span class="chip time">⏱️ 25 min</span></div>
+    </a>
+    <a class="card" href="15-mission-control.html">
+      <span class="emoji">🗂️</span> <span class="pixel small muted">BONUS · LEVEL 15</span>
+      <h3>Mission Control</h3>
+      <p class="muted">Plan projects, scope the work, track tasks and resources, and ship.</p>
+      <div class="lv-meta"><span class="chip xp">⭐ 200 XP</span><span class="chip time">⏱️ 25 min</span></div>
+    </a>
+    <a class="card" href="16-ai-on-a-budget.html">
+      <span class="emoji">💸</span> <span class="pixel small muted">BONUS · LEVEL 16</span>
+      <h3>AI on a Budget</h3>
+      <p class="muted">Providers, API keys, model choice, tokens, context, cost and subagents.</p>
+      <div class="lv-meta"><span class="chip xp">⭐ 250 XP</span><span class="chip time">⏱️ 30 min</span></div>
+    </a>
+  </div>
+  <p class="center"><a class="btn btn-primary" href="14-code-confidence.html">▶ Continue to Level 14</a> &nbsp; <a class="btn btn-ghost" href="../cheatsheet.html">🃏 Grab the cheatsheet</a></p>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 YOU BEAT THE CORE GAME!</h2>
+  <p><strong>You did it.</strong> Thirteen core levels, from “what's a terminal?” all the way to shipping your own Arcade Box. You learned to prompt like a pro, build games, save your work, wrangle agents, stay safe, customize your setup, plug in superpowers, mod your own code, and work like a professional. That's a real, usable skill set — and you earned every bit of it.</p>
+  <p><strong>What now?</strong> Keep building — and keep climbing. Three bonus levels (14–16) are waiting: real code craft, project planning, and running AI affordably. After that, pick one more game, one more mod, one more idea, and run the loop again. The arcade never has to end. Make something weird. Show a friend. Break it, fix it, commit it. That's the vibe coder life. ⚡</p>
+  <p class="center"><a class="btn btn-primary" href="14-code-confidence.html">▶ Continue to the bonus levels</a> &nbsp; <a class="btn btn-ghost" href="../cheatsheet.html">🃏 Grab the cheatsheet</a></p>
+  <p class="center muted small">All 13 core levels done? The three bonus levels (14–16) take you to 2,650 XP and 🏅 Academy Legend status.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

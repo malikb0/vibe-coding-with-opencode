@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Level 14 of Vibe Coder Academy: read code like a detective, trace bugs, read error messages, run tests, refactor safely, and build real code confidence.">
+<title>Code Confidence · Vibe Coder Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=JSON.parse(localStorage.getItem("vca-theme")||"null");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+</head>
+<body data-level="l14">
+<main class="main"><div class="wrap chapter">
+
+<header class="level-head hook" data-tone="14">
+  <p class="hook-kicker">Bonus level</p>
+  <div class="lv-num" aria-hidden="true">14</div>
+  <div class="lv-main">
+    <h1>🧠 Code Confidence</h1>
+    <p class="lv-sub">Read code, squash bugs, and change things without fear.</p>
+    <div class="lv-meta">
+      <span class="chip xp">⭐ 200 XP</span>
+      <span class="chip time">⏱️ 25 min</span>
+    </div>
+  </div>
+</header>
+
+<p class="mt0">Ever stared at a wall of code and felt your brain slowly slide out of your ears? 😵 Same. Here's the secret nobody tells you: you don't need to <em>memorize</em> code to be great at it. You need to <strong>read</strong> it like a detective, <strong>test</strong> what you're not sure about, and <strong>fix</strong> bugs one tiny step at a time. That's the real superpower this level unlocks. Grab your magnifying glass — you're on the case. 🔍</p>
+
+<figure class="dgm" data-fig="debug-loop">
+  <svg viewBox="0 0 800 360" role="img" width="100%" aria-labelledby="dbg-title dbg-desc" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+    <title id="dbg-title">The debugging loop</title>
+    <desc id="dbg-desc">Five steps in a loop: reproduce the bug, isolate where it happens, guess one cause, change one thing, then verify the fix — repeating the loop until it works.</desc>
+    <defs>
+      <marker id="dbg-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 L10 5 L0 10 Z" fill="var(--cyan)"/>
+      </marker>
+    </defs>
+    <rect x="0.5" y="0.5" width="799" height="359" rx="16" fill="var(--panel)" stroke="var(--line)" stroke-width="1"/>
+    <path d="M486 80 Q560 84 612 128" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#dbg-arrow)"/>
+    <path d="M682 180 Q690 232 624 258" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#dbg-arrow)"/>
+    <path d="M508 293 L296 293" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#dbg-arrow)"/>
+    <path d="M116 272 Q96 226 120 182" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#dbg-arrow)"/>
+    <path d="M150 112 Q212 72 314 68" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#dbg-arrow)"/>
+    <rect x="318" y="34" width="164" height="62" rx="14" fill="var(--bg2)" stroke="var(--cyan)" stroke-width="2"/>
+    <text x="400" y="61" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">1 · REPRODUCE</text>
+    <text x="400" y="81" text-anchor="middle" font-size="11" fill="var(--muted)">make it happen again</text>
+    <rect x="618" y="116" width="150" height="62" rx="14" fill="var(--bg2)" stroke="var(--violet)" stroke-width="2"/>
+    <text x="693" y="143" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">2 · ISOLATE</text>
+    <text x="693" y="163" text-anchor="middle" font-size="11" fill="var(--muted)">find the exact spot</text>
+    <rect x="512" y="262" width="172" height="62" rx="14" fill="var(--bg2)" stroke="var(--amber)" stroke-width="2"/>
+    <text x="598" y="289" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">3 · HYPOTHESIZE</text>
+    <text x="598" y="309" text-anchor="middle" font-size="11" fill="var(--muted)">guess ONE cause</text>
+    <rect x="116" y="262" width="176" height="62" rx="14" fill="var(--bg2)" stroke="var(--magenta)" stroke-width="2"/>
+    <text x="204" y="289" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">4 · CHANGE ONE</text>
+    <text x="204" y="309" text-anchor="middle" font-size="11" fill="var(--muted)">fix a single thing</text>
+    <rect x="36" y="116" width="150" height="62" rx="14" fill="var(--bg2)" stroke="var(--lime)" stroke-width="2"/>
+    <text x="111" y="143" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">5 · VERIFY</text>
+    <text x="111" y="163" text-anchor="middle" font-size="11" fill="var(--muted)">did it really work?</text>
+    <circle cx="400" cy="180" r="54" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 8"/>
+    <text x="400" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="var(--cyan)">LOOP</text>
+    <text x="400" y="196" text-anchor="middle" font-size="11" fill="var(--muted)">until it works</text>
+  </svg>
+  <figcaption>The debugging loop: REPRODUCE → ISOLATE → HYPOTHESIZE → CHANGE ONE THING → VERIFY — then go around again until the bug gives up.</figcaption>
+</figure>
+
+<section class="quest" id="quest-read">
+  <h2>🔍 Quest 1: Read code like a detective</h2>
+  <p>When you build with OpenCode, it writes the code and you say “ship it.” That works… until something breaks and you actually have to look inside. Reading code isn't about being a genius. It's about answering one simple question, over and over: <strong>what happens first, then what, then what?</strong></p>
+  <p>Good news: almost every file has the same skeleton. There are <strong>imports</strong> (the tools it grabs), <strong>functions</strong> (the powers it defines), and an <strong>entry point</strong> (where it starts running). Read in that order and the file stops looking like alphabet soup.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">dice.py</span></div>
+    <pre><code>import random                    # 1. IMPORTS — tools this file needs
+
+def roll_dice(sides):            # 2. FUNCTIONS — the file's powers
+    return random.randint(1, sides)
+
+def play():                      #    more functions
+    print("You rolled", roll_dice(6))
+
+if __name__ == "__main__":       # 3. ENTRY POINT — where it starts
+    play()</code></pre>
+  </div>
+  <p>See the flow? Grab the tool, define the powers, then run one of them at the bottom. You just read a whole program in ten seconds. You don't have to understand every symbol — you just have to follow the story.</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Read it out loud</p>
+      <p>Seriously. Whisper the code to yourself like a story: “It imports random. It makes a roll-dice function. It prints a roll.” Your ears catch weird stuff your eyes skip right over. Detective work is mostly paying attention.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-trace">
+  <h2>🧭 Quest 2: Trace it — predict the next line</h2>
+  <p><strong>Tracing</strong> means playing the computer. You take one line at a time and keep track of the values in your head (or on paper, which is totally allowed). If you can predict what prints <em>before</em> you run it, you truly understand the code.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">trace-me.py</span></div>
+    <pre><code>score = 0
+for i in range(3):
+    score = score + i
+    print("i is", i, "score is", score)
+
+# Predict every line BEFORE you run it!
+# Round 1: i=0 -> score = 0 + 0 = 0
+# Round 2: i=1 -> score = 0 + 1 = 1
+# Round 3: i=2 -> score = 1 + 2 = 3</code></pre>
+  </div>
+  <p>If you guessed 0, 1, 3 — nice, you've got the bug-hunting brain. If you guessed something else, that's fine too: <em>that mismatch is the whole point.</em> The moment your prediction and the real output disagree, you've found exactly where your understanding needs a patch.</p>
+  <div class="callout joke">
+    <span class="co-ico">🧠</span>
+    <div class="co-body">
+      <p class="co-title">You are the CPU now</p>
+      <p>Computers are fast but they're not magic — they just do one dumb step at a time, super quickly. You can do one dumb step at a time too. You're just slower and need snacks. Slow and correct beats fast and confused every time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-errors">
+  <h2>🚨 Quest 3: Read the error message</h2>
+  <p>Errors are not insults. They're the computer handing you a treasure map while shouting. Every error carries three clues: the <strong>type</strong> (what kind of problem), the <strong>line</strong> (where it happened), and the <strong>message</strong> (the words). Learn to read all three and half your bugs solve themselves.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">game.py — error</span></div>
+    <pre><code>Traceback (most recent call last):
+  File "game.py", line 42, in &lt;module&gt;
+    health = helth - damage
+NameError: name 'helth' is not defined. Did you mean: 'health'?</code></pre>
+  </div>
+  <ul>
+    <li><strong>Type:</strong> <code>NameError</code> — Python met a name it doesn't know.</li>
+    <li><strong>Line:</strong> <code>line 42</code> — that's where to look first.</li>
+    <li><strong>Message:</strong> <code>'helth' is not defined</code> — a typo! It even suggests the fix.</li>
+  </ul>
+  <p>Same story in JavaScript — the words change, the clues don't:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">game.js — error</span></div>
+    <pre><code>Uncaught TypeError: Cannot read properties of undefined (reading 'x')
+    at movePlayer (game.js:17:22)
+    at gameLoop (game.js:31:5)</code></pre>
+  </div>
+  <p><strong>Type:</strong> <code>TypeError</code>. <strong>Where:</strong> <code>game.js</code> line 17. <strong>Message:</strong> something is <code>undefined</code>, and the code tried to read <code>.x</code> off it. Now you know the suspect: whatever <code>movePlayer</code> thought was a player… isn't there.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Start at the last line</p>
+      <p>Tracebacks look scary top-to-bottom, but the juicy bit is usually the <em>bottom</em> line — the type and message. Grab that first, then walk up to the line number. Don't read the whole wall of red like a horror novel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-debug">
+  <h2>🐛 Quest 4: The reliable debugging loop</h2>
+  <p>Randomly poking code until it works is not debugging — it's gambling. Real debugging is a loop you can trust every single time:</p>
+  <ol class="steps">
+    <li><strong>Reproduce.</strong> Make the bug happen on purpose, the same way every time. If you can't trigger it, you can't fix it.</li>
+    <li><strong>Isolate.</strong> Shrink the problem to the smallest piece that still breaks. A tiny test file beats a giant game.</li>
+    <li><strong>Hypothesize.</strong> Guess <em>one</em> cause: “I bet the score resets because it's inside the loop.”</li>
+    <li><strong>Change ONE thing.</strong> Try that one guessed fix. Not five. One.</li>
+    <li><strong>Verify.</strong> Run it again. Did the bug die — and did nothing else break?</li>
+  </ol>
+  <p>Why one change at a time? Because if you change five things and it suddenly works, you have <em>no idea</em> which one fixed it — and no idea which four you can safely keep. One change, test, repeat. Slow is smooth, and smooth is fast.</p>
+  <div class="terminal" data-demo="ch14-debug"></div>
+  <p>Sometimes the fanciest tool you need is a humble <code>print</code>. Peek at the value before and after the suspicious line — past-you left a note for future-you:</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">peek.py</span></div>
+    <pre><code>print("BEFORE:", health)      # feels silly, works every time
+health = health - damage
+print("AFTER:", health)       # wait... why is it negative?</code></pre>
+  </div>
+  <div class="callout joke">
+    <span class="co-ico">🔦</span>
+    <div class="co-body">
+      <p class="co-title">The flashlight method</p>
+      <p>Isolating is just pointing a flashlight at one dark corner at a time. You don't need to light up the whole haunted house. Find the one spooky closet, open it, deal with the monster inside. Then move on.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-tests">
+  <h2>✅ Quest 5: Tests and checks — tiny truth machines</h2>
+  <p>You can check your code by hand (click buttons, play a round). That's <strong>manual testing</strong>, and it's great — but your clicking finger gets tired and forgets things. An <strong>automated check</strong> is just a fact written down that the computer can verify in a blink.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">checks.py</span></div>
+    <pre><code>def add_points(score, points):
+    return score + points
+
+# a simple automated check — no fancy framework needed
+assert add_points(10, 5) == 15
+assert add_points(0, 0) == 0
+assert add_points(-3, 3) == 0
+
+print("all checks passed ✅")</code></pre>
+  </div>
+  <p><code>assert</code> means “this must be true.” If it is, nothing happens and the program keeps going. If it isn't, the check yells and stops. Write a few of these and you've got a tiny security camera watching your code.</p>
+  <div class="card-grid">
+    <div class="card">
+      <h3>😀 Happy path</h3>
+      <p>The normal case: “a score of 10 plus 5 points should be 15.” The easy one. Always start here.</p>
+    </div>
+    <div class="card">
+      <h3>🙃 Edge cases</h3>
+      <p>Zero, negatives, empty lists, really big numbers. Bugs love to hide in the corners where nobody looks.</p>
+    </div>
+    <div class="card">
+      <h3>🤪 Weird input</h3>
+      <p>What if someone types letters instead of a number? A good check catches the crash before a player does.</p>
+    </div>
+  </div>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">Test the sad path too</p>
+      <p>Everyone tests the happy path because it's fun. Pros test the sad path — the wrong input, the empty list, the player who mashes every key at once. That's where the real bugs throw their parties.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-refactor">
+  <h2>🧹 Quest 6: Refactor in tiny steps</h2>
+  <p><strong>Refactoring</strong> means cleaning up the shape of your code <em>without changing what it does</em>. Same game, same behavior — just tidier inside. It's like cleaning your room: the stuff is the same, but now you can actually find your shoes.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">before — confusing.py</span></div>
+    <pre><code>def g(s):
+    t = 0
+    for i in s:
+        t = t + i
+    return t / len(s)</code></pre>
+  </div>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">after — average.py</span></div>
+    <pre><code>def average(numbers):
+    """Return the mean of a list of numbers."""
+    total = sum(numbers)
+    return total / len(numbers)</code></pre>
+  </div>
+  <p>Same math, way easier to read. But the golden rule of refactoring is: <strong>change one thing, then check it still works.</strong> Rename the variables, run your checks. Swap the loop for <code>sum</code>, run your checks. Small steps mean you always know what broke — if anything even did.</p>
+  <div class="callout warn">
+    <span class="co-ico">⚠️</span>
+    <div class="co-body">
+      <p class="co-title">Never refactor without a safety net</p>
+      <p>Before you clean up, commit your working code (Level 6!) or make sure your checks pass. Refactoring is <em>supposed</em> to keep behavior the same — a safety net proves it. No net, no diving.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-clean">
+  <h2>🏷️ Quest 7: Names, comments &amp; structure</h2>
+  <p>Here's a gift you can give future-you for free: <strong>good names.</strong> A variable called <code>t</code> is a riddle. A variable called <code>total_score</code> reads like English. Names are documentation that never goes out of date, because they're built right into the code.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">naming.py</span></div>
+    <pre><code># 😴 Future-you has amnesia. Help them out.
+DAYS_PER_WEEK = 7
+
+# bad: what is x? what is d?
+x = 7
+d = x * 24
+
+# good: the names explain themselves
+hours = DAYS_PER_WEEK * HOURS_PER_DAY</code></pre>
+  </div>
+  <p><strong>Comments</strong> should explain the <em>why</em>, not the <em>what</em>. The code already says what it's doing. A comment earns its place when it tells you the reason:</p>
+  <ul>
+    <li>👍 Good: <code># divide by 2 because the score bar shows half the points</code></li>
+    <li>👎 Useless: <code># add 2</code> above <code>x = x + 2</code> (thanks, code, I could see that)</li>
+  </ul>
+  <p>And <strong>structure</strong> keeps files easy to scan: imports at the top, helper functions in the middle, the entry point at the bottom. One clear job per function. If a function needs the word “and” to describe it, split it in two.</p>
+  <div class="callout joke">
+    <span class="co-ico">🧠</span>
+    <div class="co-body">
+      <p class="co-title">Future-you is not the same you</p>
+      <p>The you who wrote this code two weeks ago? Gone. Replaced by a tired stranger who has no memory of what <code>x</code> meant. Write code for that stranger. Spoiler: it's you, and you'll say thank you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-questions">
+  <h2>🦆 Quest 8: Ask good questions &amp; rubber-duck it</h2>
+  <p>Stuck? You're not doomed — you're just missing two skills. The first is <strong>asking a good question.</strong> “It doesn't work, fix it” gets you a shrug. A great bug report paints the whole picture: what happened, where, what you <em>expected</em>, what you tried, and the exact error text.</p>
+  <div class="code-block">
+    <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="fname">bug-report.txt</span></div>
+    <pre><code>BAD:  "it's broken, pls fix"
+
+GOOD: When I press LEFT at the screen edge, the paddle
+      freezes instead of bouncing. Happens every time in
+      paddle.py. I expected it to bounce back. I tried
+      changing the speed, no luck. Error:
+      "NameError: name 'speed' is not defined" (line 24).</code></pre>
+  </div>
+  <p>The second skill is sillier and somehow just as powerful: <strong>rubber-ducking.</strong> Explain your code out loud, line by line, to a rubber duck (or a sock, or a very patient cat). No duck has ever fixed a bug — but saying the steps out loud makes <em>you</em> notice the broken one. Half the time you solve it mid-sentence.</p>
+  <p>With OpenCode, give it everything: paste the exact error, point it at the real file with <code>@paddle.py</code>, and say what you expected. Vague questions get vague fixes. Specific questions get specific fixes. Your future self is watching. 🦆</p>
+  <div class="callout tip">
+    <span class="co-ico">💡</span>
+    <div class="co-body">
+      <p class="co-title">The duck is undefeated</p>
+      <p>It feels ridiculous. Do it anyway. “First the code reads the keys. Then it moves the paddle. Then it checks… oh. Oh no. I see it.” That “oh no” is the duck earning its salary.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quest" id="quest-wrap">
+  <h2>🎉 Level complete!</h2>
+  <p><strong>Recap in one breath:</strong> read code like a detective (imports → functions → entry point); trace it one line at a time to predict the output; read errors by their type, line, and message; debug with a loop (reproduce → isolate → hypothesize → change ONE thing → verify); write checks for the happy <em>and</em> sad paths; refactor in tiny safe steps; use names and comments that explain the why; and when stuck, ask a specific question and let the rubber duck do its magic.</p>
+  <div class="challenge">
+    <h4>🎯 Challenge: hunt one real bug</h4>
+    <p>Find (or invent!) one tiny bug in a game you've built. Reproduce it on purpose, isolate it with a <code>print</code> or a tiny test file, guess one cause, change <em>one</em> thing, then verify. Bonus points for adding an <code>assert</code> so the bug can never sneak back.</p>
+    <label class="check-row"><input type="checkbox" data-check="ch14-a"> I reproduced the bug and traced which line caused it</label>
+    <label class="check-row"><input type="checkbox" data-check="ch14-b"> I changed ONE thing, then verified the fix didn't break anything else</label>
+    <label class="check-row"><input type="checkbox" data-check="ch14-c"> I added a check (or asked a specific question) so the bug stays gone</label>
+  </div>
+  <div class="callout boss">
+    <span class="co-ico">👑</span>
+    <div class="co-body">
+      <p class="co-title">BOSS TIME — the Level 14 quiz</p>
+      <p>Five questions on reading, tracing, errors, debugging, and refactoring. Pass with 70% or better to earn <strong>⭐ 200 XP</strong>. Explanations after every answer — even a confident coder double-checks.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="l14"></div>
+  <p class="small muted">⭐ 200 XP awaits — pass the boss quiz above to claim it.</p>
+  <p><strong>Next up: 🗂️ Level 15 — Mission Control.</strong> You can now read, fix, and trust your code. Time to zoom out and run the whole mission: plan the work, scope it, track it, and ship it like a pro.</p>
+</section>
+
+<nav class="pagenav" id="pagenav"></nav>
+</div></main>
+<footer class="site-foot">⚡ Vibe Coder Academy — built with OpenCode energy · <a href="https://opencode.ai/docs">official docs</a></footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/demos.js"></script>
+<script src="../assets/js/terminal.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
