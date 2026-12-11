@@ -2,7 +2,7 @@
 
 A hands-on, **16-level tutorial** that teaches kids (~10–14) to build real projects by directing the **OpenCode** AI coding agent. You're the director; the AI is the crew. The site is fully static, runs from a local file, and needs no account — just a browser.
 
-**▶ Live tutorial — <https://malikb0.github.io/vibe-coding-with-opencode/>** · publish steps in [`docs/PUBLISHING.md`](docs/PUBLISHING.md).
+**▶ Live tutorial — <https://malikb0.github.io/vibe-coding-with-opencode/>** · published 2026-12-11.
 
 [![OpenCode](https://img.shields.io/badge/OpenCode-1.18.35-2ee6ff)](https://opencode.ai)
 [![Frontend](https://img.shields.io/badge/frontend-vanilla%20HTML%2FCSS%2FJS-8b5cf6)](#design)
@@ -258,7 +258,7 @@ Corrections made during the rewrite include the V1 install URL, the npm package 
 
 ## Status
 
-**Content and design complete. Publishing pending.**
+**Content and design complete. Live on GitHub Pages.**
 
 | Area | State |
 |---|---|
@@ -266,7 +266,7 @@ Corrections made during the rewrite include the V1 install URL, the npm package 
 | Design | ✅ dark/light, responsive 320–1920, print, reduced motion |
 | Privacy | ✅ leak check passes; PNG metadata stripped; screenshots redacted |
 | QA | ✅ targeted Playwright checks, links, JS syntax, quiz/demo mounts |
-| Publish | ⏳ GitHub Pages (`malikb0/vibe-coding-with-opencode`) |
+| Publish | ✅ Live at <https://malikb0.github.io/vibe-coding-with-opencode/> |
 
 Authoritative project state: [`HANDOFF.md`](HANDOFF.md). Open gaps and roadmap: [`docs/GAPS.md`](docs/GAPS.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md).
 

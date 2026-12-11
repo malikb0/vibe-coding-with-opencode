@@ -1,5 +1,8 @@
 # Publishing Vibe Coder Academy on GitHub Pages
 
+> **Published:** <https://malikb0.github.io/vibe-coding-with-opencode/> (2026-12-11,
+> `main` / root). Keep this document as the re-publish checklist.
+
 This site is a **static site**: plain HTML, CSS, JS, and images with **no build
 step**. That makes GitHub Pages a natural host. Follow the steps below in order.
 

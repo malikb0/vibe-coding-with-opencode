@@ -14,11 +14,11 @@
 
 - **Fixed:** C1 (agents), C2 (permissions), C3 (website promise), C5 (Windows note),
   V1–V7 (real UI, agents, providers/models/cost, coding skills, project mgmt, git content),
-  T5/T7, P1/P3/P4/P7, W1/W2, **D1 (mobile HUD overlap), D2 (sidebar scroll)**.
-- **Partial:** V8 (commands/sessions), V9 (publishing path), V10 (security) still partial,
-  W3/W4, D5, T2/T3/T4.
-- **Open:** D3 (illustration consistency), T1 (not a git repo — `git init` still pending),
-  T6 (self-hosted fonts), P2 (HTTPS link QA), P5 (internal docs policy), P6 (privacy note).
+  T5/T7, P1/P3/P4/P7, W1/W2, **D1 (mobile HUD overlap), D2 (sidebar scroll)**,
+  **T1 (git + Pages), V9 (publishing path), P2 (HTTPS link QA)**.
+- **Partial:** V8 (commands/sessions), V10 (security), W3/W4, D5, T2/T3/T4.
+- **Open:** D3 (illustration consistency), T6 (self-hosted fonts), P5 (internal docs
+  policy), P6 (privacy note).
 - **Curriculum drift:** plan-vs-shipped differences (L4/L5/L9/L10 reshaped/optional) are
   tracked in [CURRICULUM-MAP.md](CURRICULUM-MAP.md), not as gaps.
 

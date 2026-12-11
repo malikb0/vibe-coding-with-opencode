@@ -10,7 +10,8 @@
 
 > Post-design/content build. Canonical state: [`HANDOFF.md`](HANDOFF.md).
 
-- **Phase:** content + design complete (16 levels); QA done for the last delta; publishing pending.
+- **Phase:** content + design complete (16 levels); **published** at
+  <https://malikb0.github.io/vibe-coding-with-opencode/>.
 - **Done:** modern dark/light theme (Space Grotesk/Inter/JetBrains Mono), hook banners,
   animated aurora background, wide landing + Blender hero, chapter right rail; 16 chapters;
   L14 Code Confidence, L15 Mission Control, L16 AI on a Budget; L6 Git expanded; L2 real
@@ -24,7 +25,7 @@
 - **Verified:** 16 chapter files, 0 broken local links, all JS `node --check`, quiz banks
   l01–l12 + l14–l16, 16 demos, leak check passes; last delta QA (sidebar Home, 3-card grids,
   new checkboxes/quizzes) passes.
-- **Next:** publish (git init + GitHub Pages) and live spot-check the URL.
+- **Next:** keep `main` deployable; optional OG/meta and illustration polish. Live smoke checks pass.
 - **Blockers:** none.
 
 ## Phase Checklist

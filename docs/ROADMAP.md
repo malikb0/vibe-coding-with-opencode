@@ -10,10 +10,10 @@
   3-card grids responsive.
 - **Phase 5 (QA):** last delta QA passed (sidebar Home, 3-card grids, new checkboxes/quizzes,
   leak check); broader publish QA tracked in [GAPS.md](GAPS.md).
-- **Phase 6 (publish):** pending — repo not initialized yet.
+- **Phase 6 (publish):** done — live at <https://malikb0.github.io/vibe-coding-with-opencode/> (2026-12-11).
 - **Curriculum:** L4/L5/L9/L10 optional exercises restored; traceability in
   [CURRICULUM-MAP.md](CURRICULUM-MAP.md).
-- **Open items:** git init + Pages publish, live spot-check, optional OG/meta.
+- **Open items:** optional OG/meta, illustration consistency, internal-docs policy.
 
 This snapshot overrides the checkboxes below where they disagree.
 

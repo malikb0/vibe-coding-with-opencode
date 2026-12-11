@@ -34,6 +34,8 @@ Runs from `file://` and GitHub Pages; classic scripts only (no modules/fetch).
   the `/agents` picker) and **2 built-in subagents** (General, Explore) that primaries
   summon. L7 and index/content blurbs state this explicitly.
 - **Certificate removed** everywhere (file deleted, no links, no quiz mention).
+- **Live**: <https://malikb0.github.io/vibe-coding-with-opencode/> — GitHub Pages,
+  `main` / root, returns 200; index/chapter/asset smoke checks pass.
 - **Foundation**: `LICENSE`, `README.md`, `.nojekyll`, `404.html`, `.gitignore`,
   `scripts/leak-check.sh`, `docs/` (gap analysis, audit, roadmap, git plan, publishing,
   cost playbook).
@@ -87,13 +89,12 @@ Runs from `file://` and GitHub Pages; classic scripts only (no modules/fetch).
 
 1. **Read [`docs/CURRICULUM-MAP.md`](docs/CURRICULUM-MAP.md) before touching game/exercise
    content** — it traces each PLAN.md §6 project to its current implementation and status.
-2. **Git repo init + first commit** (see `docs/GIT-PLAN.md`), then follow
-   `docs/PUBLISHING.md`. `internal/` must not be committed.
-3. **Publish** on GitHub Pages; live spot-check the URL (all 17 pages, print, quiz, terminal).
-4. Optional: add Open Graph/Twitter meta, canonical, sitemap, robots.
-5. Optional: unify illustration stroke/label style across the inline diagrams.
-6. Optional: move `PLAN.md`/`PROGRESS.md`/`IMPLEMENTATION.md` to `internal/` before going
-   public if process docs should not ship.
+2. **Deploy updates** by pushing `main`; GitHub Pages serves the repo root (no build).
+   Live: <https://malikb0.github.io/vibe-coding-with-opencode/>.
+3. Optional: add Open Graph/Twitter meta, canonical, sitemap, robots.
+4. Optional: unify illustration stroke/label style across the inline diagrams.
+5. Optional: move `PLAN.md`/`PROGRESS.md`/`IMPLEMENTATION.md` to `internal/` if process
+   docs should not ship. `internal/` is already gitignored.
 
 ## Commands
 
@@ -104,8 +105,10 @@ for f in assets/js/*.js; do node --check "$f" || echo "FAIL $f"; done
 bash scripts/leak-check.sh
 # local preview
 python3 -m http.server 8000     # http://localhost:8000  (Windows: python -m http.server 8000)
-# publish (after QA)
-git init -b main && git add . && git commit -m "Initial site"   # internal/ is gitignored
+# live site
+open https://malikb0.github.io/vibe-coding-with-opencode/
+# deploy an update (Pages rebuilds from main / root)
+git add -A && git commit -m "..." && git push
 ```
 
 ## File map
