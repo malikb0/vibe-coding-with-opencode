@@ -256,7 +256,19 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   transition:color .15s ease;
 }
 .side-foot a:hover,.side-foot button:hover{color:var(--ink);text-decoration:none}
-.side-print{min-height:40px}
+
+.side-print{
+  display:flex;align-items:center;gap:8px;width:100%;min-height:40px;
+  padding:10px 12px;margin-bottom:14px;border-radius:var(--r-sm);
+  background:color-mix(in srgb,var(--cyan) 8%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--cyan) 32%,var(--line));
+  color:var(--cyan);font-weight:700;font-size:.88rem;line-height:1.2;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.side-print:hover,.side-print:focus-visible{
+  background:color-mix(in srgb,var(--cyan) 14%,var(--panel));
+  border-color:var(--cyan);text-decoration:none;
+}
 .backdrop{display:none;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.5)}
 .backdrop.show{display:block}
 

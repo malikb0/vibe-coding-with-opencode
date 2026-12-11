@@ -191,9 +191,9 @@
     nav.innerHTML =
       '<a class="' + homeCls + '" href="' + PREFIX + 'index.html"' +
       (homeActive ? ' aria-current="page"' : "") + ">🏠 <span>Home</span></a>" +
+      '<a class="side-print" href="' + PREFIX + 'print-all.html" target="_blank" rel="noopener" title="Open a printable copy of all 16 levels">🖨️ <span>Print all 16 levels</span></a>' +
       '<div class="side-title">QUEST MAP</div><ul class="side-list">' + items + "</ul>" +
       '<div class="side-foot">' +
-      '<a class="side-print" href="' + PREFIX + 'print-all.html" target="_blank" rel="noopener" title="Open a printable copy of all 16 levels">🖨️ Print all 16 levels</a>' +
       extras +
       '<button id="resetProgress" title="Erase XP, stars and quiz progress">🧹 Reset progress</button></div>';
     var main = document.querySelector(".main");
